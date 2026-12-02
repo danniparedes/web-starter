@@ -286,3 +286,21 @@ Markup and class names are in `docs/2026-11-12_Patterns.md`; image sizes in `doc
 - Exception: a client's real menu follows the visitor's journey (Home first), and steps in a process keep their order.
 - A new structure is finished only when it has: a name in the Name Index, a row in `docs/2026-11-12_Patterns.md`, a block in the Patterns catalog (in A-to-Z place) and a line in the Checklist if it needs a check.
 
+## 24. Heading levels (added 2026-12-01)
+
+Why: screen readers and search engines read the headings as the outline of the page. A skipped level breaks that outline.
+
+1. **One `h1` per page.** It is the first heading. Inner pages: the Page banner holds it. Home page: the Hero holds it (there is no Page banner).
+2. **Section headings are `h2`.** Every section in the catalog starts with an `h2`, even a hero. In the catalog the Page banner already owns the `h1`, so its heroes show `h2`. On the real Home page the hero is the `h1`.
+3. **Items inside a section are `h3`:** card titles, step titles, person names, accordion and tab titles, magazine stories, timeline entries. Never `h4` unless a card has its own sub-title under the `h3`.
+4. **Go down one level at a time.** `h2` then `h3` is fine; `h2` then `h4` is not. Going back up is always fine.
+5. **Choose the level for the meaning, then style it with a class.** If a heading looks too big or too small, change its class (for example `.hero__title--giant`), never its level.
+6. **Pull quote:** its `h2` is hidden (`visually-hidden`) so the page outline stays complete.
+7. **Check before delivery:** `php tools/check-headings.php` (pages) and `php tools/check-headings.php templates` (static copies). Exit code 1 means a problem; the output gives file and line.
+
+| Structure | Section heading | Items inside |
+|---|---|---|
+| Page banner | `h1` | none |
+| Hero full bleed, Hero giant type, Hero video | `h1` on the Home page, `h2` elsewhere | none |
+| Every other section | `h2` | `h3` (cards, steps, people, panels, stories, entries) |
+| Logo bar, Stats card | none (no heading; they belong to the section above) | `h3` only if an item needs one |

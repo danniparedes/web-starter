@@ -10,6 +10,7 @@ Run through this before calling any page done. Each item is verifiable.
 ## HTML
 - [ ] `lang`, charset, viewport, `<title>`, meta description present.
 - [ ] Exactly one `<h1>`; heading order has no skips.
+- [ ] `php tools/check-headings.php` prints "All pages pass" (also for `templates` in the static stage). Rules: Conventions section 24.
 - [ ] One `<main>`; header, nav, footer landmarks present.
 - [ ] Every `<section>` has an `id` and a heading.
 - [ ] Every `<img>` has `alt`.
