@@ -61,6 +61,7 @@ require SITE_ROOT . '/partials/head.php';
             <li><a href="#about-me">About me</a> (<a href="<?= url('about-me') ?>">page</a>)</li>
             <li><a href="#accordion-horizontal">Accordion horizontal</a></li>
             <li><a href="#accordion-vertical">Accordion vertical</a></li>
+            <li><a href="#asymmetric-editorial">Asymmetric editorial</a></li>
             <li><a href="#bento">Bento grid</a></li>
             <li><a href="#cta">Call to action</a></li>
             <li><a href="#contact-form">Contact split</a></li>
@@ -76,22 +77,28 @@ require SITE_ROOT . '/partials/head.php';
             <li><a href="<?= url('forms') ?>">Form kit</a> (all field types)</li>
             <li><a href="#gallery">Gallery viewer</a></li>
             <li><a href="#glass-form">Glass form</a></li>
+            <li><a href="#hero-image">Hero full bleed</a></li>
             <li><a href="#hero-type">Hero giant type</a></li>
-            <li><a href="#hero-image">Hero image</a></li>
-          </ul>
-          <ul class="list">
             <li><a href="#icons">Icons</a></li>
             <li><a href="#logo-bar">Logo bar</a></li>
+            <li><a href="#logo-marquee">Logo marquee</a></li>
+          </ul>
+          <ul class="list">
             <li><a href="#logos">Logo strip</a></li>
             <li><a href="#lottie">Lottie</a></li>
+            <li><a href="#magazine-grid">Magazine grid</a></li>
+            <li><a href="#masonry">Masonry</a></li>
             <li><a href="#news">News cards</a></li>
             <li><a href="#offerings">Offerings</a></li>
+            <li><a href="#overlap-cards">Overlap cards</a></li>
             <li><a href="#programs">Program cards</a> (<a href="<?= url('programs') ?>">page</a>)</li>
             <li><a href="#projects">Project cards</a> (<a href="<?= url('projects') ?>">page</a>, <a href="<?= url('project') ?>">detail</a>)</li>
             <li><a href="#quote">Pull quote</a></li>
+            <li><a href="#split-screen">Split screen</a></li>
             <li><a href="#stats-card">Stats card</a></li>
             <li><a href="#stats">Stats strip</a></li>
             <li><a href="#steps">Steps</a></li>
+            <li><a href="#sticky-scroll-story">Sticky scroll story</a></li>
             <li><a href="#tabs-horizontal">Tabs horizontal</a></li>
             <li><a href="#tabs-vertical">Tabs vertical</a></li>
             <li><a href="#tiles">Tall tiles</a></li>
@@ -99,6 +106,7 @@ require SITE_ROOT . '/partials/head.php';
             <li><a href="#testimonials">Testimonials</a></li>
             <li><a href="#timeline-itinerary">Timeline itinerary</a></li>
             <li><a href="#timeline-process">Timeline process</a></li>
+            <li><a href="#zigzag-rows">Zigzag rows</a></li>
           </ul>
         </div>
       </div>
@@ -227,6 +235,29 @@ require SITE_ROOT . '/partials/head.php';
             </div>
           </details>
         </div>
+      </div>
+    </section>
+
+    <!-- Asymmetric editorial — offset photos with a text block that overlaps the big one.
+         From 48em: big photo left; the text block starts one column inside it and sits above it;
+         the small photo hangs lower right. Phones: everything stacks. The text block keeps a solid
+         background so it stays readable. Works best on .section--alt (the block stands out).
+         IMAGE SLOTS: big 960 x 1200 (4:5), small 800 x 800 (1:1). -->
+    <section class="section section--editorial section--alt" id="asymmetric-editorial" aria-labelledby="asymmetric-editorial-title">
+      <div class="column editorial">
+        <p class="section-label editorial__label"><span class="section-label__number">01</span> <span>[Label]</span></p>
+        <figure class="figure figure--portrait editorial__main">
+          <span class="figure__placeholder" data-size="960 × 1200">IMAGE</span>
+        </figure>
+        <div class="editorial__text stack">
+          <h2 id="asymmetric-editorial-title">[Heading: a human sentence]</h2>
+          <p class="lead">[Opening: what this is about, in one or two sentences.]</p>
+          <p>[The story: two or three sentences that earn the reader's trust.]</p>
+          <p><a class="btn btn--primary" href="<?= url('contact') ?>">[Action label]</a></p>
+        </div>
+        <figure class="figure figure--square editorial__small">
+          <span class="figure__placeholder" data-size="800 × 800">IMAGE</span>
+        </figure>
       </div>
     </section>
 
@@ -886,6 +917,23 @@ require SITE_ROOT . '/partials/head.php';
       </div>
     </section>
 
+    <!-- Hero full bleed — big type over one still photo that runs edge to edge. No video, no pause button.
+         The photo fills the section; the dark overlay keeps white text readable.
+         IMAGE SLOT. Put your photo inside .media-bg:
+           <img class="media-bg__img" src="<?= e(asset('assets/img/hero-image.jpg')) ?>" alt="" width="1920" height="1200">
+         SIZE: master 1920 x 1200, subject near the centre (phones crop the sides).
+         Leave alt="" - the photo is decoration; the headline carries the message. -->
+    <section class="section section--hero section--hero-image section--media" id="hero-image" aria-labelledby="hero-image-title">
+      <div class="media-bg" aria-hidden="true"></div>
+      <div class="column stack">
+        <p class="hero__eyebrow">[Short label: who you are or what you do]</p>
+        <!-- On a real page this heading is a level-1 heading (one per page). Here it is level 2 because this catalog page already has its level-1 heading. -->
+        <h2 class="hero__title" id="hero-image-title">[Main promise, in very few words]</h2>
+        <p class="lead">[One or two sentences that support the promise.]</p>
+        <p><a class="btn btn--primary" href="<?= url('contact') ?>">[Primary action]</a></p>
+      </div>
+    </section>
+
     <!-- Hero giant type — the headline is the picture: very large letters, and a photo that
          overlaps their lower part. Keep the headline to one or two SHORT words, so the part the
          photo covers never hides the meaning. The photo is decoration; the headline stays real text.
@@ -901,23 +949,6 @@ require SITE_ROOT . '/partials/head.php';
         </figure>
         <p class="lead">[One or two sentences that say what you do and for whom.]</p>
         <p class="hero-type__action"><a class="btn btn--primary" href="<?= url('contact') ?>">[Primary action]</a></p>
-      </div>
-    </section>
-
-    <!-- Hero image — big type over one still photo. No video, no pause button.
-         The photo fills the section; the dark overlay keeps white text readable.
-         IMAGE SLOT. Put your photo inside .media-bg:
-           <img class="media-bg__img" src="<?= e(asset('assets/img/hero-image.jpg')) ?>" alt="" width="1920" height="1200">
-         SIZE: master 1920 x 1200, subject near the centre (phones crop the sides).
-         Leave alt="" - the photo is decoration; the headline carries the message. -->
-    <section class="section section--hero section--hero-image section--media" id="hero-image" aria-labelledby="hero-image-title">
-      <div class="media-bg" aria-hidden="true"></div>
-      <div class="column stack">
-        <p class="hero__eyebrow">[Short label: who you are or what you do]</p>
-        <!-- On a real page this heading is a level-1 heading (one per page). Here it is level 2 because this catalog page already has its level-1 heading. -->
-        <h2 class="hero__title" id="hero-image-title">[Main promise, in very few words]</h2>
-        <p class="lead">[One or two sentences that support the promise.]</p>
-        <p><a class="btn btn--primary" href="<?= url('contact') ?>">[Primary action]</a></p>
       </div>
     </section>
 
@@ -1015,7 +1046,7 @@ require SITE_ROOT . '/partials/head.php';
     </section>
 
     <!-- Logo bar — a thin band of logos right under the hero.
-         Use it with Hero video or Hero image. Real logos only,
+         Use it with Hero video or Hero full bleed. Real logos only,
          and only with the owner's permission. -->
     <section class="section section--logo-bar" id="logo-bar" aria-label="[Who trusts us]">
       <div class="column stack">
@@ -1029,6 +1060,39 @@ require SITE_ROOT . '/partials/head.php';
           <li><span class="logo-strip__placeholder">LOGO</span></li>
           <li><span class="logo-strip__placeholder">LOGO</span></li>
         </ul>
+      </div>
+    </section>
+
+    <!-- Logo marquee — logos sliding sideways in a loop, for many logos in little room.
+         Moving content must be stoppable: the pause button is required, and the row also stops on hover and focus.
+         Motion runs only with JavaScript and never with "reduce motion" on: then the logos sit still in a wrapped row.
+         The SECOND list is a copy that makes the loop seamless: keep the same logos in the same order and aria-hidden="true".
+         Real logos only, with the owner's permission:
+           <li class="marquee__item"><img class="logo-strip__img" src="<?= e(asset('assets/img/logos/partner.svg')) ?>" alt="Partner name" height="48"></li> -->
+    <section class="section section--logo-marquee" id="logo-marquee" aria-labelledby="logo-marquee-title">
+      <div class="column stack">
+        <h2 id="logo-marquee-title">[Who trusts us]</h2>
+        <div class="marquee" data-js="marquee">
+          <div class="marquee__viewport">
+            <ul class="marquee__track">
+            <li class="marquee__item"><span class="logo-strip__placeholder">LOGO</span></li>
+            <li class="marquee__item"><span class="logo-strip__placeholder">LOGO</span></li>
+            <li class="marquee__item"><span class="logo-strip__placeholder">LOGO</span></li>
+            <li class="marquee__item"><span class="logo-strip__placeholder">LOGO</span></li>
+            <li class="marquee__item"><span class="logo-strip__placeholder">LOGO</span></li>
+            <li class="marquee__item"><span class="logo-strip__placeholder">LOGO</span></li>
+            </ul>
+            <ul class="marquee__track" aria-hidden="true">
+            <li class="marquee__item"><span class="logo-strip__placeholder">LOGO</span></li>
+            <li class="marquee__item"><span class="logo-strip__placeholder">LOGO</span></li>
+            <li class="marquee__item"><span class="logo-strip__placeholder">LOGO</span></li>
+            <li class="marquee__item"><span class="logo-strip__placeholder">LOGO</span></li>
+            <li class="marquee__item"><span class="logo-strip__placeholder">LOGO</span></li>
+            <li class="marquee__item"><span class="logo-strip__placeholder">LOGO</span></li>
+            </ul>
+          </div>
+          <button class="btn marquee__toggle" type="button" data-js="marquee-toggle">Pause logos</button>
+        </div>
       </div>
     </section>
 
@@ -1065,6 +1129,96 @@ require SITE_ROOT . '/partials/head.php';
             <div class="lottie lottie--large"><span class="lottie__placeholder">LOADER</span></div>
             <p>Large animation: 1024 &times; 1024 master (displays at 12rem).</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Magazine grid — one lead story beside smaller stories. From 48em: lead left (two thirds), side
+         stories in a column on the right; phones: lead first, then the side stories.
+         IMAGE SLOTS: lead 1600 x 900 (16:9); side thumbnails 400 x 400 (1:1). Dates and authors only from the real post. -->
+    <section class="section section--magazine" id="magazine-grid" aria-labelledby="magazine-grid-title">
+      <div class="column stack stack--loose">
+        <h2 id="magazine-grid-title">[Heading]</h2>
+        <div class="magazine">
+          <article class="magazine__lead">
+            <figure class="figure figure--wide">
+              <span class="figure__placeholder" data-size="1600 × 900">IMAGE</span>
+            </figure>
+            <span class="badge">[Category]</span>
+            <h3 class="card__title"><a href="[URL]">[Lead headline]</a></h3>
+            <p>[Short excerpt: two sentences.]</p>
+            <ul class="meta"><li>[Author]</li><li><time datetime="[YYYY-MM-DD]">[Date]</time></li></ul>
+          </article>
+          <ol class="magazine__side">
+            <li class="magazine__item">
+              <figure class="figure figure--square magazine__thumb">
+                <span class="figure__placeholder">IMAGE</span>
+              </figure>
+              <div class="stack">
+                <h3 class="magazine__title"><a href="[URL]">[Story 1 headline]</a></h3>
+                <ul class="meta"><li>[Author]</li><li><time datetime="[YYYY-MM-DD]">[Date]</time></li></ul>
+              </div>
+            </li>
+            <li class="magazine__item">
+              <figure class="figure figure--square magazine__thumb">
+                <span class="figure__placeholder">IMAGE</span>
+              </figure>
+              <div class="stack">
+                <h3 class="magazine__title"><a href="[URL]">[Story 2 headline]</a></h3>
+                <ul class="meta"><li>[Author]</li><li><time datetime="[YYYY-MM-DD]">[Date]</time></li></ul>
+              </div>
+            </li>
+            <li class="magazine__item">
+              <figure class="figure figure--square magazine__thumb">
+                <span class="figure__placeholder">IMAGE</span>
+              </figure>
+              <div class="stack">
+                <h3 class="magazine__title"><a href="[URL]">[Story 3 headline]</a></h3>
+                <ul class="meta"><li>[Author]</li><li><time datetime="[YYYY-MM-DD]">[Date]</time></li></ul>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Masonry — photos in columns of uneven heights (1 column on phones, 2 from 36em, 3 from 64em).
+         Each photo keeps its own shape through the .figure modifiers: (none) 4:3, --tall, --portrait, --square, --wide, --project.
+         READING ORDER runs down each column (column 1, then column 2, then column 3): list the photos in the order
+         screen readers should hear them. IMAGE SLOTS: replace each placeholder with
+           <img class="figure__img" src="<?= e(asset('assets/img/masonry-1.jpg')) ?>" alt="[What the photo shows]" width="1200" height="900" loading="lazy">
+         and keep width and height equal to the real file. -->
+    <section class="section section--masonry" id="masonry" aria-labelledby="masonry-title">
+      <div class="column stack stack--loose">
+        <h2 id="masonry-title">[Heading]</h2>
+        <div class="masonry">
+          <figure class="figure masonry__item">
+            <span class="figure__placeholder" data-size="1200 × 900">IMAGE</span>
+          </figure>
+          <figure class="figure figure--tall masonry__item">
+            <span class="figure__placeholder" data-size="900 × 1200">IMAGE</span>
+          </figure>
+          <figure class="figure figure--square masonry__item">
+            <span class="figure__placeholder" data-size="800 × 800">IMAGE</span>
+          </figure>
+          <figure class="figure figure--portrait masonry__item">
+            <span class="figure__placeholder" data-size="960 × 1200">IMAGE</span>
+          </figure>
+          <figure class="figure figure--wide masonry__item">
+            <span class="figure__placeholder" data-size="1600 × 900">IMAGE</span>
+          </figure>
+          <figure class="figure masonry__item">
+            <span class="figure__placeholder" data-size="1200 × 900">IMAGE</span>
+          </figure>
+          <figure class="figure figure--tall masonry__item">
+            <span class="figure__placeholder" data-size="900 × 1200">IMAGE</span>
+          </figure>
+          <figure class="figure figure--square masonry__item">
+            <span class="figure__placeholder" data-size="800 × 800">IMAGE</span>
+          </figure>
+          <figure class="figure figure--project masonry__item">
+            <span class="figure__placeholder" data-size="1200 × 800">IMAGE</span>
+          </figure>
         </div>
       </div>
     </section>
@@ -1106,6 +1260,36 @@ require SITE_ROOT . '/partials/head.php';
           <li class="offer"><h3>[Offer two]</h3><p>[Who it is for and what changes for them.]</p></li>
           <li class="offer"><h3>[Offer three]</h3><p>[Who it is for and what changes for them.]</p></li>
         </ol>
+      </div>
+    </section>
+
+    <!-- Overlap cards — a text card that overlaps the corner of a photo. Add .overlap--reverse to mirror it
+         (card on the left). The card keeps a solid background and a shadow so it reads over any photo, and it sticks
+         out past the photo by --overlap-shift. Phones: the card rises over the foot of the photo.
+         IMAGE SLOTS: master 1200 x 800 (3:2). -->
+    <section class="section section--overlap" id="overlap-cards" aria-labelledby="overlap-cards-title">
+      <div class="column stack stack--loose">
+        <h2 id="overlap-cards-title">[Heading]</h2>
+        <div class="overlap">
+          <figure class="figure figure--project overlap__media">
+            <span class="figure__placeholder" data-size="1200 × 800">IMAGE</span>
+          </figure>
+          <div class="overlap__card stack">
+            <h3>[First feature]</h3>
+            <p>[Two sentences that say what it is and why it matters.]</p>
+            <p><a class="btn btn--primary" href="<?= url('contact') ?>">[Action label]</a></p>
+          </div>
+        </div>
+        <div class="overlap overlap--reverse">
+          <figure class="figure figure--project overlap__media">
+            <span class="figure__placeholder" data-size="1200 × 800">IMAGE</span>
+          </figure>
+          <div class="overlap__card stack">
+            <h3>[Second feature]</h3>
+            <p>[Two sentences that say what it is and why it matters.]</p>
+            <p><a class="btn btn--primary" href="<?= url('contact') ?>">[Action label]</a></p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1235,8 +1419,27 @@ require SITE_ROOT . '/partials/head.php';
       </div>
     </section>
 
+    <!-- Split screen — two halves edge to edge: a photo on one side, a short message on the other.
+         Full bleed on purpose, so there is NO .column around it; the text block has its own padding.
+         Add .split--reverse to put the text on the left. Phones: photo on top, text below.
+         IMAGE SLOT. Replace the placeholder inside .split__media with
+           <img class="split__img" src="<?= e(asset('assets/img/split.jpg')) ?>" alt="[What the photo shows]" width="1200" height="1200">
+         SIZE: master 1200 x 1200; keep the subject near the centre (the half is cropped to fit). -->
+    <section class="section section--split" id="split-screen" aria-labelledby="split-screen-title">
+      <div class="split">
+        <div class="split__media">
+          <span class="figure__placeholder" data-size="1200 × 1200">IMAGE</span>
+        </div>
+        <div class="split__text stack">
+          <h2 id="split-screen-title">[Heading: one clear promise]</h2>
+          <p class="lead">[Two sentences that back the promise up.]</p>
+          <p><a class="btn btn--primary" href="<?= url('contact') ?>">[Action label]</a></p>
+        </div>
+      </div>
+    </section>
+
     <!-- Stats card — a card of figures that rises over the bottom of the hero.
-         Put the second section right after ANY hero (Hero video, Hero image) and add
+         Put the second section right after ANY hero (Hero video, Hero full bleed) and add
          the class section--hero-overlap to that hero (leaves room at its foot for the card).
          Below, a small hero is shown only so you can see the overlap.
          RULE: every number needs a primary source and the date it was checked.
@@ -1331,6 +1534,45 @@ require SITE_ROOT . '/partials/head.php';
             <p>[One or two sentences about this step.]</p>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <!-- Sticky scroll story — each chapter's photo stays in view while its text scrolls past; the next chapter's
+         photo takes its place. No JavaScript: every photo is "sticky" inside its own step. Numbers come from CSS.
+         Tablets and up (48em); phones show photo above text and nothing sticks. Same photo shape in every step.
+         IMAGE SLOTS: master 960 x 1200 (4:5). -->
+    <section class="section section--story" id="sticky-scroll-story" aria-labelledby="sticky-scroll-story-title">
+      <div class="column stack stack--loose">
+        <h2 id="sticky-scroll-story-title">[Heading]</h2>
+        <div class="story">
+          <article class="story__step">
+            <figure class="figure figure--portrait story__figure">
+              <span class="figure__placeholder" data-size="960 × 1200">IMAGE</span>
+            </figure>
+            <div class="story__text stack">
+              <h3>[Chapter 1 title]</h3>
+              <p>[Two or three sentences for chapter 1. Keep each chapter to one screen of text.]</p>
+            </div>
+          </article>
+          <article class="story__step">
+            <figure class="figure figure--portrait story__figure">
+              <span class="figure__placeholder" data-size="960 × 1200">IMAGE</span>
+            </figure>
+            <div class="story__text stack">
+              <h3>[Chapter 2 title]</h3>
+              <p>[Two or three sentences for chapter 2. Keep each chapter to one screen of text.]</p>
+            </div>
+          </article>
+          <article class="story__step">
+            <figure class="figure figure--portrait story__figure">
+              <span class="figure__placeholder" data-size="960 × 1200">IMAGE</span>
+            </figure>
+            <div class="story__text stack">
+              <h3>[Chapter 3 title]</h3>
+              <p>[Two or three sentences for chapter 3. Keep each chapter to one screen of text.]</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -1632,6 +1874,47 @@ require SITE_ROOT . '/partials/head.php';
             <p>[One or two sentences about this stage.]</p>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <!-- Zigzag rows — rows where the photo alternates left and right. Three to five features, each with a photo.
+         The side alternates by itself (every second row flips): never swap the HTML.
+         Phones: photo above text in every row. IMAGE SLOTS: master 1200 x 900 (4:3). -->
+    <section class="section section--zigzag" id="zigzag-rows" aria-labelledby="zigzag-rows-title">
+      <div class="column stack stack--loose">
+        <h2 id="zigzag-rows-title">[Heading]</h2>
+        <div class="zigzag">
+          <article class="zigzag__row">
+            <figure class="figure zigzag__media">
+              <span class="figure__placeholder" data-size="1200 × 900">IMAGE</span>
+            </figure>
+            <div class="stack">
+              <h3>[Feature 1]</h3>
+              <p>[Two or three sentences about feature 1.]</p>
+              <p><a href="<?= url('contact') ?>">[Link label]</a></p>
+            </div>
+          </article>
+          <article class="zigzag__row">
+            <figure class="figure zigzag__media">
+              <span class="figure__placeholder" data-size="1200 × 900">IMAGE</span>
+            </figure>
+            <div class="stack">
+              <h3>[Feature 2]</h3>
+              <p>[Two or three sentences about feature 2.]</p>
+              <p><a href="<?= url('contact') ?>">[Link label]</a></p>
+            </div>
+          </article>
+          <article class="zigzag__row">
+            <figure class="figure zigzag__media">
+              <span class="figure__placeholder" data-size="1200 × 900">IMAGE</span>
+            </figure>
+            <div class="stack">
+              <h3>[Feature 3]</h3>
+              <p>[Two or three sentences about feature 3.]</p>
+              <p><a href="<?= url('contact') ?>">[Link label]</a></p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 

@@ -81,7 +81,7 @@ Why: a designer can rename a styling class safely because JavaScript never uses 
 
 ## 7. Names and order (how we stay organized)
 
-- Every section, component and page has one Title-Case name in the Name Index. Related structures share the first word (Hero giant type, Hero image, Hero video).
+- Every section, component and page has one Title-Case name in the Name Index. Related structures share the first word (Hero full bleed, Hero giant type, Hero video).
 - Never rename a name already in use. Keep the old name in an "Also called" column.
 - Every list is A to Z: menus in the design library, page indexes, catalog contents, tables in docs.
 - Exceptions: a client's real menu follows the visitor's journey (Home first), and steps in a process keep their order.

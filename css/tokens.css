@@ -131,6 +131,14 @@
   --accordion-h-rail:       4.5rem;          /* width of a closed panel: number + vertical title */
   --accordion-h-content-min: 18rem;          /* narrowest the open text is laid out (stops text reflow while a panel slides) */
   --tabs-list-width:        16rem;           /* width of the tab list in vertical tabs */
+  --split-min-height:       32rem;           /* Split screen: minimum height of the two halves (tablets and up) */
+  --split-text-max:         34rem;           /* width of the text block inside a split half */
+  --masonry-gap:            var(--space-3);  /* space between masonry photos, sideways and down */
+  --magazine-thumb:         5.5rem;          /* small photo beside a side story in the magazine grid */
+  --marquee-duration:       40s;             /* time for the logo marquee to travel one full set of logos */
+  --marquee-gap:            var(--space-5);  /* space between logos in the marquee */
+  --story-step-min-height:  80vh;            /* Sticky scroll story: scroll room each step gets (tablets and up) */
+  --overlap-shift:          var(--space-5);  /* how far an overlap card sticks out past the photo edge */
 
   /* ---- Site logo size (header + footer; replace with real logo dimensions) ---- */
   --site-logo-width:  10rem;

@@ -75,7 +75,7 @@ require SITE_ROOT . '/partials/head.php';
       </div>
     </section>
 
-    <!-- Image + text — two columns: image (left), text (right).
+    <!-- Split image left — two columns: image (left), text (right).
          Invert the columns by swapping the two children (see 5.5). -->
     <section class="section section--image-text" id="image-text" aria-labelledby="image-text-title">
       <div class="column halves">
@@ -96,7 +96,7 @@ require SITE_ROOT . '/partials/head.php';
       </div>
     </section>
 
-    <!-- Text + image — same pattern, columns inverted: text (left), image (right) -->
+    <!-- Split image right — same pattern, columns inverted: text (left), image (right) -->
     <section class="section section--text-image section--alt" id="text-image" aria-labelledby="text-image-title">
       <div class="column halves">
 

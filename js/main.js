@@ -709,6 +709,25 @@ function initTabs() {
 }
 
 /* --------------------------------------------------------------------------
+   BEHAVIOR: logo marquee pause button (.marquee)
+   Needs : data-js="marquee" on the wrapper and data-js="marquee-toggle" (a button) inside it.
+   Does  : toggles the .is-paused class (CSS stops the motion) and updates the button text.
+   Why   : moving content must be stoppable (WCAG 2.2.2). Motion itself is CSS and only
+           runs when the .js class is on <html>; the row also pauses on hover and focus.
+   -------------------------------------------------------------------------- */
+function initMarquee() {
+  var groups = document.querySelectorAll('[data-js="marquee"]');
+  Array.prototype.forEach.call(groups, function (group) {
+    var toggle = group.querySelector('[data-js="marquee-toggle"]');
+    if (!toggle) return;
+    toggle.addEventListener('click', function () {
+      var paused = group.classList.toggle('is-paused');
+      toggle.textContent = paused ? 'Play logos' : 'Pause logos';
+    });
+  });
+}
+
+/* --------------------------------------------------------------------------
    INIT: run every behavior once
    -------------------------------------------------------------------------- */
 function init() {
@@ -726,6 +745,7 @@ function init() {
   initTiles();
   initAccordionRows();
   initTabs();
+  initMarquee();
 }
 
 init();

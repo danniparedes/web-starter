@@ -1,10 +1,10 @@
 # Name index
 
-Every structure we built has ONE name. Use the name when you ask for it ("add Floating proof cards after Hero image on the Home page"). The list is A to Z. Class names in the code do not change; the name is how we talk about it.
+Every structure we built has ONE name. Use the name when you ask for it ("add Floating proof cards after Hero full bleed on the Home page"). The list is A to Z. Class names in the code do not change; the name is how we talk about it.
 
 ## Rules
 
-1. A name is short, Title Case and unique in this list. Families share a first word so they sit together: Accordion (horizontal, vertical), Tabs (horizontal, vertical), Hero (giant type, image, video), Timeline (itinerary, process), Contact (band, split), Logo (bar, strip), Stats (card, strip), FAQ (numbered).
+1. A name is short, Title Case and unique in this list. Families share a first word so they sit together: Accordion (horizontal, vertical), Tabs (horizontal, vertical), Hero (full bleed, giant type, video), Split (image left, image right, screen), Timeline (itinerary, process), Contact (band, split), Logo (bar, marquee, strip), Stats (card, strip), FAQ (numbered). Where the design world already has a common name for a layout (Bento grid, Masonry, Split screen, Hero full bleed), use that name and list our older name under "Also called".
 2. Never rename a structure that is already used. If a rename is unavoidable, keep the old name in "Also called".
 3. A new structure is not finished until it has a name here, a row in `docs/2026-11-12_Patterns.md`, and a block in the Patterns catalog. Keep every list in the template A to Z (menus for clients keep the visitor's order: Home first).
 4. "Old" numbers (like 5.16) are the retired catalog numbers; they appear in earlier chats and notes only.
@@ -14,13 +14,14 @@ Every structure we built has ONE name. Use the name when you ask for it ("add Fl
 | Name | Kind | Class or file | What it is | Also called |
 |---|---|---|---|---|
 | 404 page | Page | `pages/404.php` | Page not found |  |
-| About me | Section | `section--about-me` | Sticky portrait + story | About me (old 5.20) |
+| About me | Section | `section--about-me` | Sticky portrait + story | Sticky split, About me (old 5.20) |
 | About me page | Page | `pages/about-me.php` | Personal-brand page: portrait, story, offerings, logo bar |  |
+| About text | Section | `section--about` (Home) | Heading + one paragraph | About (old Home 5.2) |
 | Accordion horizontal | Section | `section--accordion` + `.accordion-h` | Side-by-side panels: the open one is wide, the others are narrow strips with a vertical title |  |
 | Accordion vertical | Section | `section--accordion` + `.accordion` | Boxed panels that open under their title, one at a time, no JavaScript |  |
-| About text | Section | `section--about` (Home) | Heading + one paragraph | About (old Home 5.2) |
 | Admissions page | Page | `pages/admissions.php` | Dates, tuition, FAQ, inquiry form |  |
 | All-pages index | Page | `pages/all-pages.php` | Index of every page, grouped, A to Z | All pages |
+| Asymmetric editorial | Section | `section--editorial` + `.editorial` | Magazine-style collage: a large photo, a text card overlapping it, a small photo offset below | |
 | Author box | Component | `.author` | Small author box under an article |  |
 | Avatar row | Component | `.avatar-row` | Row of round logos or initials |  |
 | Badge | Component | `.badge` | Small label (New, Sale, ready) |  |
@@ -58,24 +59,26 @@ Every structure we built has ONE name. Use the name when you ask for it ("add Fl
 | Footer | Page frame | `section--footer` | Logo, sitemap, company info, social, legal line |  |
 | Form | Component | `.form` | Field, label, error and status styles |  |
 | Form kit | Page | `pages/forms.php` | Complete form and Newsletter signup | Forms |
-| Gallery viewer | Section | `section--gallery` | Photo grid that opens a large viewer | Gallery with viewer (old 5.11) |
+| Gallery viewer | Section | `section--gallery` | Photo grid that opens a large viewer | Photo grid, Gallery with viewer (old 5.11) |
 | Glass card | Component | `.glass-card` | Frosted panel over a photo |  |
 | Glass form | Section | `section--glass` | Request form on a frosted panel over a photo | Glass form card (old 5.27) |
 | Header | Page frame | `section--header` | Logo, menu, social icons |  |
+| Hero full bleed | Section | `section--hero-image` | Big type over one still photo that runs edge to edge, no video | Hero image, Image hero (big type) (old 5.16) |
 | Hero giant type | Section | `section--hero-type` | Huge headline with a portrait photo overlapping it | Giant-type hero (old 5.28) |
-| Hero image | Section | `section--hero-image` | Big type over one still photo, no video | Image hero (big type) (old 5.16) |
 | Hero video | Section | `section--hero` (Home) | Video background, promise, button, pause button | Hero (old Home 5.1) |
 | Home page | Page | `pages/index.php` | Hero video through Contact band |  |
 | Icons | Section | `.icon`, `assets/icons/sprite.svg` | The line-icon set | (old 5.12) |
-| Image + text | Section | `section--image-text` (Home) | Image left, text right | (old Home 5.4) |
 | Lead | Component | `.lead` | Larger intro paragraph |  |
 | Legal links | Component | `.legal` | Privacy and terms links (footer line) |  |
 | Lightbox | Component | `.lightbox` | Large-photo viewer (a `<dialog>`) |  |
 | List | Component | `.list` | Plain bulleted list |  |
 | Logo | Component | `.logo` | Site logo, placeholder until a real file exists |  |
 | Logo bar | Section | `section--logo-bar` | Thin band of logos right under a hero | Hero + logo bar (old 5.17) |
+| Logo marquee | Section | `section--logo-marquee` + `.marquee` | One row of logos that slides sideways; a Pause button is required | Logo ticker |
 | Logo strip | Section | `section--logos` | Row of partner, client or press logos | (old 5.9) |
 | Lottie | Section | `.lottie` | Small animation: icon or loader | (old 5.13) |
+| Magazine grid | Section | `section--magazine` + `.magazine` | One lead story with a big photo beside a column of smaller stories | |
+| Masonry | Section | `section--masonry` + `.masonry` | Photos of different heights packed in columns with no gaps | Pinterest grid |
 | Media background | Component | `.media-bg` | Photo or video behind a section |  |
 | Media toggle | Component | `.media-toggle` | Pause / play button for a moving background |  |
 | Menu | Page frame | `.nav` | Main menu with one level of children |  |
@@ -84,6 +87,7 @@ Every structure we built has ONE name. Use the name when you ask for it ("add Fl
 | News cards | Section | `section--news` | Cards with date, title, excerpt, link | News / events (old 5.10) |
 | Newsletter signup | Component | `pages/forms.php` #newsletter | One field, one button |  |
 | Offerings | Section | `section--offerings` | Numbered rows: what you do for the reader | (old 5.20b) |
+| Overlap cards | Section | `section--overlap` + `.overlap` | Large photos with a text card overlapping a corner, alternating sides | |
 | Page banner | Section | `section--page-banner` | Top of every inner page: breadcrumb, h1, intro | Inner-page banner (old 5.1) |
 | Pagination | Component | `.pagination` | Previous / next page links |  |
 | Patterns catalog | Page | `pages/patterns.php` | Every section, A to Z, ready to copy | Patterns |
@@ -102,22 +106,25 @@ Every structure we built has ONE name. Use the name when you ask for it ("add Fl
 | Section label | Component | `.section-label` | Small "03 / Selected work" tag above a heading |  |
 | Sitemap block | Component | `.sitemap` | Footer links built from the menu |  |
 | Social icons | Component | `.social` | Facebook, Instagram, LinkedIn icons |  |
+| Split image left | Section | `section--image-text` (Home) | Two columns: image left, text right | Image + text (old Home 5.4) |
+| Split image right | Section | `section--text-image` (Home) | Two columns: text left, image right | Text + image (old Home 5.5) |
+| Split screen | Section | `section--split` + `.split` | Full-width band cut in two halves: photo edge to edge on one side, message on the other | |
 | Stat | Component | `.stat` | One big number: value, label, source |  |
 | Stats card | Section | `section--stats-card` | Card of figures rising over the hero above it | Stats card over the hero (old 5.23) |
 | Stats strip | Section | `section--stats` | Big numbers with labels and sources | (old 5.3) |
 | Steps | Section | `section--steps` | Numbered steps (numbers from CSS) | Steps / timeline (old 5.6) |
+| Sticky scroll story | Section | `section--story` + `.story` | Tall photo stays in view while its chapter text scrolls past; numbers from CSS | Scrollytelling |
 | Store page | Page | `pages/store.php` | Store design; cart and checkout not built |  |
 | Summary box | Component | `.summary` | Order total box |  |
 | Table | Component | `.table` | Data table that scrolls sideways on phones |  |
 | Tabs horizontal | Section | `section--tabs` + `.tabs` | Tab bar over one panel | Tabs |
 | Tabs vertical | Section | `section--tabs` + `.tabs--vertical` | Tab list on the left, panel on the right | Side tabs |
-| Tall tiles | Section | `section--tiles` | Tall photo tiles in a swipe row, caption on the foot | Tall tiles + swipe row (old 5.25) |
+| Tall tiles | Section | `section--tiles` | Tall photo tiles in a swipe row, caption on the foot | Card carousel, Tall tiles + swipe row (old 5.25) |
 | Team cards | Section | `section--team` | Round photo, name, role | (old 5.8) |
 | Team page | Page | `pages/team.php` | People cards, testimonials |  |
 | Terms page | Page | `pages/terms.php` | Structure only, not legal advice |  |
 | Testimonial card | Component | `.testimonial` | One real quote with its author |  |
 | Testimonials | Section | `section--testimonials` | Grid of testimonial cards | (old 5.4) |
-| Text + image | Section | `section--text-image` (Home) | Text left, image right | (old Home 5.5) |
 | Thumbs | Component | `.thumbs` | Small photos under a main product photo |  |
 | Timeline | Component | `.timeline` | Line with markers; `--numbered`, `--horizontal` |  |
 | Timeline itinerary | Section | `section--itinerary` | Vertical dotted timeline: days or years | Itinerary timeline (old 5.26b) |
@@ -126,5 +133,6 @@ Every structure we built has ONE name. Use the name when you ask for it ("add Fl
 | Triple lists | Section | `section--lists` (Home) | Three rows: heading / two bullet lists / text + button | Lists (old Home 5.7) |
 | Video divider | Section | `section--divider` (Home) | Video band with a short message | Divider (old Home 5.6) |
 | Work page | Page | `pages/projects.php` | Portfolio: project cards | Projects |
+| Zigzag rows | Section | `section--zigzag` + `.zigzag` | Rows of photo + text where the photo flips side on every row | Alternating rows |
 
 Kinds: **Component** = small building block used inside sections. **Page** = a file in `pages/`. **Page frame** = on every page. **Section** = a full-width band you copy into a page.

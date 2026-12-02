@@ -12,7 +12,7 @@ $groups = [
         ['blog',      'Blog',             'Post list, categories, newsletter', 'ready'],
         ['post',      'Blog post',        'Article template (copy per post)', 'ready'],
         ['contact',   'Contact',          'Contact split, Steps, FAQ', 'ready'],
-        ['index',     'Home',             'Hero video, About text, Features grid, Image + text, Text + image, Video divider, Triple lists, Contact band', 'ready'],
+        ['index',     'Home',             'Hero video, About text, Features grid, Split image left, Split image right, Video divider, Triple lists, Contact band', 'ready'],
         ['team',      'Team',             'Team cards, Testimonials', 'ready'],
     ],
     'Legal' => [
