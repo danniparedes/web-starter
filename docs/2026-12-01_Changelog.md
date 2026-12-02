@@ -1,0 +1,36 @@
+# Changelog
+
+Newest entry on top. One block per work session. Every change to the template adds an entry here (Conventions section 23). Names are the ones in `docs/2026-11-21_Name-Index.md`; old names stay listed there under "Also called".
+
+## 2026-12-01
+
+### Added
+- **Accordion horizontal, Accordion vertical, Tabs horizontal, Tabs vertical** (commit 6dfe002). Vertical accordion uses `<details name="...">` (one open at a time, no JavaScript). Horizontal accordion and both tabs use `initAccordionRows` and `initTabs` in `js/main.js`; without JavaScript every panel shows.
+- **Eight editorial layouts** (commit 52db470): Split screen, Masonry, Asymmetric editorial, Zigzag rows, Magazine grid, Logo marquee, Sticky scroll story, Overlap cards. Markup in `pages/patterns.php`, styles in `css/components.css` (block "Editorial layouts"), sizes in `css/tokens.css`, `initMarquee` in `js/main.js`. Image sizes added to `docs/2026-11-12_Media-Specs.md`.
+- **Heading checker** `tools/check-headings.php` (commit fdd4df2): exactly one `h1`, the first heading is the `h1`, no skipped level. Run `php tools/check-headings.php` (pages) and `php tools/check-headings.php templates` (static copies).
+
+### Renamed (old name kept under "Also called")
+- Image + text -> **Split image left**
+- Text + image -> **Split image right**
+- Hero image -> **Hero full bleed**
+- Class names did not change (`section--image-text`, `section--text-image`, `section--hero-image`).
+
+### New alternate names (the name did not change)
+- About me = Sticky split
+- Tall tiles = Card carousel
+- Gallery viewer = Photo grid
+
+### Rules changed
+- The heading placeholder inside every section is now its Name Index name in brackets, for example `[Bento grid]` (commit f99efb1). Name Index rule 4, Conventions section 23, Good-Practices.
+- Heading levels: Conventions section 24 and a new Checklist item.
+- Conventions section 22: new bullets for the eight layouts (Split screen is the one full-bleed exception to the Section + Column rule; the Logo marquee needs its Pause button).
+- Name Index and Patterns tables re-sorted A to Z; Contents list in the catalog rebuilt A to Z.
+
+### Fixed
+- Tabs: all panels showed after JavaScript ran, because the panel's `display` beat the `hidden` attribute. Added `.tabs__panel[hidden]`.
+- Split screen: the photo placeholder is tinted so it no longer looks like an empty half.
+- Sticky scroll story: steps no longer touch each other when the photo is taller than the step.
+
+### Open
+- The skill card (`web-starter-agency`) still needs the accordion/tabs patterns, the four Floating proof cards layouts and the new names.
+- Launch Guide steps 6, 7 and 8 still have to be run on a real host.
