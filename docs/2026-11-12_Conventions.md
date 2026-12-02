@@ -281,6 +281,7 @@ Markup and class names are in `docs/2026-11-12_Patterns.md`; image sizes in `doc
 ## 23. Names and order (added 2026-11-21)
 
 - Every structure has one NAME, listed in `docs/2026-11-21_Name-Index.md`. Use the name in requests, comments and notes. Class names stay as they are.
+- The heading placeholder inside each section is its Name Index name in brackets (`[Masonry]`). Replace it with the real heading before delivery; the Checklist already requires replacing every `[bracket]`.
 - Every list in the template is A to Z: Library menu, All-pages index, Patterns contents and catalog blocks, tables in the docs, media tables. Add a new item in its alphabetical place.
 - Exception: a client's real menu follows the visitor's journey (Home first), and steps in a process keep their order.
 - A new structure is finished only when it has: a name in the Name Index, a row in `docs/2026-11-12_Patterns.md`, a block in the Patterns catalog (in A-to-Z place) and a line in the Checklist if it needs a check.

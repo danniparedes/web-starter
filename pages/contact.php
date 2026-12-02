@@ -33,7 +33,7 @@ require SITE_ROOT . '/partials/head.php';
 
         <!-- Left: heading + form -->
         <div class="stack">
-          <h2 id="contact-form-title">[Heading]</h2>
+          <h2 id="contact-form-title">[Contact split]</h2>
           <form class="form" action="php/handlers/contact.php" method="post" data-js="form">
             <div class="form__field">
               <label class="form__label" for="cf-name">Name</label>
@@ -81,7 +81,7 @@ require SITE_ROOT . '/partials/head.php';
     <!-- STEPS / TIMELINE — numbers come from CSS, not the HTML -->
     <section class="section section--steps section--alt" id="steps" aria-labelledby="steps-title">
       <div class="column stack stack--loose">
-        <h2 id="steps-title">[Heading]</h2>
+        <h2 id="steps-title">[Steps]</h2>
         <ol class="steps">
           <li class="steps__item">
             <h3 class="steps__title">[Step title]</h3>
@@ -105,7 +105,7 @@ require SITE_ROOT . '/partials/head.php';
     <!-- FAQ — opens and closes with no JavaScript -->
     <section class="section section--faq" id="faq" aria-labelledby="faq-title">
       <div class="column column--narrow stack stack--loose">
-        <h2 id="faq-title">[Heading]</h2>
+        <h2 id="faq-title">[FAQ]</h2>
         <div class="faq">
           <details class="faq__item">
             <summary class="faq__question">[Question]</summary>

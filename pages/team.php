@@ -38,7 +38,7 @@ require SITE_ROOT . '/partials/head.php';
         </figure>
 
         <div class="stack">
-          <h2 id="image-text-title">[Heading]</h2>
+          <h2 id="image-text-title">[Split image left]</h2>
           <p>[Short text that supports the heading.]</p>
           <p><a class="btn btn--primary" href="<?= url('contact') ?>">[Button label]</a></p>
         </div>
@@ -48,7 +48,7 @@ require SITE_ROOT . '/partials/head.php';
     <!-- TEAM CARDS — round photo, name, role -->
     <section class="section section--team section--alt" id="team" aria-labelledby="team-title">
       <div class="column stack stack--loose">
-        <h2 id="team-title">[Heading]</h2>
+        <h2 id="team-title">[Team cards]</h2>
         <div class="grid grid--narrow">
           <article class="person">
             <figure class="figure figure--square">
@@ -84,7 +84,7 @@ require SITE_ROOT . '/partials/head.php';
     <!-- TESTIMONIALS — real quotes, with the person's permission -->
     <section class="section section--testimonials" id="testimonials" aria-labelledby="testimonials-title">
       <div class="column stack stack--loose">
-        <h2 id="testimonials-title">[Heading]</h2>
+        <h2 id="testimonials-title">[Testimonials]</h2>
         <div class="grid">
           <figure class="card testimonial">
             <blockquote class="testimonial__quote">
@@ -119,7 +119,7 @@ require SITE_ROOT . '/partials/head.php';
     <!-- CALL-TO-ACTION BAND — one line, one button; sits right above the footer -->
     <section class="section section--cta" id="cta" aria-labelledby="cta-title">
       <div class="column stack">
-        <h2 id="cta-title">[One-line invitation]</h2>
+        <h2 id="cta-title">[Call to action]</h2>
         <p>[One short sentence that removes doubt.]</p>
         <p><a class="btn btn--light" href="<?= url('contact') ?>">[Action label]</a></p>
       </div>

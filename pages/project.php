@@ -84,7 +84,7 @@ require SITE_ROOT . '/partials/head.php';
 
     <section class="section section--cta" id="cta" aria-labelledby="cta-title">
       <div class="column stack">
-        <h2 id="cta-title">[One-line invitation]</h2>
+        <h2 id="cta-title">[Call to action]</h2>
         <p>[One short sentence that removes doubt.]</p>
         <p><a class="btn btn--light" href="<?= url('contact') ?>">[Action label]</a></p>
       </div>

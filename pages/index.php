@@ -34,7 +34,7 @@ require SITE_ROOT . '/partials/head.php';
       </div>
 
       <div class="column stack">
-        <h1 id="hero-title">[Main promise of the page]</h1>
+        <h1 id="hero-title">[Hero video]</h1>
         <p class="lead">[One or two sentences that support the promise.]</p>
         <p><a class="btn btn--primary" href="#contact">[Primary action]</a></p>
       </div>
@@ -49,7 +49,7 @@ require SITE_ROOT . '/partials/head.php';
     <!-- About text — who/what, in plain words -->
     <section class="section section--about" id="about" aria-labelledby="about-title">
       <div class="column stack">
-        <h2 id="about-title">[About heading]</h2>
+        <h2 id="about-title">[About text]</h2>
         <p>[Short paragraph.]</p>
       </div>
     </section>
@@ -57,7 +57,7 @@ require SITE_ROOT . '/partials/head.php';
     <!-- Features grid — repeating cards in a responsive grid -->
     <section class="section section--features section--alt" id="features" aria-labelledby="features-title">
       <div class="column stack">
-        <h2 id="features-title">[Features heading]</h2>
+        <h2 id="features-title">[Features grid]</h2>
         <div class="grid">
           <article class="card">
             <h3 class="card__title">[Card title]</h3>
@@ -88,7 +88,7 @@ require SITE_ROOT . '/partials/head.php';
         </figure>
 
         <div class="stack">
-          <h2 id="image-text-title">[Heading]</h2>
+          <h2 id="image-text-title">[Split image left]</h2>
           <p>[Short text that supports the heading.]</p>
           <p><a class="btn btn--primary" href="#contact">[Button label]</a></p>
         </div>
@@ -101,7 +101,7 @@ require SITE_ROOT . '/partials/head.php';
       <div class="column halves">
 
         <div class="stack">
-          <h2 id="text-image-title">[Heading]</h2>
+          <h2 id="text-image-title">[Split image right]</h2>
           <p>[Short text that supports the heading.]</p>
           <p><a class="btn btn--primary" href="#contact">[Button label]</a></p>
         </div>
@@ -134,7 +134,7 @@ require SITE_ROOT . '/partials/head.php';
 
       <!-- Two rows: heading, then text -->
       <div class="column stack">
-        <h2 id="divider-title">[Divider heading]</h2>
+        <h2 id="divider-title">[Video divider]</h2>
         <p>[Short dummy text that supports the heading. Keep it brief: the video is the star of this band.]</p>
       </div>
 
@@ -147,7 +147,7 @@ require SITE_ROOT . '/partials/head.php';
       <div class="column stack stack--loose">
 
         <!-- Row 1: heading -->
-        <h2 id="lists-title">[Heading]</h2>
+        <h2 id="lists-title">[Triple lists]</h2>
 
         <!-- Row 2: two columns, each with a bulleted list -->
         <div class="halves halves--top">
@@ -175,7 +175,7 @@ require SITE_ROOT . '/partials/head.php';
     <!-- Contact band — the page's closing action -->
     <section class="section section--contact section--alt" id="contact" aria-labelledby="contact-title">
       <div class="column stack">
-        <h2 id="contact-title">[Contact heading]</h2>
+        <h2 id="contact-title">[Contact band]</h2>
         <p>[What happens when they get in touch.]</p>
         <p><a class="btn btn--primary" href="mailto:[email]">[Action label]</a></p>
       </div>

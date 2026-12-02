@@ -30,7 +30,7 @@ require SITE_ROOT . '/partials/head.php';
          One real page per project: copy pages/project.php to pages/NAME.php. -->
     <section class="section section--projects" id="projects" aria-labelledby="projects-title">
       <div class="column stack stack--loose">
-        <h2 id="projects-title">[Heading, e.g. Selected work]</h2>
+        <h2 id="projects-title">[Project cards]</h2>
         <div class="grid grid--projects">
           <article class="project project--feature">
             <a class="project__link" href="<?= url('project') ?>">
@@ -98,7 +98,7 @@ require SITE_ROOT . '/partials/head.php';
 
     <section class="section section--cta" id="cta" aria-labelledby="cta-title">
       <div class="column stack">
-        <h2 id="cta-title">[One-line invitation]</h2>
+        <h2 id="cta-title">[Call to action]</h2>
         <p>[One short sentence that removes doubt.]</p>
         <p><a class="btn btn--light" href="<?= url('contact') ?>">[Action label]</a></p>
       </div>

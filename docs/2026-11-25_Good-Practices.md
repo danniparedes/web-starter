@@ -81,6 +81,7 @@ Why: a designer can rename a styling class safely because JavaScript never uses 
 
 ## 7. Names and order (how we stay organized)
 
+- The heading placeholder inside each section is its Name Index name in brackets (`[Masonry]`). Replace it with the real heading before delivery; the Checklist already requires replacing every `[bracket]`.
 - Every section, component and page has one Title-Case name in the Name Index. Related structures share the first word (Hero full bleed, Hero giant type, Hero video).
 - Never rename a name already in use. Keep the old name in an "Also called" column.
 - Every list is A to Z: menus in the design library, page indexes, catalog contents, tables in docs.

@@ -7,7 +7,8 @@ Every structure we built has ONE name. Use the name when you ask for it ("add Fl
 1. A name is short, Title Case and unique in this list. Families share a first word so they sit together: Accordion (horizontal, vertical), Tabs (horizontal, vertical), Hero (full bleed, giant type, video), Split (image left, image right, screen), Timeline (itinerary, process), Contact (band, split), Logo (bar, marquee, strip), Stats (card, strip), FAQ (numbered). Where the design world already has a common name for a layout (Bento grid, Masonry, Split screen, Hero full bleed), use that name and list our older name under "Also called".
 2. Never rename a structure that is already used. If a rename is unavoidable, keep the old name in "Also called".
 3. A new structure is not finished until it has a name here, a row in `docs/2026-11-12_Patterns.md`, and a block in the Patterns catalog. Keep every list in the template A to Z (menus for clients keep the visitor's order: Home first).
-4. "Old" numbers (like 5.16) are the retired catalog numbers; they appear in earlier chats and notes only.
+4. The heading placeholder inside every section IS its name in brackets (`[Bento grid]`, `[Split screen]`). That way the name is visible on the page, in the catalog and in browser search. Replace it with the real heading when you build a client page; the section comment above it keeps the writing advice. A new section gets its name in this placeholder from day one.
+5. "Old" numbers (like 5.16) are the retired catalog numbers; they appear in earlier chats and notes only.
 
 ## Index
 
