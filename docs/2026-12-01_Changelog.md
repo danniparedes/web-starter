@@ -8,6 +8,7 @@ Newest entry on top. One block per work session. Every change to the template ad
 - **Accordion horizontal, Accordion vertical, Tabs horizontal, Tabs vertical** (commit 6dfe002). Vertical accordion uses `<details name="...">` (one open at a time, no JavaScript). Horizontal accordion and both tabs use `initAccordionRows` and `initTabs` in `js/main.js`; without JavaScript every panel shows.
 - **Eight editorial layouts** (commit 52db470): Split screen, Masonry, Asymmetric editorial, Zigzag rows, Magazine grid, Logo marquee, Sticky scroll story, Overlap cards. Markup in `pages/patterns.php`, styles in `css/components.css` (block "Editorial layouts"), sizes in `css/tokens.css`, `initMarquee` in `js/main.js`. Image sizes added to `docs/2026-11-12_Media-Specs.md`.
 - **Heading checker** `tools/check-headings.php` (commit fdd4df2): exactly one `h1`, the first heading is the `h1`, no skipped level. Run `php tools/check-headings.php` (pages) and `php tools/check-headings.php templates` (static copies).
+- **AGENTS.md and a Codex copy of the skill** (`.agents/skills/web-starter-agency/SKILL.md`). Codex reads `AGENTS.md` from the repo root and skills from `.agents/skills`. The Claude skill and the Codex copy must say the same thing: change both when a rule changes.
 
 ### Renamed (old name kept under "Also called")
 - Image + text -> **Split image left**
@@ -32,5 +33,4 @@ Newest entry on top. One block per work session. Every change to the template ad
 - Sticky scroll story: steps no longer touch each other when the photo is taller than the step.
 
 ### Open
-- The skill card (`web-starter-agency`) still needs the accordion/tabs patterns, the four Floating proof cards layouts and the new names.
 - Launch Guide steps 6, 7 and 8 still have to be run on a real host.

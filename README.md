@@ -22,6 +22,8 @@ php/
 storage/              Saved messages, subscribers, uploads, logs. Not served. Back it up
 assets/               img, video, fonts, icons, lottie
 templates/            Design-stage copies of the pages (double-click to open; visual reference)
+AGENTS.md             Instructions for AI coding agents (Codex and others)
+.agents/skills/       Codex copy of the web-starter-agency skill (keep in step with the Claude skill)
 tools/                dev-router.php (local testing only), check-headings.php (heading order check)
 docs/                 Conventions, Patterns catalog, Checklist, Media specs
 ```
