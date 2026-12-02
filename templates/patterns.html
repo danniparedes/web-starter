@@ -188,6 +188,8 @@
         <div class="halves halves--top">
           <ul class="list">
             <li><a href="#about-me">About me</a> (<a href="about-me.html">page</a>)</li>
+            <li><a href="#accordion-horizontal">Accordion horizontal</a></li>
+            <li><a href="#accordion-vertical">Accordion vertical</a></li>
             <li><a href="#bento">Bento grid</a></li>
             <li><a href="#cta">Call to action</a></li>
             <li><a href="#contact-form">Contact split</a></li>
@@ -219,6 +221,8 @@
             <li><a href="#stats-card">Stats card</a></li>
             <li><a href="#stats">Stats strip</a></li>
             <li><a href="#steps">Steps</a></li>
+            <li><a href="#tabs-horizontal">Tabs horizontal</a></li>
+            <li><a href="#tabs-vertical">Tabs vertical</a></li>
             <li><a href="#tiles">Tall tiles</a></li>
             <li><a href="#team">Team cards</a></li>
             <li><a href="#testimonials">Testimonials</a></li>
@@ -244,6 +248,113 @@
             <p>[Today: what you do and who you do it for.]</p>
           </div>
           <p><a class="btn btn--primary" href="contact.html">[Action label]</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accordion horizontal — side-by-side panels; the open one is wide, the others are narrow
+         strips with a vertical title. Use three to five short topics. Numbers come from CSS.
+         Exactly one item has is-open (and aria-expanded="true"); main.js keeps it that way.
+         Phones: the panels stack and fold. Without JavaScript every panel stays open. -->
+    <section class="section section--accordion section--alt" id="accordion-horizontal" aria-labelledby="accordion-horizontal-title">
+      <div class="column stack stack--loose">
+        <h2 id="accordion-horizontal-title">[Heading]</h2>
+        <div class="accordion-h" data-js="accordion-h">
+          <div class="accordion-h__item is-open" data-js="accordion-h-item">
+            <h3 class="accordion-h__heading">
+              <button class="accordion-h__trigger" type="button" aria-expanded="true" data-js="accordion-h-trigger">
+                <span class="accordion-h__title">[Topic 1]</span>
+              </button>
+            </h3>
+            <div class="accordion-h__panel" data-js="accordion-h-panel">
+              <div class="accordion-h__content stack">
+                <p>[Two or three sentences about topic 1.]</p>
+                <p><a class="btn btn--primary" href="contact.html">[Action label]</a></p>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-h__item" data-js="accordion-h-item">
+            <h3 class="accordion-h__heading">
+              <button class="accordion-h__trigger" type="button" aria-expanded="false" data-js="accordion-h-trigger">
+                <span class="accordion-h__title">[Topic 2]</span>
+              </button>
+            </h3>
+            <div class="accordion-h__panel" data-js="accordion-h-panel">
+              <div class="accordion-h__content stack">
+                <p>[Two or three sentences about topic 2.]</p>
+                <p><a class="btn btn--primary" href="contact.html">[Action label]</a></p>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-h__item" data-js="accordion-h-item">
+            <h3 class="accordion-h__heading">
+              <button class="accordion-h__trigger" type="button" aria-expanded="false" data-js="accordion-h-trigger">
+                <span class="accordion-h__title">[Topic 3]</span>
+              </button>
+            </h3>
+            <div class="accordion-h__panel" data-js="accordion-h-panel">
+              <div class="accordion-h__content stack">
+                <p>[Two or three sentences about topic 3.]</p>
+                <p><a class="btn btn--primary" href="contact.html">[Action label]</a></p>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-h__item" data-js="accordion-h-item">
+            <h3 class="accordion-h__heading">
+              <button class="accordion-h__trigger" type="button" aria-expanded="false" data-js="accordion-h-trigger">
+                <span class="accordion-h__title">[Topic 4]</span>
+              </button>
+            </h3>
+            <div class="accordion-h__panel" data-js="accordion-h-panel">
+              <div class="accordion-h__content stack">
+                <p>[Two or three sentences about topic 4.]</p>
+                <p><a class="btn btn--primary" href="contact.html">[Action label]</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accordion vertical — boxed panels that open under their title, one at a time.
+         No JavaScript: it uses <details>. Items with the same name="" close each other;
+         give every accordion on a page its own name. The panel can hold a list or a button
+         (for plain questions and answers use FAQ). -->
+    <section class="section section--accordion" id="accordion-vertical" aria-labelledby="accordion-vertical-title">
+      <div class="column halves halves--top">
+        <div class="stack">
+          <h2 id="accordion-vertical-title">[Heading]</h2>
+          <p class="lead">[One sentence that tells people what they will find inside.]</p>
+        </div>
+        <div class="accordion">
+          <details class="accordion__item" name="accordion-vertical" open>
+            <summary class="accordion__trigger">[Topic 1]</summary>
+            <div class="accordion__panel stack">
+              <p>[Two or three sentences about topic 1.]</p>
+              <p><a class="btn btn--primary" href="contact.html">[Action label]</a></p>
+            </div>
+          </details>
+          <details class="accordion__item" name="accordion-vertical">
+            <summary class="accordion__trigger">[Topic 2]</summary>
+            <div class="accordion__panel stack">
+              <p>[Two or three sentences about topic 2.]</p>
+              <p><a class="btn btn--primary" href="contact.html">[Action label]</a></p>
+            </div>
+          </details>
+          <details class="accordion__item" name="accordion-vertical">
+            <summary class="accordion__trigger">[Topic 3]</summary>
+            <div class="accordion__panel stack">
+              <p>[Two or three sentences about topic 3.]</p>
+              <p><a class="btn btn--primary" href="contact.html">[Action label]</a></p>
+            </div>
+          </details>
+          <details class="accordion__item" name="accordion-vertical">
+            <summary class="accordion__trigger">[Topic 4]</summary>
+            <div class="accordion__panel stack">
+              <p>[Two or three sentences about topic 4.]</p>
+              <p><a class="btn btn--primary" href="contact.html">[Action label]</a></p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -1349,6 +1460,82 @@
             <p>[One or two sentences about this step.]</p>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <!-- Tabs horizontal — a row of tabs over one panel. One tab per panel, same order. The tab with
+         aria-selected="true" starts open. Left and Right move between tabs; many tabs scroll sideways
+         on a phone. Without JavaScript the list is hidden and every panel shows under its own heading. -->
+    <section class="section section--tabs" id="tabs-horizontal" aria-labelledby="tabs-horizontal-title">
+      <div class="column stack stack--loose">
+        <h2 id="tabs-horizontal-title">[Heading]</h2>
+        <div class="tabs" data-js="tabs">
+          <div class="tabs__list" data-js="tabs-list" aria-label="[What the tabs choose between]">
+            <button class="tabs__tab" type="button" aria-selected="true" data-js="tab">[Tab 1]</button>
+            <button class="tabs__tab" type="button" data-js="tab">[Tab 2]</button>
+            <button class="tabs__tab" type="button" data-js="tab">[Tab 3]</button>
+            <button class="tabs__tab" type="button" data-js="tab">[Tab 4]</button>
+          </div>
+          <div class="tabs__panel" data-js="tab-panel">
+            <h3 class="tabs__fallback-title">[Tab 1]</h3>
+            <p>[Two or three sentences for tab 1.]</p>
+            <p><a class="btn btn--primary" href="contact.html">[Action label]</a></p>
+          </div>
+          <div class="tabs__panel" data-js="tab-panel">
+            <h3 class="tabs__fallback-title">[Tab 2]</h3>
+            <p>[Two or three sentences for tab 2.]</p>
+            <p><a class="btn btn--primary" href="contact.html">[Action label]</a></p>
+          </div>
+          <div class="tabs__panel" data-js="tab-panel">
+            <h3 class="tabs__fallback-title">[Tab 3]</h3>
+            <p>[Two or three sentences for tab 3.]</p>
+            <p><a class="btn btn--primary" href="contact.html">[Action label]</a></p>
+          </div>
+          <div class="tabs__panel" data-js="tab-panel">
+            <h3 class="tabs__fallback-title">[Tab 4]</h3>
+            <p>[Two or three sentences for tab 4.]</p>
+            <p><a class="btn btn--primary" href="contact.html">[Action label]</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabs vertical — the tab list stands on the left, the panel on the right (on phones the list
+         sits above the panel). Add .tabs--vertical to .tabs AND aria-orientation="vertical" to the list:
+         the script reads it so Up and Down move between tabs. One tab per panel, same order.
+         The tab with aria-selected="true" starts open. Without JavaScript the list is hidden and
+         every panel shows under its own heading. -->
+    <section class="section section--tabs section--alt" id="tabs-vertical" aria-labelledby="tabs-vertical-title">
+      <div class="column stack stack--loose">
+        <h2 id="tabs-vertical-title">[Heading]</h2>
+        <div class="tabs tabs--vertical" data-js="tabs">
+          <div class="tabs__list" data-js="tabs-list" aria-orientation="vertical" aria-label="[What the tabs choose between]">
+            <button class="tabs__tab" type="button" aria-selected="true" data-js="tab">[Tab 1]</button>
+            <button class="tabs__tab" type="button" data-js="tab">[Tab 2]</button>
+            <button class="tabs__tab" type="button" data-js="tab">[Tab 3]</button>
+            <button class="tabs__tab" type="button" data-js="tab">[Tab 4]</button>
+          </div>
+          <div class="tabs__panel" data-js="tab-panel">
+            <h3 class="tabs__fallback-title">[Tab 1]</h3>
+            <p>[Two or three sentences for tab 1.]</p>
+            <p><a class="btn btn--primary" href="contact.html">[Action label]</a></p>
+          </div>
+          <div class="tabs__panel" data-js="tab-panel">
+            <h3 class="tabs__fallback-title">[Tab 2]</h3>
+            <p>[Two or three sentences for tab 2.]</p>
+            <p><a class="btn btn--primary" href="contact.html">[Action label]</a></p>
+          </div>
+          <div class="tabs__panel" data-js="tab-panel">
+            <h3 class="tabs__fallback-title">[Tab 3]</h3>
+            <p>[Two or three sentences for tab 3.]</p>
+            <p><a class="btn btn--primary" href="contact.html">[Action label]</a></p>
+          </div>
+          <div class="tabs__panel" data-js="tab-panel">
+            <h3 class="tabs__fallback-title">[Tab 4]</h3>
+            <p>[Two or three sentences for tab 4.]</p>
+            <p><a class="btn btn--primary" href="contact.html">[Action label]</a></p>
+          </div>
+        </div>
       </div>
     </section>
 

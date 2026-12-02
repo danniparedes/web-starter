@@ -127,6 +127,10 @@
   --avatar-size:           2.25rem;            /* round logo in the sources card */
   --meter-segment-height:  0.5rem;          /* one segment of a meter bar */
   --timeline-dot-size:     1rem;            /* plain timeline marker; numbered markers use --icon-button-size */
+  --accordion-h-height:    22rem;           /* height of the horizontal accordion row (tablets and up) */
+  --accordion-h-rail:       4.5rem;          /* width of a closed panel: number + vertical title */
+  --accordion-h-content-min: 18rem;          /* narrowest the open text is laid out (stops text reflow while a panel slides) */
+  --tabs-list-width:        16rem;           /* width of the tab list in vertical tabs */
 
   /* ---- Site logo size (header + footer; replace with real logo dimensions) ---- */
   --site-logo-width:  10rem;
@@ -164,4 +168,5 @@
 
   /* ---- Motion ---- */
   --transition: 150ms ease;
+  --transition-slow: 350ms ease;   /* panels that slide open (horizontal accordion) */
 }

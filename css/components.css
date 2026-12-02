@@ -1329,6 +1329,258 @@
 .faq--numbered .faq__item > p { padding-left: var(--icon-button-size); }
 
 /* --------------------------------------------------------------------------
+   COMPONENT: accordion  (vertical: boxed panels, one open at a time)
+   Use when : sections of richer content (text, a list, a button) that open under
+              their title. For plain questions and answers use .faq.
+   Markup   : <div class="accordion"><details class="accordion__item" name="group-name">
+                <summary class="accordion__trigger">..</summary>
+                <div class="accordion__panel">..</div></details></div>
+   Rules    : - No JavaScript: the browser's <details> element does the work.
+              - Items with the same name="" open one at a time. Give each accordion on
+                a page its own name. Browsers that do not know name="" let several stay open.
+   -------------------------------------------------------------------------- */
+.accordion { display: grid; gap: var(--space-2); }
+.accordion__item {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  overflow: hidden;
+}
+.accordion__item[open] { border-color: var(--color-primary); }
+.accordion__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.accordion__trigger::-webkit-details-marker { display: none; }
+.accordion__trigger::after {
+  content: "+";
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--icon-button-size-small);
+  height: var(--icon-button-size-small);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  transition: background var(--transition), color var(--transition);
+}
+.accordion__item[open] > .accordion__trigger::after {
+  content: "\2212";
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+.accordion__panel {
+  padding: 0 var(--space-4) var(--space-4);
+  color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   COMPONENT: accordion-h  (horizontal: side-by-side panels, one wide at a time)
+   Use when : three to five short topics that can sit in one row (services, steps,
+              programs). Tablets and up: a row where the open panel is wide and the
+              others are narrow strips with a vertical title. Phones: the same panels
+              stacked, one open at a time.
+   Markup   : <div class="accordion-h" data-js="accordion-h">
+                <div class="accordion-h__item is-open" data-js="accordion-h-item">
+                  <h3 class="accordion-h__heading"><button class="accordion-h__trigger"
+                    type="button" aria-expanded="true" data-js="accordion-h-trigger">
+                    <span class="accordion-h__title">..</span></button></h3>
+                  <div class="accordion-h__panel" data-js="accordion-h-panel">
+                    <div class="accordion-h__content">..</div></div></div> ..</div>
+   Rules    : - Exactly one item has is-open (and aria-expanded="true"); main.js keeps it so.
+              - Numbers come from CSS counters, like .steps.
+              - Without JavaScript every panel stays open and stacked: nothing is lost.
+   Needs    : main.js (initAccordionRows). IDs and aria-controls are added by the script.
+   -------------------------------------------------------------------------- */
+.accordion-h { display: grid; gap: var(--space-2); counter-reset: accordion-h; }
+.accordion-h__item {
+  counter-increment: accordion-h;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  overflow: hidden;
+}
+.accordion-h__item.is-open { border-color: var(--color-primary); }
+.accordion-h__heading { margin: 0; font: inherit; }
+.accordion-h__trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: default;                 /* a plain heading until JavaScript runs */
+}
+.accordion-h__trigger::before {
+  content: counter(accordion-h, decimal-leading-zero);
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;      /* 01 and 02 take the same width */
+  font-weight: 700;
+}
+.accordion-h__content { padding: 0 var(--space-4) var(--space-4); color: var(--color-text-muted); }
+
+/* Phones with JavaScript: stacked, the closed panels fold away. */
+.js .accordion-h__trigger { cursor: pointer; }
+.js .accordion-h__item:not(.is-open) .accordion-h__panel { display: none; }
+.js .accordion-h__trigger::after {
+  content: "+";
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--icon-button-size-small);
+  height: var(--icon-button-size-small);
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+.js .accordion-h__item.is-open .accordion-h__trigger::after {
+  content: "\2212";
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+
+/* Tablets and up with JavaScript: one row. The open item takes all the free width;
+   a closed item is only its strip (the rail). */
+@media (min-width: 48em) {
+  .js .accordion-h {
+    display: flex;
+    height: var(--accordion-h-height);
+  }
+  .js .accordion-h__item {
+    display: flex;
+    flex: 0 1 var(--accordion-h-rail);       /* closed: just the rail */
+    min-width: var(--accordion-h-rail);
+    transition: flex-grow var(--transition-slow), border-color var(--transition);
+  }
+  .js .accordion-h__item.is-open { flex-grow: 1; }
+  .js .accordion-h__heading { display: flex; flex: none; }
+  .js .accordion-h__trigger {
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    width: var(--accordion-h-rail);
+    height: 100%;
+    padding: var(--space-3) 0;
+    background: var(--color-surface);
+    transition: background var(--transition), color var(--transition);
+  }
+  .js .accordion-h__trigger::after { display: none; }
+  .js .accordion-h__item.is-open .accordion-h__trigger {
+    background: var(--color-primary);
+    color: var(--color-primary-contrast);
+  }
+  .js .accordion-h__item.is-open .accordion-h__trigger::before { color: inherit; }
+  .accordion-h__title {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);               /* reads from the bottom up */
+  }
+  /* The closed panel is only hidden (not removed) so it can fade and slide. */
+  .js .accordion-h__item:not(.is-open) .accordion-h__panel {
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+  }
+  .js .accordion-h__panel {
+    flex: 1;
+    min-width: 0;
+    overflow: auto;
+    padding: var(--space-4) 0;
+    transition: opacity var(--transition);
+  }
+  .js .accordion-h__item.is-open .accordion-h__panel { transition-delay: var(--transition); }
+  .js .accordion-h__content {
+    min-width: var(--accordion-h-content-min);
+    padding-block: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   COMPONENT: tabs  (horizontal tab bar over one panel; add --vertical for a side list)
+   Use when : one set of content shown in parts the visitor picks (programs by level,
+              plans, a day by day view). Not for steps that must be read in order.
+   Markup   : <div class="tabs" data-js="tabs">
+                <div class="tabs__list" data-js="tabs-list" aria-label="[What the tabs choose]">
+                  <button class="tabs__tab" type="button" data-js="tab">[Tab 1]</button> ..</div>
+                <div class="tabs__panel" data-js="tab-panel">
+                  <h3 class="tabs__fallback-title">[Tab 1]</h3> ..content..</div> ..</div>
+              Vertical: add .tabs--vertical to .tabs AND aria-orientation="vertical" to
+              the list (the script reads it to choose the arrow keys).
+   Rules    : - One tab per panel, in the same order. Add aria-selected="true" to the tab
+                that starts open (the first one if none).
+              - Without JavaScript the tab list is hidden and every panel shows under its
+                own heading (.tabs__fallback-title), so no content is lost.
+              - With JavaScript the script adds the roles, ids and aria-controls, handles
+                the arrow keys, Home and End, and hides the panels that are not selected.
+   Needs    : main.js (initTabs).
+   -------------------------------------------------------------------------- */
+.tabs { display: grid; gap: var(--space-4); }
+.tabs__list { display: none; }
+.js .tabs__list {
+  display: flex;
+  gap: var(--space-1);
+  border-bottom: 1px solid var(--color-border);
+  overflow-x: auto;                          /* many tabs on a phone scroll sideways */
+}
+.js .tabs__fallback-title { display: none; }
+.tabs__panel { display: grid; gap: var(--space-3); align-content: start; }
+.tabs__panel[hidden] { display: none; }      /* beats the display rule above (the script hides unselected panels) */
+.tabs__tab {
+  flex: none;
+  margin-bottom: -1px;                       /* the active underline sits on the list's line */
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition);
+}
+.tabs__tab:hover { color: var(--color-text); }
+.tabs__tab[aria-selected="true"] {
+  color: var(--color-text);
+  border-bottom-color: var(--color-primary);
+}
+
+/* Vertical: the list stands on the left (above the panel on phones). */
+.tabs--vertical .tabs__list,
+.js .tabs--vertical .tabs__list {
+  flex-direction: column;
+  gap: var(--space-1);
+  border-bottom: 0;
+  border-left: 1px solid var(--color-border);
+  overflow-x: visible;
+}
+.tabs--vertical .tabs__tab {
+  margin: 0 0 0 -1px;                        /* the active bar sits on the list's line */
+  border-bottom: 0;
+  border-left: 3px solid transparent;
+  text-align: left;
+}
+.tabs--vertical .tabs__tab[aria-selected="true"] {
+  border-left-color: var(--color-primary);
+  background: var(--color-surface);
+}
+@media (min-width: 48em) {
+  .tabs--vertical {
+    grid-template-columns: var(--tabs-list-width) 1fr;
+    gap: var(--space-5);
+    align-items: start;
+  }
+}
+
+/* --------------------------------------------------------------------------
    COMPONENT: section-label  (small "03 / Selected work" tag above a heading)
    Use when : an editorial look: a thin line, a number and a label above the heading.
    Markup   : <p class="section-label"><span class="section-label__number">03</span>

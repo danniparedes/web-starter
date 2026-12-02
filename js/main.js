@@ -593,6 +593,122 @@ function initTiles() {
 }
 
 /* --------------------------------------------------------------------------
+   HELPER: move focus along a row of controls with the keyboard
+   Takes the controls, the one that has focus, the key pressed and which keys mean
+   "previous" and "next". Home and End jump to the first and last control.
+   Returns the control that should get focus, or null when the key is not ours.
+   -------------------------------------------------------------------------- */
+function keyTarget(controls, current, key, previousKeys, nextKeys) {
+  var index = Array.prototype.indexOf.call(controls, current);
+  if (previousKeys.indexOf(key) !== -1) return controls[(index - 1 + controls.length) % controls.length];
+  if (nextKeys.indexOf(key) !== -1) return controls[(index + 1) % controls.length];
+  if (key === 'Home') return controls[0];
+  if (key === 'End') return controls[controls.length - 1];
+  return null;
+}
+
+/* --------------------------------------------------------------------------
+   BEHAVIOR: horizontal accordion (.accordion-h)
+   Needs : data-js="accordion-h" on the wrapper; inside it, per panel,
+           data-js="accordion-h-item" (the panel), "accordion-h-trigger" (the button)
+           and "accordion-h-panel" (the content).
+   Does  : opens the clicked panel and closes the others (one is always open);
+           keeps aria-expanded true; adds ids and aria-controls; arrow keys, Home and
+           End move focus between the buttons.
+   Why   : without this file every panel stays open and readable (CSS only folds
+           panels when the .js class is on <html>).
+   -------------------------------------------------------------------------- */
+function initAccordionRows() {
+  var groups = document.querySelectorAll('[data-js="accordion-h"]');
+  Array.prototype.forEach.call(groups, function (group, g) {
+    var items = group.querySelectorAll('[data-js="accordion-h-item"]');
+    var triggers = group.querySelectorAll('[data-js="accordion-h-trigger"]');
+    var panels = group.querySelectorAll('[data-js="accordion-h-panel"]');
+    if (!items.length || items.length !== triggers.length || items.length !== panels.length) return;
+
+    function open(index) {
+      Array.prototype.forEach.call(items, function (item, i) {
+        item.classList.toggle('is-open', i === index);
+        triggers[i].setAttribute('aria-expanded', i === index ? 'true' : 'false');
+      });
+    }
+
+    var start = 0;
+    Array.prototype.forEach.call(items, function (item, i) {
+      var base = 'accordion-h-' + g + '-' + i;
+      triggers[i].id = base + '-trigger';
+      panels[i].id = base + '-panel';
+      triggers[i].setAttribute('aria-controls', panels[i].id);
+      panels[i].setAttribute('role', 'region');
+      panels[i].setAttribute('aria-labelledby', triggers[i].id);
+      if (item.classList.contains('is-open')) start = i;
+      triggers[i].addEventListener('click', function () { open(i); });
+      triggers[i].addEventListener('keydown', function (event) {
+        var target = keyTarget(triggers, triggers[i], event.key, ['ArrowLeft', 'ArrowUp'], ['ArrowRight', 'ArrowDown']);
+        if (target) { event.preventDefault(); target.focus(); }
+      });
+    });
+    open(start);
+  });
+}
+
+/* --------------------------------------------------------------------------
+   BEHAVIOR: tabs (.tabs, horizontal or vertical)
+   Needs : data-js="tabs" on the wrapper; inside it data-js="tabs-list" (the row of
+           buttons), one data-js="tab" button per panel and one data-js="tab-panel" per
+           tab, in the same order. aria-selected="true" on the tab that starts open
+           (the first one if none). aria-orientation="vertical" on the list for vertical tabs.
+   Does  : adds the roles, ids and aria-controls; shows only the selected panel;
+           arrow keys move to and open the next tab (Left/Right for a horizontal list,
+           Up/Down for a vertical one); Home and End jump to the first and last tab.
+   Why   : without this file the tab list is hidden by CSS and every panel is shown
+           under its own heading.
+   -------------------------------------------------------------------------- */
+function initTabs() {
+  var groups = document.querySelectorAll('[data-js="tabs"]');
+  Array.prototype.forEach.call(groups, function (group, g) {
+    var list = group.querySelector('[data-js="tabs-list"]');
+    var tabs = group.querySelectorAll('[data-js="tab"]');
+    var panels = group.querySelectorAll('[data-js="tab-panel"]');
+    if (!list || !tabs.length || tabs.length !== panels.length) return;
+
+    var vertical = list.getAttribute('aria-orientation') === 'vertical';
+    var previousKeys = vertical ? ['ArrowUp'] : ['ArrowLeft'];
+    var nextKeys = vertical ? ['ArrowDown'] : ['ArrowRight'];
+
+    function select(index, moveFocus) {
+      Array.prototype.forEach.call(tabs, function (tab, i) {
+        var selected = i === index;
+        tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+        tab.tabIndex = selected ? 0 : -1;       // only the selected tab is in the Tab order
+        panels[i].hidden = !selected;
+      });
+      if (moveFocus) tabs[index].focus();
+    }
+
+    list.setAttribute('role', 'tablist');
+    var start = 0;
+    Array.prototype.forEach.call(tabs, function (tab, i) {
+      var base = 'tabs-' + g + '-' + i;
+      tab.id = base + '-tab';
+      panels[i].id = base + '-panel';
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', panels[i].id);
+      panels[i].setAttribute('role', 'tabpanel');
+      panels[i].setAttribute('aria-labelledby', tab.id);
+      panels[i].tabIndex = 0;                   // lets keyboard users reach a panel with no links in it
+      if (tab.getAttribute('aria-selected') === 'true') start = i;
+      tab.addEventListener('click', function () { select(i, false); });
+      tab.addEventListener('keydown', function (event) {
+        var target = keyTarget(tabs, tab, event.key, previousKeys, nextKeys);
+        if (target) { event.preventDefault(); select(Array.prototype.indexOf.call(tabs, target), true); }
+      });
+    });
+    select(start, false);
+  });
+}
+
+/* --------------------------------------------------------------------------
    INIT: run every behavior once
    -------------------------------------------------------------------------- */
 function init() {
@@ -608,6 +724,8 @@ function init() {
   initLottie();
   initConsent();
   initTiles();
+  initAccordionRows();
+  initTabs();
 }
 
 init();

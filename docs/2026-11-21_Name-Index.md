@@ -4,7 +4,7 @@ Every structure we built has ONE name. Use the name when you ask for it ("add Fl
 
 ## Rules
 
-1. A name is short, Title Case and unique in this list. Families share a first word so they sit together: Hero (giant type, image, video), Timeline (itinerary, process), Contact (band, split), Logo (bar, strip), Stats (card, strip), FAQ (numbered).
+1. A name is short, Title Case and unique in this list. Families share a first word so they sit together: Accordion (horizontal, vertical), Tabs (horizontal, vertical), Hero (giant type, image, video), Timeline (itinerary, process), Contact (band, split), Logo (bar, strip), Stats (card, strip), FAQ (numbered).
 2. Never rename a structure that is already used. If a rename is unavoidable, keep the old name in "Also called".
 3. A new structure is not finished until it has a name here, a row in `docs/2026-11-12_Patterns.md`, and a block in the Patterns catalog. Keep every list in the template A to Z (menus for clients keep the visitor's order: Home first).
 4. "Old" numbers (like 5.16) are the retired catalog numbers; they appear in earlier chats and notes only.
@@ -16,6 +16,8 @@ Every structure we built has ONE name. Use the name when you ask for it ("add Fl
 | 404 page | Page | `pages/404.php` | Page not found |  |
 | About me | Section | `section--about-me` | Sticky portrait + story | About me (old 5.20) |
 | About me page | Page | `pages/about-me.php` | Personal-brand page: portrait, story, offerings, logo bar |  |
+| Accordion horizontal | Section | `section--accordion` + `.accordion-h` | Side-by-side panels: the open one is wide, the others are narrow strips with a vertical title |  |
+| Accordion vertical | Section | `section--accordion` + `.accordion` | Boxed panels that open under their title, one at a time, no JavaScript |  |
 | About text | Section | `section--about` (Home) | Heading + one paragraph | About (old Home 5.2) |
 | Admissions page | Page | `pages/admissions.php` | Dates, tuition, FAQ, inquiry form |  |
 | All-pages index | Page | `pages/all-pages.php` | Index of every page, grouped, A to Z | All pages |
@@ -107,6 +109,8 @@ Every structure we built has ONE name. Use the name when you ask for it ("add Fl
 | Store page | Page | `pages/store.php` | Store design; cart and checkout not built |  |
 | Summary box | Component | `.summary` | Order total box |  |
 | Table | Component | `.table` | Data table that scrolls sideways on phones |  |
+| Tabs horizontal | Section | `section--tabs` + `.tabs` | Tab bar over one panel | Tabs |
+| Tabs vertical | Section | `section--tabs` + `.tabs--vertical` | Tab list on the left, panel on the right | Side tabs |
 | Tall tiles | Section | `section--tiles` | Tall photo tiles in a swipe row, caption on the foot | Tall tiles + swipe row (old 5.25) |
 | Team cards | Section | `section--team` | Round photo, name, role | (old 5.8) |
 | Team page | Page | `pages/team.php` | People cards, testimonials |  |
