@@ -5,7 +5,7 @@ Newest entry on top. One block per work session. Every change to the template ad
 ## 2026-12-10
 
 ### Moved
-- **Discovery files moved to the design-architecture repo** (commit HASH): `2026-11-13_01_Client-Questionnaire_EN.md` and `2026-11-13_02_Design-From-Questionnaire.md` now live in `danniparedes/design-architecture`, folder `discovery/`, where the design step starts. The copies here are in `_archive/`. README, Launch Guide step 0, Conventions and both skill copies point there.
+- **Discovery files moved to the design-architecture repo** (commit 983b352): `2026-11-13_01_Client-Questionnaire_EN.md` and `2026-11-13_02_Design-From-Questionnaire.md` now live in `danniparedes/design-architecture`, folder `discovery/`, where the design step starts. The copies here are in `_archive/`. README, Launch Guide step 0, Conventions and both skill copies point there.
 
 ### Added
 - **Hero split, Model card, Color gallery, Mobile action bar** (commit e8e899b). Four sections first drawn for a client job, rebuilt here as generic patterns with bracket placeholders. Markup in `pages/patterns.php` and `templates/patterns.html`; Hero split in `css/sections.css`; Model card (`.model-card`), Color gallery (`.swatch`, `.tabs--swatches`) and Mobile action bar (`.action-bar`) in `css/components.css`; new tokens `--swatch-1..4`, `--model-card-min`, `--swatch-size`, `--action-bar-room`, `--action-bar-demo-max`. Color gallery reuses `initTabs` (no new JavaScript). Name Index, Patterns, Checklist, Media Specs and both skill copies updated.
