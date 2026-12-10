@@ -4,6 +4,9 @@ Newest entry on top. One block per work session. Every change to the template ad
 
 ## 2026-12-10
 
+### Added
+- **Hero split, Model card, Color gallery, Mobile action bar** (commit HASH). Four sections first drawn for a client job, rebuilt here as generic patterns with bracket placeholders. Markup in `pages/patterns.php` and `templates/patterns.html`; Hero split in `css/sections.css`; Model card (`.model-card`), Color gallery (`.swatch`, `.tabs--swatches`) and Mobile action bar (`.action-bar`) in `css/components.css`; new tokens `--swatch-1..4`, `--model-card-min`, `--swatch-size`, `--action-bar-room`, `--action-bar-demo-max`. Color gallery reuses `initTabs` (no new JavaScript). Name Index, Patterns, Checklist, Media Specs and both skill copies updated.
+
 ### Changed
 - **The skill's text now lives in this repo** (commit 8780299): `.claude/skills/web-starter-agency/SKILL.md` is the master copy of the Claude skill; `.agents/skills/web-starter-agency/SKILL.md` stays the Codex copy and follows it. AGENTS.md and README updated.
 - Both copies point to the `design-architecture` skill's section catalog (`docs/2026-12-10_Section-Catalog.md` in `danniparedes/design-architecture`), which lists every Name Index name and whether it has a wireframe component.

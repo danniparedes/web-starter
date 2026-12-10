@@ -2256,3 +2256,131 @@ a.row__link:hover .row__title { color: var(--color-primary); }
   .overlap--reverse .overlap__media { grid-column: 5 / -1; }
   .overlap--reverse .overlap__card { grid-column: 1 / span 6; }
 }
+
+/* --------------------------------------------------------------------------
+   COMPONENT: model-card  (Model card: photo, name, price, three figures, two actions)
+   Use when : a few models, products or plans the visitor compares side by side.
+   Markup   : <ul class="grid model-cards"><li><article class="card model-card">
+                <figure class="figure">..</figure>
+                <h3 class="model-card__title">..</h3><p class="model-card__price">..</p>
+                <dl class="facts">..3 rows..</dl>
+                <p class="model-card__actions"> 2 buttons </p></article></li>..</ul>
+   Rules    : - Same three figures, same order, on every card.
+              - Price and figures only with a document from the client.
+              - Cards in a row share one height; the buttons sit at the foot.
+   -------------------------------------------------------------------------- */
+.model-cards {
+  grid-template-columns: repeat(auto-fit, minmax(var(--model-card-min), 1fr));
+  padding: 0;
+  list-style: none;
+}
+.model-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: 100%;
+}
+.model-card__title { margin: 0; }
+.model-card__price { font-weight: 600; color: var(--color-primary); }
+.model-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: auto;            /* pushes the buttons to the foot of the card */
+}
+.model-card__actions .btn { flex: 1 1 auto; justify-content: center; }
+
+/* --------------------------------------------------------------------------
+   COMPONENT: swatch  (Color gallery: Tabs whose tabs are color swatches)
+   Use when : the visitor picks a color and sees the photos of that color.
+   Markup   : <div class="tabs tabs--swatches" data-js="tabs">
+                <div class="tabs__list" data-js="tabs-list" aria-label="[Colors]">
+                  <button class="tabs__tab swatch swatch--1" type="button" data-js="tab">
+                    <span class="swatch__chip" aria-hidden="true"></span>[Color name]</button> ..</div>
+                <div class="tabs__panel" data-js="tab-panel">
+                  <h3 class="tabs__fallback-title">[Color name]</h3>
+                  <div class="color-gallery__photos"> 3 figures </div></div> ..</div>
+   Rules    : - The color name stays visible beside the chip (color alone is not enough).
+              - Colors come from --swatch-1 .. --swatch-4 in tokens.css; add more the same way.
+   Needs    : main.js (initTabs), like Tabs horizontal.
+   -------------------------------------------------------------------------- */
+.js .tabs--swatches .tabs__list {
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  border-bottom: 0;
+  overflow-x: visible;
+}
+.tabs--swatches .swatch {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  margin-bottom: 0;
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 0;
+  font-size: var(--text-sm);
+}
+.swatch__chip {
+  width: var(--swatch-size);
+  height: var(--swatch-size);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--swatch-color);
+  box-shadow: 0 0 0 3px var(--color-bg);
+  transition: box-shadow var(--transition);
+}
+.tabs--swatches .swatch[aria-selected="true"] .swatch__chip {
+  box-shadow: 0 0 0 3px var(--color-bg), 0 0 0 5px var(--color-primary);
+}
+.swatch--1 { --swatch-color: var(--swatch-1); }
+.swatch--2 { --swatch-color: var(--swatch-2); }
+.swatch--3 { --swatch-color: var(--swatch-3); }
+.swatch--4 { --swatch-color: var(--swatch-4); }
+
+.color-gallery__photos {
+  display: grid;
+  gap: var(--space-3);
+}
+@media (min-width: 48em) {
+  .color-gallery__photos { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* --------------------------------------------------------------------------
+   COMPONENT: action-bar  (Mobile action bar: one or two actions fixed to the screen foot)
+   Use when : phones need the main action (call, book, WhatsApp) always in reach.
+   Markup   : <nav class="action-bar" aria-label="[Quick actions]">
+                <a class="btn btn--outline" href="..">..</a>
+                <a class="btn btn--primary" href="..">..</a></nav>   (once, before </body>)
+   Rules    : - Phones only: hidden from 48em up.
+              - The page gets room at its foot (--action-bar-room) so the bar never covers it.
+              - The chat bubble hides on phones while the bar is on the page.
+              - .action-bar--demo shows the bar in place at every width (Patterns catalog only).
+   -------------------------------------------------------------------------- */
+.action-bar {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: var(--z-floating);
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  padding-bottom: max(var(--space-2), env(safe-area-inset-bottom));   /* clears the phone's home bar */
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+.action-bar .btn { flex: 1 1 0; justify-content: center; white-space: nowrap; }
+.action-bar--demo {
+  position: static;
+  max-width: var(--action-bar-demo-max);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+@media (max-width: 47.99em) {
+  body:has(.action-bar:not(.action-bar--demo)) { padding-bottom: var(--action-bar-room); }
+  body:has(.action-bar:not(.action-bar--demo)) .chat-bubble { display: none; }
+}
+@media (min-width: 48em) {
+  .action-bar:not(.action-bar--demo) { display: none; }
+}
+@media print { .action-bar { display: none; } }

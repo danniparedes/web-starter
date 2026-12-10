@@ -58,6 +58,14 @@
   --color-on-media:       #ffffff;               /* text color on top of media */
   --tile-caption-overlay: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0));  /* darkens the foot of a tile photo */
 
+  /* ---- Color gallery swatches (one per color the visitor can pick) ----
+     Placeholder greys: replace them with the real product colors for each client.
+     A swatch always shows its color name too, so these never need a contrast pair. */
+  --swatch-1: #f4f6f8;
+  --swatch-2: #9aa3ad;
+  --swatch-3: #55606e;
+  --swatch-4: #1b1f24;
+
   /* ---- Glass card (frosted panel over a photo) ----
      Tinted dark on purpose: even over a pure white photo (worst case, after the media
      overlay) white text stays above 4.5:1. Worked out with the contrast script, 2026-11-15. */
@@ -139,6 +147,10 @@
   --marquee-gap:            var(--space-5);  /* space between logos in the marquee */
   --story-step-min-height:  80vh;            /* Sticky scroll story: scroll room each step gets (tablets and up) */
   --overlap-shift:          var(--space-5);  /* how far an overlap card sticks out past the photo edge */
+  --model-card-min:         18rem;           /* Model card: narrowest a card gets before the grid drops a column */
+  --swatch-size:            2.5rem;          /* Color gallery: round color chip in each swatch */
+  --action-bar-room:        5rem;            /* Mobile action bar: room left at the page foot so the bar never covers it */
+  --action-bar-demo-max:    24rem;           /* Mobile action bar: width of the in-place demo in the Patterns catalog */
 
   /* ---- Site logo size (header + footer; replace with real logo dimensions) ---- */
   --site-logo-width:  10rem;

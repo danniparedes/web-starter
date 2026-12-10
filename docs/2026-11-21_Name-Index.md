@@ -35,6 +35,7 @@ Every structure we built has ONE name. Use the name when you ask for it ("add Fl
 | Card | Component | `.card` | Plain card |  |
 | Chat bubble | Page frame | `.chat-bubble` | Floating WhatsApp button, bottom of every page |  |
 | Chips | Component | `.chips` | Category links as small pills |  |
+| Color gallery | Section | `section--color-gallery` + `.tabs--swatches` | Round color swatches; picking one shows that color's photos (Tabs horizontal with swatches as tabs) | Colors and gallery, Color picker |
 | Company details | Component | `.company` | Name, address, phone, email (footer) |  |
 | Complete form | Component | `pages/forms.php` #complete-form | Form with every field type |  |
 | Contact band | Section | `section--contact` (Home) | Closing heading, text, button | Contact / call to action (old Home 5.8) |
@@ -66,6 +67,7 @@ Every structure we built has ONE name. Use the name when you ask for it ("add Fl
 | Header | Page frame | `section--header` | Logo, menu, social icons |  |
 | Hero full bleed | Section | `section--hero-image` | Big type over one still photo that runs edge to edge, no video | Hero image, Image hero (big type) (old 5.16) |
 | Hero giant type | Section | `section--hero-type` | Huge headline with a portrait photo overlapping it | Giant-type hero (old 5.28) |
+| Hero split | Section | `section--hero-split` | Title, subtitle, detail line and two buttons beside one photo; stacked on phones | Product hero, Split hero |
 | Hero video | Section | `section--hero` (Home) | Video background, promise, button, pause button | Hero (old Home 5.1) |
 | Home page | Page | `pages/index.php` | Hero video through Contact band |  |
 | Icons | Section | `.icon`, `assets/icons/sprite.svg` | The line-icon set | (old 5.12) |
@@ -80,6 +82,8 @@ Every structure we built has ONE name. Use the name when you ask for it ("add Fl
 | Lottie | Section | `.lottie` | Small animation: icon or loader | (old 5.13) |
 | Magazine grid | Section | `section--magazine` + `.magazine` | One lead story with a big photo beside a column of smaller stories | |
 | Masonry | Section | `section--masonry` + `.masonry` | Photos of different heights packed in columns with no gaps | Pinterest grid |
+| Mobile action bar | Page frame | `.action-bar` | One or two actions fixed to the foot of the screen on phones only; hides the chat bubble there | Sticky mobile bar, Fixed phone bar |
+| Model card | Section | `section--model-cards` + `.model-card` | Grid of cards: photo, name, price line, three key figures, two buttons | Product card, Vehicle card |
 | Media background | Component | `.media-bg` | Photo or video behind a section |  |
 | Media toggle | Component | `.media-toggle` | Pause / play button for a moving background |  |
 | Menu | Page frame | `.nav` | Main menu with one level of children |  |

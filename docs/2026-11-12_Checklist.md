@@ -42,6 +42,10 @@ Run through this before calling any page done. Each item is verifiable.
 - [ ] Floating proof cards: every number, source and meter level has a real check and date; logos have permission; lime figure only on the dark card.
 - [ ] Giant-type hero: headline is one or two short words; exactly one `h1` on the page (use `h1` on the real home page); the photo is decoration.
 - [ ] Glass form card: white text readable over the real photo (check it, not the placeholder); form tested like any other form.
+- [ ] Model card: price and every figure come from a client document (or stay in brackets); the same three figures, in the same order, on every card.
+- [ ] Color gallery: every swatch shows its color name; `--swatch-*` tokens hold the real colors; each photo's `alt` names the color.
+- [ ] Mobile action bar (phones): the bar never covers the footer or the cookie banner; the chat bubble is hidden; the bar is gone from 48em up; `--demo` removed.
+- [ ] Hero split: exactly one `h1` on the page; both buttons easy to tap on a phone.
 - [ ] Dark bands: every dark color pair checked for contrast (text, muted text, primary, error, success); changes made in the `--dark-*` tokens only.
 - [ ] Gallery: every image has `alt`; the viewer opens, closes with Esc, and arrows move between images.
 - [ ] Form: labels present, spam-trap field empty, `php/handlers/contact.php` exists and was tested.

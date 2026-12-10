@@ -8,12 +8,14 @@ Every image, video and animation has one master size. Send files at these sizes 
 | Asymmetric editorial photos | 4:5 and 1:1 | 960 x 1200 (main), 800 x 800 (small) | JPG or WebP | The text card covers the main photo's lower right: keep the subject on the left. |
 | Bento tile photo | 1:1 | 1600 x 1600 | JPG or WebP | Tiles have different shapes, so keep the subject in the middle. |
 | Card / news / content image | 4:3 | 1200 x 900 | JPG or WebP | Subject kept near the center (edges may be cropped). |
+| Color gallery photos | 4:3 | 1200 x 900 | JPG or WebP | Three per color, same three views for every color so the visitor can compare. |
 | Divider / banner video | 12:5 | 1920 x 800 | MP4 + WebM | Phone version 1280 x 534 MP4. |
 | Divider poster | 12:5 | 1920 x 800 | JPG or WebP | First frame. |
 | Favicon / app icon | 1:1 | 512 x 512 | PNG | Simple shape, readable at tiny sizes. |
 | Gallery image | 4:3 | 1600 x 1200 | JPG or WebP | Opens large in the viewer. |
 | Giant-type hero photo | 4:5 | 960 x 1200 | JPG or WebP | Overlaps the headline: subject in the middle, simple background. |
 | Glass-form background | 16:10 | 1920 x 1200 | JPG or WebP | Landscape or interior; the panel and an overlay keep text readable. |
+| Hero split photo | 4:3 | 1200 x 900 | JPG or WebP | Seen first: a sharp photo, subject centered. |
 | Hero full bleed photo (no video) | 16:10 | 1920 x 1200 | JPG or WebP | Subject near the center; phones crop the sides. Text is white over a dark overlay, so avoid very bright photos. |
 | Hero poster | 16:9 | 1920 x 1080 | JPG or WebP | Exactly the video's first frame. |
 | Hero video | 16:9 | 1920 x 1080 | MP4 (H.264) + WebM | Also a 1280 x 720 MP4 for phones. No audio. |
@@ -24,6 +26,7 @@ Every image, video and animation has one master size. Send files at these sizes 
 | Magazine lead photo | 16:9 | 1600 x 900 | JPG or WebP | Same shape as the blog cover. |
 | Magazine thumbnail | 1:1 | 400 x 400 | JPG or WebP | Shown small (about 88 px): keep one clear subject. |
 | Masonry photos | mixed | 1200 wide, any height | JPG or WebP | Mix tall, square and wide on purpose; keep the shipped order of shapes. |
+| Model card photo | 4:3 | 1200 x 900 | JPG or WebP | Same angle and background for every model so the cards compare evenly. |
 | Overlap card photo | 3:2 | 1200 x 800 | JPG or WebP | The text card covers a lower corner: keep the subject away from it. |
 | Partner logos | any | height 48 | SVG or PNG | Transparent background. |
 | Project card / project image | 3:2 | 1200 x 800 | JPG or WebP | Same crop for every project so the grid looks even. |

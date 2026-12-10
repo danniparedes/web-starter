@@ -193,6 +193,7 @@
             <li><a href="#asymmetric-editorial">Asymmetric editorial</a></li>
             <li><a href="#bento">Bento grid</a></li>
             <li><a href="#cta">Call to action</a></li>
+            <li><a href="#color-gallery">Color gallery</a></li>
             <li><a href="#contact-form">Contact split</a></li>
             <li><a href="#dark">Dark section</a></li>
             <li><a href="#rows">Editorial rows</a></li>
@@ -208,6 +209,7 @@
             <li><a href="#glass-form">Glass form</a></li>
             <li><a href="#hero-image">Hero full bleed</a></li>
             <li><a href="#hero-type">Hero giant type</a></li>
+            <li><a href="#hero-split">Hero split</a></li>
             <li><a href="#icons">Icons</a></li>
             <li><a href="#logo-bar">Logo bar</a></li>
             <li><a href="#logo-marquee">Logo marquee</a></li>
@@ -217,6 +219,8 @@
             <li><a href="#lottie">Lottie</a></li>
             <li><a href="#magazine-grid">Magazine grid</a></li>
             <li><a href="#masonry">Masonry</a></li>
+            <li><a href="#mobile-action-bar">Mobile action bar</a></li>
+            <li><a href="#model-cards">Model card</a></li>
             <li><a href="#news">News cards</a></li>
             <li><a href="#offerings">Offerings</a></li>
             <li><a href="#overlap-cards">Overlap cards</a></li>
@@ -452,6 +456,85 @@
         <h2 id="cta-title">[Call to action]</h2>
         <p>[One short sentence that removes doubt.]</p>
         <p><a class="btn btn--light" href="contact.html">[Action label]</a></p>
+      </div>
+    </section>
+
+    <!-- Color gallery — one round swatch per color (a product, a uniform, a paint finish); picking a
+         swatch shows the photos of that color. It is Tabs horizontal with swatches as the tabs: same
+         script, same keys, and without JavaScript every color shows under its own heading.
+         SWATCH COLORS: .swatch--1 to .swatch--4 read --swatch-1 to --swatch-4 in css/tokens.css. Replace
+         those placeholder greys with the real colors, and keep the visible color name: color alone
+         tells nothing to a visitor who cannot see it.
+         IMAGE SLOTS (3 per color): replace each placeholder with
+           <img class="figure__img" src="../assets/img/color-1-1.jpg" alt="[Product] in [color name], [view]" width="1200" height="900" loading="lazy">
+         SIZE: master 1200 x 900 (4:3). -->
+    <section class="section section--color-gallery" id="color-gallery" aria-labelledby="color-gallery-title">
+      <div class="column stack stack--loose">
+        <h2 id="color-gallery-title">[Color gallery]</h2>
+        <div class="tabs tabs--swatches" data-js="tabs">
+          <div class="tabs__list" data-js="tabs-list" aria-label="[Colors available]">
+            <button class="tabs__tab swatch swatch--1" type="button" aria-selected="true" data-js="tab"><span class="swatch__chip" aria-hidden="true"></span>[Color 1]</button>
+            <button class="tabs__tab swatch swatch--2" type="button" data-js="tab"><span class="swatch__chip" aria-hidden="true"></span>[Color 2]</button>
+            <button class="tabs__tab swatch swatch--3" type="button" data-js="tab"><span class="swatch__chip" aria-hidden="true"></span>[Color 3]</button>
+            <button class="tabs__tab swatch swatch--4" type="button" data-js="tab"><span class="swatch__chip" aria-hidden="true"></span>[Color 4]</button>
+          </div>
+          <div class="tabs__panel" data-js="tab-panel">
+            <h3 class="tabs__fallback-title">[Color 1]</h3>
+            <div class="color-gallery__photos">
+              <figure class="figure">
+                <span class="figure__placeholder" data-size="1200 × 900">IMAGE</span>
+              </figure>
+              <figure class="figure">
+                <span class="figure__placeholder" data-size="1200 × 900">IMAGE</span>
+              </figure>
+              <figure class="figure">
+                <span class="figure__placeholder" data-size="1200 × 900">IMAGE</span>
+              </figure>
+            </div>
+          </div>
+          <div class="tabs__panel" data-js="tab-panel">
+            <h3 class="tabs__fallback-title">[Color 2]</h3>
+            <div class="color-gallery__photos">
+              <figure class="figure">
+                <span class="figure__placeholder" data-size="1200 × 900">IMAGE</span>
+              </figure>
+              <figure class="figure">
+                <span class="figure__placeholder" data-size="1200 × 900">IMAGE</span>
+              </figure>
+              <figure class="figure">
+                <span class="figure__placeholder" data-size="1200 × 900">IMAGE</span>
+              </figure>
+            </div>
+          </div>
+          <div class="tabs__panel" data-js="tab-panel">
+            <h3 class="tabs__fallback-title">[Color 3]</h3>
+            <div class="color-gallery__photos">
+              <figure class="figure">
+                <span class="figure__placeholder" data-size="1200 × 900">IMAGE</span>
+              </figure>
+              <figure class="figure">
+                <span class="figure__placeholder" data-size="1200 × 900">IMAGE</span>
+              </figure>
+              <figure class="figure">
+                <span class="figure__placeholder" data-size="1200 × 900">IMAGE</span>
+              </figure>
+            </div>
+          </div>
+          <div class="tabs__panel" data-js="tab-panel">
+            <h3 class="tabs__fallback-title">[Color 4]</h3>
+            <div class="color-gallery__photos">
+              <figure class="figure">
+                <span class="figure__placeholder" data-size="1200 × 900">IMAGE</span>
+              </figure>
+              <figure class="figure">
+                <span class="figure__placeholder" data-size="1200 × 900">IMAGE</span>
+              </figure>
+              <figure class="figure">
+                <span class="figure__placeholder" data-size="1200 × 900">IMAGE</span>
+              </figure>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1081,6 +1164,32 @@
       </div>
     </section>
 
+    <!-- Hero split — text on one side, one photo on the other (stacked on phones, text first).
+         For a product, a program or a service page where the photo matters as much as the words.
+         Heading: h1 when this is the page's hero (one h1 per page); h2 here because the catalog
+         already has one. Keep the title short; the subtitle says what it is and for whom; the detail
+         line holds one concrete fact (only with a document from the client).
+         Two actions at most: the main one first. On phones both buttons run full width.
+         IMAGE SLOT. Replace the placeholder with
+           <img class="figure__img" src="../assets/img/hero-split.jpg" alt="[What the photo shows]" width="1200" height="900">
+         (no loading="lazy": the hero photo is seen first). SIZE: master 1200 x 900 (4:3). -->
+    <section class="section section--hero-split" id="hero-split" aria-labelledby="hero-split-title">
+      <div class="column halves">
+        <div class="stack">
+          <h2 class="hero__title" id="hero-split-title">[Hero split]</h2>
+          <p class="lead">[One sentence: what it is and for whom.]</p>
+          <p>[One concrete detail line.]</p>
+          <p class="hero-split__actions">
+            <a class="btn btn--primary" href="contact.html">[Primary action]</a>
+            <a class="btn btn--outline" href="contact.html">[Second action]</a>
+          </p>
+        </div>
+        <figure class="figure hero-split__figure">
+          <span class="figure__placeholder" data-size="1200 × 900">IMAGE</span>
+        </figure>
+      </div>
+    </section>
+
     <!-- Icons — the line-icon set. One sprite, one component (.icon).
          Spec: 24 x 24 grid, line style, 1.5 stroke, SVG only, color = text color. -->
     <section class="section" id="icons" aria-labelledby="icons-title">
@@ -1349,6 +1458,96 @@
             <span class="figure__placeholder" data-size="1200 × 800">IMAGE</span>
           </figure>
         </div>
+      </div>
+    </section>
+
+    <!-- Mobile action bar — a bar fixed to the foot of the screen on phones with the one or two
+         actions that matter most (call, book, WhatsApp). It hides from 48em up, where the header
+         and the page already show those actions.
+         ON A REAL PAGE: put <nav class="action-bar"> once, right before </body> (in partials/footer.php
+         for every page). The page then gets room at its foot so the bar never covers the footer, and
+         the chat bubble hides on phones because the bar already holds the contact action.
+         IN THIS CATALOG the bar carries .action-bar--demo: it shows in place, at every width, so it
+         does not cover the page. Remove --demo when you use it.
+         Two actions at most, short labels (one or two words). -->
+    <section class="section section--action-bar" id="mobile-action-bar" aria-labelledby="mobile-action-bar-title">
+      <div class="column stack">
+        <h2 id="mobile-action-bar-title">[Mobile action bar]</h2>
+        <p>[On phones this bar stays at the foot of the screen. Shown here in place.]</p>
+        <nav class="action-bar action-bar--demo" aria-label="[Quick actions]">
+          <a class="btn btn--outline" href="contact.html">[Second action]</a>
+          <a class="btn btn--primary" href="contact.html">[Main action]</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Model card — one card per model, product or plan: photo, name, price line, three key
+         figures and two actions. For a catalog of a few items the visitor compares side by side.
+         PRICE and FIGURES: only with a document from the client (price list, spec sheet).
+         Until then keep the brackets. Use the same three figures, in the same order, on every card
+         so the cards can be compared. The cards stretch to the same height; the buttons sit at the foot.
+         IMAGE SLOT (one per card): replace the placeholder with
+           <img class="figure__img" src="../assets/img/model-1.jpg" alt="[Model name], [view]" width="1200" height="900" loading="lazy">
+         SIZE: master 1200 x 900 (4:3). -->
+    <section class="section section--model-cards section--alt" id="model-cards" aria-labelledby="model-cards-title">
+      <div class="column stack stack--loose">
+        <h2 id="model-cards-title">[Model card]</h2>
+        <ul class="grid model-cards">
+          <li>
+            <article class="card model-card">
+              <figure class="figure">
+                <span class="figure__placeholder" data-size="1200 × 900">IMAGE</span>
+              </figure>
+              <h3 class="model-card__title">[Model 1 name]</h3>
+              <p class="model-card__price">[Price]</p>
+              <dl class="facts">
+                <div class="facts__row"><dt>[What it measures]</dt><dd>[Figure]</dd></div>
+                <div class="facts__row"><dt>[What it measures]</dt><dd>[Figure]</dd></div>
+                <div class="facts__row"><dt>[What it measures]</dt><dd>[Figure]</dd></div>
+              </dl>
+              <p class="model-card__actions">
+                <a class="btn btn--primary" href="contact.html">[Main action]</a>
+                <a class="btn btn--outline" href="[URL]">[See details]</a>
+              </p>
+            </article>
+          </li>
+          <li>
+            <article class="card model-card">
+              <figure class="figure">
+                <span class="figure__placeholder" data-size="1200 × 900">IMAGE</span>
+              </figure>
+              <h3 class="model-card__title">[Model 2 name]</h3>
+              <p class="model-card__price">[Price]</p>
+              <dl class="facts">
+                <div class="facts__row"><dt>[What it measures]</dt><dd>[Figure]</dd></div>
+                <div class="facts__row"><dt>[What it measures]</dt><dd>[Figure]</dd></div>
+                <div class="facts__row"><dt>[What it measures]</dt><dd>[Figure]</dd></div>
+              </dl>
+              <p class="model-card__actions">
+                <a class="btn btn--primary" href="contact.html">[Main action]</a>
+                <a class="btn btn--outline" href="[URL]">[See details]</a>
+              </p>
+            </article>
+          </li>
+          <li>
+            <article class="card model-card">
+              <figure class="figure">
+                <span class="figure__placeholder" data-size="1200 × 900">IMAGE</span>
+              </figure>
+              <h3 class="model-card__title">[Model 3 name]</h3>
+              <p class="model-card__price">[Price]</p>
+              <dl class="facts">
+                <div class="facts__row"><dt>[What it measures]</dt><dd>[Figure]</dd></div>
+                <div class="facts__row"><dt>[What it measures]</dt><dd>[Figure]</dd></div>
+                <div class="facts__row"><dt>[What it measures]</dt><dd>[Figure]</dd></div>
+              </dl>
+              <p class="model-card__actions">
+                <a class="btn btn--primary" href="contact.html">[Main action]</a>
+                <a class="btn btn--outline" href="[URL]">[See details]</a>
+              </p>
+            </article>
+          </li>
+        </ul>
       </div>
     </section>
 

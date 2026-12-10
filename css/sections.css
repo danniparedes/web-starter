@@ -266,3 +266,22 @@
    Note   : Reuses .halves; the cluster is the component (see .float-cluster).
    -------------------------------------------------------------------------- */
 .section--float-cards .halves { align-items: center; }
+
+/* --------------------------------------------------------------------------
+   SECTION: hero-split  (text on one side, one photo on the other)
+   Markup : <section class="section section--hero-split"><div class="column halves">
+              <div class="stack"> h1.hero__title, p.lead, p (detail),
+                <p class="hero-split__actions"> 2 buttons </p></div>
+              <figure class="figure hero-split__figure">..</figure></div></section>
+   Note   : Reuses .halves (stacked on phones, text first). On phones the buttons
+            run full width so both are easy to tap.
+   -------------------------------------------------------------------------- */
+.section--hero-split { background: var(--color-surface); }
+.hero-split__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+@media (max-width: 47.99em) {
+  .hero-split__actions .btn { flex: 1 1 100%; justify-content: center; }
+}
