@@ -5,7 +5,7 @@ Newest entry on top. One block per work session. Every change to the template ad
 ## 2026-12-10
 
 ### Changed
-- **The skill's text now lives in this repo** (commit COMMIT): `.claude/skills/web-starter-agency/SKILL.md` is the master copy of the Claude skill; `.agents/skills/web-starter-agency/SKILL.md` stays the Codex copy and follows it. AGENTS.md and README updated.
+- **The skill's text now lives in this repo** (commit 8780299): `.claude/skills/web-starter-agency/SKILL.md` is the master copy of the Claude skill; `.agents/skills/web-starter-agency/SKILL.md` stays the Codex copy and follows it. AGENTS.md and README updated.
 - Both copies point to the `design-architecture` skill's section catalog (`docs/2026-12-10_Section-Catalog.md` in `danniparedes/design-architecture`), which lists every Name Index name and whether it has a wireframe component.
 
 ## 2026-12-01
