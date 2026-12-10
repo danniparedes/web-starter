@@ -48,7 +48,7 @@ Open http://localhost:8000/. To see the plain design templates, double-click any
 ## New client site
 
 Follow `2026-11-13_Launch-Guide.md` (step 0 discovery, then 10 steps from settings to going live).
-For discovery: `2026-11-13_01_Client-Questionnaire_EN.md` (send to the client) and `2026-11-13_02_Design-From-Questionnaire.md` (how to turn answers into design).
+For discovery: the questionnaire (send to the client) and the guide that turns answers into design live in the `design-architecture` repo (https://github.com/danniparedes/design-architecture), folder `discovery/`, since 2026-12-10. The copies that were here are in `_archive/`.
 
 ## Read first
 

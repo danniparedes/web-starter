@@ -9,7 +9,7 @@ Do the steps in order. Tick each box. Details behind each step are in `docs/2026
 
 ## Before you start: what you need from the client
 
-**Step 0. Discovery.** Send the client `2026-11-13_01_Client-Questionnaire_EN.md`, hold the call, and get the one-page brand brief approved (see `2026-11-13_02_Design-From-Questionnaire.md`). Do not design before the brief is approved.
+**Step 0. Discovery.** Send the client the questionnaire, hold the call, and get the one-page brand brief approved. Both files are in the `design-architecture` repo (https://github.com/danniparedes/design-architecture), folder `discovery/`: `2026-11-13_01_Client-Questionnaire_EN.md` and `2026-11-13_02_Design-From-Questionnaire.md`. Do not design before the brief is approved.
 
 - [ ] Hosting login (cPanel or similar) or FTP details, and which server type it runs (Apache, LiteSpeed, nginx, IIS): see `docs/2026-11-13_Hosting-Profiles.md`
 - [ ] The domain name, already pointing at that hosting

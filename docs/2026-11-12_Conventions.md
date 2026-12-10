@@ -245,7 +245,7 @@ Full map and the "new form" steps: `php/README.md`.
 - Consent rules differ by country: the client or their lawyer confirms the final wording.
 
 **Client discovery**
-- Before design: questionnaire (`2026-11-13_01_Client-Questionnaire_EN.md`), then a one-page brand brief approved by the client (`2026-11-13_02_Design-From-Questionnaire.md`).
+- Before design: questionnaire, then a one-page brand brief approved by the client. Both are in the `design-architecture` repo (https://github.com/danniparedes/design-architecture), folder `discovery/`.
 
 **Language:** everything stays in English. `lang` in `config/site.php` only sets the page language tag.
 
