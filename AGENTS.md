@@ -10,7 +10,7 @@ The online store (`pages/store.php`) is design only. The cart and checkout are n
 
 ## Skill
 
-The full workflow (discovery, settings, design, content, mail, launch, checklist) is the skill at `.agents/skills/web-starter-agency/SKILL.md`. Use it when starting a client site, editing the starter or following the launch steps. The Claude version of the same skill must say the same thing: when a rule changes, update both.
+The full workflow (discovery, settings, design, content, mail, launch, checklist) is the skill at `.agents/skills/web-starter-agency/SKILL.md`. Use it when starting a client site, editing the starter or following the launch steps. The master copy of the skill is `.claude/skills/web-starter-agency/SKILL.md` (the Claude skill); the Codex copy must say the same thing. When a rule changes, update `.claude/skills/web-starter-agency/SKILL.md` first, then the Codex copy.
 
 ## Run and check
 

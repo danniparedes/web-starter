@@ -5,7 +5,7 @@ description: Use for the agency's PHP/HTML starter template (never WordPress): s
 
 # Web Starter (agency)
 
-This is the Codex copy of the Claude skill with the same name. When a rule here changes, change the Claude skill too (and the other way round).
+This is the Codex copy of the skill. The master copy is `.claude/skills/web-starter-agency/SKILL.md` in this repository (also saved as the Claude skill with the same name). When a rule changes, change `.claude/skills/web-starter-agency/SKILL.md` first, then this copy.
 
 **Scope: this skill is only for the PHP/HTML starter template. It is not for WordPress sites; WordPress jobs are handled separately and nothing here applies to them.** Use the starter for sites that rarely change, where the agency makes the edits under a maintenance plan. A client who wants to edit the site often themselves is a WordPress job.
 
@@ -52,6 +52,7 @@ Beyond the home-page sections: Hero full bleed (big type over one photo, no vide
 - Talk in names: every section, component and page has one name in `docs/2026-11-21_Name-Index.md`. Use the name with the owner, in comments and in notes. Before inventing a structure, check the Name Index and the Patterns catalog. Renamed structures keep their old name under "Also called" (Image + text = Split image left, Text + image = Split image right, Hero image = Hero full bleed).
 - A new structure is finished only with a name in the Name Index, a row in `docs/2026-11-12_Patterns.md`, a block in the Patterns catalog and a Checklist line if it needs a check.
 - Every list in the template is A to Z (Library menu, All-pages index, Patterns contents and blocks, doc tables). A client's real menu keeps the visitor's order, Home first.
+- Wireframes come from the `design-architecture` skill (repo `danniparedes/design-architecture`), which uses the same names. Its `docs/2026-12-10_Section-Catalog.md` lists every Name Index name and whether it has a wireframe component. After adding or changing a section here, re-import it there.
 - Every template change adds a dated entry (newest on top, with the commit hash) to `docs/2026-12-01_Changelog.md`.
 - Heading order: one `h1` per page (Page banner on inner pages, Hero on Home), `h2` for every section heading, `h3` for items inside a section, never skip a level. Pick the level for meaning and style it with a class. Run `php tools/check-headings.php` (and `templates`) before delivery.
 - The heading placeholder in each section is the section's Name Index name in brackets (`[Bento grid]`); replace it with the real heading.
