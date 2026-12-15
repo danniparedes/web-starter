@@ -72,6 +72,8 @@ require SITE_ROOT . '/partials/head.php';
             <p>[Card text.]</p>
           </article>
         </div>
+        <!-- Optional button under the cards: delete this line if the section needs none. -->
+        <p><a class="btn btn--outline" href="<?= url('contact') ?>">[Button label]</a></p>
       </div>
     </section>
 

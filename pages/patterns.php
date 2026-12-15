@@ -64,6 +64,7 @@ require SITE_ROOT . '/partials/head.php';
             <li><a href="#asymmetric-editorial">Asymmetric editorial</a></li>
             <li><a href="#bento">Bento grid</a></li>
             <li><a href="#cta">Call to action</a></li>
+            <li><a href="#choice-cards">Choice cards</a></li>
             <li><a href="#color-gallery">Color gallery</a></li>
             <li><a href="#contact-form">Contact split</a></li>
             <li><a href="#dark">Dark section</a></li>
@@ -327,6 +328,51 @@ require SITE_ROOT . '/partials/head.php';
         <h2 id="cta-title">[Call to action]</h2>
         <p>[One short sentence that removes doubt.]</p>
         <p><a class="btn btn--light" href="<?= url('contact') ?>">[Action label]</a></p>
+      </div>
+    </section>
+
+    <!-- Choice cards — two to four cards that help the visitor pick a path ("Which one is for me?").
+         Each card: photo, a short title that names the situation, one optional sentence and one
+         button that leads to the page for that choice. Like Model card without price and figures.
+         Keep every title the same kind of sentence, and make each button say where it goes.
+         IMAGE SLOT (one per card): replace the placeholder with
+           <img class="figure__img" src="<?= e(asset('assets/img/choice-1.jpg')) ?>" alt="[What the photo shows]" width="1200" height="900" loading="lazy">
+         SIZE: master 1200 x 900 (4:3). To use two cards, delete one <li>; the grid fills the row. -->
+    <section class="section section--choice-cards" id="choice-cards" aria-labelledby="choice-cards-title">
+      <div class="column stack stack--loose">
+        <h2 id="choice-cards-title">[Choice cards]</h2>
+        <ul class="grid choice-cards">
+          <li>
+            <article class="card choice-card">
+              <figure class="figure">
+                <span class="figure__placeholder" data-size="1200 × 900">IMAGE</span>
+              </figure>
+              <h3 class="card__title">[Card title: the situation this card is for]</h3>
+              <p>[One optional sentence.]</p>
+              <p class="choice-card__action"><a class="btn btn--primary" href="[URL]">[Button label]</a></p>
+            </article>
+          </li>
+          <li>
+            <article class="card choice-card">
+              <figure class="figure">
+                <span class="figure__placeholder" data-size="1200 × 900">IMAGE</span>
+              </figure>
+              <h3 class="card__title">[Card title: the situation this card is for]</h3>
+              <p>[One optional sentence.]</p>
+              <p class="choice-card__action"><a class="btn btn--primary" href="[URL]">[Button label]</a></p>
+            </article>
+          </li>
+          <li>
+            <article class="card choice-card">
+              <figure class="figure">
+                <span class="figure__placeholder" data-size="1200 × 900">IMAGE</span>
+              </figure>
+              <h3 class="card__title">[Card title: the situation this card is for]</h3>
+              <p>[One optional sentence.]</p>
+              <p class="choice-card__action"><a class="btn btn--primary" href="[URL]">[Button label]</a></p>
+            </article>
+          </li>
+        </ul>
       </div>
     </section>
 
