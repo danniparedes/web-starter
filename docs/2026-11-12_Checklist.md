@@ -92,6 +92,7 @@ Run through this before calling any page done. Each item is verifiable.
 - [ ] Menu links added for the pages the project uses
 - [ ] Product / post / admissions images at the sizes in Conventions section 19
 - [ ] Forms post to the real PHP handlers; honeypot and CSRF kept
+- [ ] No store: `store.*` switches false (the header Cart link too) and `pages/store.php` + `pages/checkout.php` deleted. With a store: only the payment methods and delivery options the client really offers are left on the Checkout page
 
 ## PHP stage
 - [ ] `config/site.php` edited (name, company, menu, social, WhatsApp, switches)

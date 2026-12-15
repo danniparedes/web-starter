@@ -33,7 +33,13 @@ Every structure we built has ONE name. Use the name when you ask for it ("add Fl
 | Button | Component | `.btn` | Primary, light and other buttons |  |
 | Call to action | Section | `section--cta` | Colored band: one line, one sentence, one button, above the footer | CTA band (old 5.15) |
 | Card | Component | `.card` | Plain card |  |
+| Cart drawer | Component | `.drawer` (`<dialog>`) | Panel that slides in from the right after Add to cart: added item, cart lines, subtotal, Checkout and View cart | Side cart, Mini cart |
+| Cart line | Component | `.cart-lines` > `.cart-line`, `--compact` | One product in the cart: photo, name, option, Quantity stepper, Remove, price. Compact (checkout): quantity as a badge on the photo |  |
+| Cart link | Component | `.cart-link`, `__count` | Cart icon with an item count in the header; opens the Cart drawer (switch `store.headerCart`) |  |
 | Chat bubble | Page frame | `.chat-bubble` | Floating WhatsApp button, bottom of every page |  |
+| Checkout | Section | `section--checkout` + `.checkout` | Contact, Delivery and Payment form on the left, Order summary on the right (first and folded on phones) |  |
+| Checkout page | Page | `pages/checkout.php` | Checkout and Order confirmation; design only, nothing saved or sent |  |
+| Checkout steps | Component | `.checkout-steps` | Cart / Details and payment / Done, at the top of the checkout |  |
 | Chips | Component | `.chips` | Category links as small pills |  |
 | Color gallery | Section | `section--color-gallery` + `.tabs--swatches` | Round color swatches; picking one shows that color's photos (Tabs horizontal with swatches as tabs) | Colors and gallery, Color picker |
 | Company details | Component | `.company` | Name, address, phone, email (footer) |  |
@@ -92,6 +98,7 @@ Every structure we built has ONE name. Use the name when you ask for it ("add Fl
 | News cards | Section | `section--news` | Cards with date, title, excerpt, link | News / events (old 5.10) |
 | Newsletter signup | Component | `pages/forms.php` #newsletter | One field, one button |  |
 | Offerings | Section | `section--offerings` | Numbered rows: what you do for the reader | (old 5.20b) |
+| Order confirmation | Section | `section--order-done` | Thank you, order number, Steps for what happens next, order summary, Keep shopping |  |
 | Overlap cards | Section | `section--overlap` + `.overlap` | Large photos with a text card overlapping a corner, alternating sides | |
 | Page banner | Section | `section--page-banner` | Top of every inner page: breadcrumb, h1, intro | Inner-page banner (old 5.1) |
 | Pagination | Component | `.pagination` | Previous / next page links |  |
@@ -107,6 +114,8 @@ Every structure we built has ONE name. Use the name when you ask for it ("add Fl
 | Project page | Page | `pages/project.php` | Case-study template (copy per project) | Project |
 | Prose | Component | `.prose` | Long article text at a readable width |  |
 | Pull quote | Section | `section--quote` | One large statement with attribution | (old 5.5) |
+| Quantity stepper | Component | `.qty` | Minus, number, plus |  |
+| Radio cards | Component | `.radio-cards` > `.radio-card` | Radio choices drawn as joined bordered rows; the picked one shows its detail line (delivery, payment) |  |
 | Score | Component | `.score` | One big figure with a short line and check icon |  |
 | Section label | Component | `.section-label` | Small "03 / Selected work" tag above a heading |  |
 | Sitemap block | Component | `.sitemap` | Footer links built from the menu |  |
@@ -119,7 +128,7 @@ Every structure we built has ONE name. Use the name when you ask for it ("add Fl
 | Stats strip | Section | `section--stats` | Big numbers with labels and sources | (old 5.3) |
 | Steps | Section | `section--steps` | Numbered steps (numbers from CSS) | Steps / timeline (old 5.6) |
 | Sticky scroll story | Section | `section--story` + `.story` | Tall photo stays in view while its chapter text scrolls past; numbers from CSS | Scrollytelling |
-| Store page | Page | `pages/store.php` | Store design; cart and checkout not built |  |
+| Store page | Page | `pages/store.php` | Store design: product grid, product page, Cart drawer, cart; nothing saved or sent yet |  |
 | Summary box | Component | `.summary` | Order total box |  |
 | Table | Component | `.table` | Data table that scrolls sideways on phones |  |
 | Tabs horizontal | Section | `section--tabs` + `.tabs` | Tab bar over one panel | Tabs |

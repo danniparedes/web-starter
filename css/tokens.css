@@ -82,6 +82,7 @@
   --line-height-heading: 1.2;
 
   /* Type scale (rem = relative to the user's browser font size) */
+  --text-xs:  0.75rem;    /* count badges only (cart), never body text */
   --text-sm:  0.875rem;
   --text-base: 1rem;
   --text-lg:  1.25rem;
@@ -151,6 +152,14 @@
   --swatch-size:            2.5rem;          /* Color gallery: round color chip in each swatch */
   --action-bar-room:        5rem;            /* Mobile action bar: room left at the page foot so the bar never covers it */
   --action-bar-demo-max:    24rem;           /* Mobile action bar: width of the in-place demo in the Patterns catalog */
+
+  /* ---- Store: cart drawer, cart lines, checkout ---- */
+  --drawer-width:      26rem;           /* Cart drawer: width on tablets and up (full width on phones) */
+  --cart-thumb:        5rem;            /* Cart line: product photo in the drawer and the cart */
+  --cart-thumb-small:  3.5rem;          /* Cart line, compact: photo in the checkout summary */
+  --cart-count-size:   1.25rem;         /* round count badge on the Cart link and on compact photos */
+  --qty-input-width:   3rem;            /* Quantity stepper: the number box */
+  --order-done-icon:   4rem;            /* Order confirmation: round check mark */
 
   /* ---- Site logo size (header + footer; replace with real logo dimensions) ---- */
   --site-logo-width:  10rem;

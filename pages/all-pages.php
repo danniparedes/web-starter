@@ -20,9 +20,10 @@ $groups = [
         ['terms',     'Terms of use',     'Structure only, not legal advice', 'ready'],
     ],
     'Library (design reference)' => [
+        ['checkout',  'Checkout',         'Checkout form, order summary, Order confirmation; nothing saved or sent', 'design only'],
         ['forms',     'Forms',            'Form kit with all field types', 'reference'],
         ['patterns',  'Patterns',         'Catalog of every reusable section, including the dark theme', 'reference'],
-        ['store',     'Store',            'Store design; cart and checkout not built', 'design only'],
+        ['store',     'Store',            'Product grid, product page, Cart drawer, cart; nothing saved', 'design only'],
     ],
     'Personal brand and portfolio' => [
         ['about-me',  'About me',         'Portrait, story, offerings, logo bar', 'ready'],

@@ -9,7 +9,7 @@ This is the Codex copy of the skill. The master copy is `.claude/skills/web-star
 
 **Scope: this skill is only for the PHP/HTML starter template. It is not for WordPress sites; WordPress jobs are handled separately and nothing here applies to them.** Use the starter for sites that rarely change, where the agency makes the edits under a maintenance plan. A client who wants to edit the site often themselves is a WordPress job.
 
-Standard starter for client sites: plain HTML/CSS/vanilla JS plus a small PHP layer. No WordPress, no database, no build step. Everything stays in English. The online store is NOT included until it is built (`pages/store.php` is design only).
+Standard starter for client sites: plain HTML/CSS/vanilla JS plus a small PHP layer. No WordPress, no database, no build step. Everything stays in English. The online store is NOT included until it is built (`pages/store.php` and `pages/checkout.php` are design only: the cart and checkout can be clicked through, nothing is saved, sent or charged).
 
 ## Where the template lives
 
@@ -40,7 +40,7 @@ Do not rebuild the template from memory.
 4. **Mail** in `config/site.local.php` (never commit it): driver `log` while testing, `mail` or `phpmailer` live.
 5. **Run locally:** `php -S localhost:8000 tools/dev-router.php`.
 6. **Upload, then test on the real host:** private folders refused (Launch Guide Step 6, eight URLs), page addresses and robots/sitemap (Step 7), every form with real email (Step 8). Follow the host profile for the server type.
-7. **Last checks** (Step 9): `debug` false, `seo.indexable` true, WhatsApp link preview, cookie banner (Reject loads nothing, Accept loads tools, footer "Cookie settings" reopens it), remove the Library menu group and `pages/patterns.php`, `forms.php`, `store.php` unless the client wants them.
+7. **Last checks** (Step 9): `debug` false, `seo.indexable` true, WhatsApp link preview, cookie banner (Reject loads nothing, Accept loads tools, footer "Cookie settings" reopens it), remove the Library menu group and `pages/patterns.php`, `forms.php`, `store.php`, `checkout.php` unless the client wants them (no store: also set the `store.*` switches to false, which hides the header Cart link).
 8. **Checklist** (includes `php tools/check-headings.php`), then deliver. Offer a maintenance plan.
 
 ## Layouts available (see docs/2026-11-12_Patterns.md)

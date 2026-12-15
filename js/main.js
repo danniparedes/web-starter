@@ -728,6 +728,96 @@ function initMarquee() {
 }
 
 /* --------------------------------------------------------------------------
+   BEHAVIOR: store cart (DESIGN DEMO: shows how the cart feels; saves nothing)
+   Needs : <dialog data-js="cart-drawer"> with data-js="cart-close" inside;
+           forms with data-js="add-to-cart"; optional data-js="cart-open"
+           (header Cart link), data-js="cart-count", data-js="qty" steppers
+           (with data-js="qty-down" / "qty-up" and one number input),
+           data-js="cart-remove" buttons inside a cart line (li),
+           data-js="checkout-form" and data-js="checkout-fold" (<details>).
+   Does  : "Add to cart" opens the Cart drawer and raises the count; the Cart
+           link opens the drawer; steppers change the number inside min/max;
+           Remove takes the line away; on phones the checkout summary starts
+           folded; Place order checks the fields, then shows #order-done.
+   Later : the PHP stage (php/lib/store/) replaces the demo parts: the cart is
+           read from and saved to the server, and Place order sends the order.
+   -------------------------------------------------------------------------- */
+function initCart() {
+  var drawer = hook('cart-drawer');
+  var count = hook('cart-count');
+  var canOpen = drawer && typeof drawer.showModal === 'function';
+
+  function openDrawer() {
+    if (canOpen && !drawer.open) drawer.showModal();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('form[data-js="add-to-cart"]'), function (form) {
+    form.addEventListener('submit', function (event) {
+      if (!canOpen) return;             // no drawer on this page: let the form post
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      if (count) {
+        var qty = form.querySelector('[name="quantity"]');
+        count.textContent = String((parseInt(count.textContent, 10) || 0) + (qty ? parseInt(qty.value, 10) || 1 : 1));
+        count.hidden = false;
+      }
+      openDrawer();
+    });
+  });
+
+  var openLink = hook('cart-open');
+  if (openLink && canOpen) {
+    openLink.addEventListener('click', function (event) {
+      event.preventDefault();
+      openDrawer();
+    });
+  }
+
+  if (canOpen) {
+    var close = drawer.querySelector('[data-js="cart-close"]');
+    if (close) close.addEventListener('click', function () { drawer.close(); });
+    drawer.addEventListener('click', function (event) {
+      if (event.target === drawer) drawer.close();   // click on the dark backdrop
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-js="qty"]'), function (stepper) {
+    var input = stepper.querySelector('input');
+    if (!input) return;
+    function step(by) {
+      var min = parseInt(input.min, 10) || 1;
+      var max = parseInt(input.max, 10) || 99;
+      var next = Math.min(max, Math.max(min, (parseInt(input.value, 10) || min) + by));
+      input.value = String(next);
+    }
+    var down = stepper.querySelector('[data-js="qty-down"]');
+    var up = stepper.querySelector('[data-js="qty-up"]');
+    if (down) down.addEventListener('click', function () { step(-1); });
+    if (up) up.addEventListener('click', function () { step(1); });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-js="cart-remove"]'), function (button) {
+    button.addEventListener('click', function () {
+      var line = button.closest('li');
+      if (line) line.remove();
+    });
+  });
+
+  var fold = hook('checkout-fold');
+  if (fold && window.matchMedia('(max-width: 47.99em)').matches) fold.open = false;
+
+  var checkout = hook('checkout-form');
+  if (checkout) {
+    checkout.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!checkout.reportValidity()) return;
+      var done = document.getElementById('order-done');
+      if (done) done.scrollIntoView();
+    });
+  }
+}
+
+/* --------------------------------------------------------------------------
    INIT: run every behavior once
    -------------------------------------------------------------------------- */
 function init() {
@@ -746,6 +836,7 @@ function init() {
   initAccordionRows();
   initTabs();
   initMarquee();
+  initCart();
 }
 
 init();

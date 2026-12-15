@@ -1,9 +1,10 @@
 <?php
 /* STORE — Store. Header, footer, menu and chat bubble come from partials/ and config/site.php.
    Edit the content between <main> and </main>.
-   DESIGN ONLY: the cart and checkout are NOT built (php/cart.php and php/checkout.php do not exist),
-   so the "Add to cart" buttons lead nowhere. Do not launch this page: remove it from the menu and
-   delete the file, or build the store first. It stays out of search engines (noindex) meanwhile. */
+   DESIGN ONLY: the cart and checkout look and feel real (js/main.js initCart opens the Cart drawer,
+   changes quantities and removes lines), but nothing is saved or sent: php/handlers/cart.php and
+   php/handlers/checkout.php do not exist yet. Do not launch this page: remove it from the menu and
+   delete it with pages/checkout.php, or build the store first. It stays out of search engines (noindex). */
 require_once dirname(__DIR__) . '/php/bootstrap.php';
 $page = ['id' => 'store', 'title' => 'Store', 'description' => '[One sentence: what the store sells.]', 'noindex' => true];
 require SITE_ROOT . '/partials/head.php';
@@ -71,7 +72,7 @@ require SITE_ROOT . '/partials/head.php';
       <span class="badge">New</span>
       <h3 class="card__title"><a href="#product-detail">[Product name 1]</a></h3>
       <p class="price"><span class="price__now">[$00.00]</span></p>
-      <form class="product__buy" action="php/cart.php" method="post">
+      <form class="product__buy" action="php/handlers/cart.php" method="post" data-js="add-to-cart">
         <input type="hidden" name="product_id" value="[SKU-001]">
         <button class="btn btn--primary" type="submit">Add to cart<span class="visually-hidden">: [Product name 1]</span></button>
       </form>
@@ -84,7 +85,7 @@ require SITE_ROOT . '/partials/head.php';
       </a>
       <h3 class="card__title"><a href="#product-detail">[Product name 2]</a></h3>
       <p class="price"><span class="price__now">[$00.00]</span></p>
-      <form class="product__buy" action="php/cart.php" method="post">
+      <form class="product__buy" action="php/handlers/cart.php" method="post" data-js="add-to-cart">
         <input type="hidden" name="product_id" value="[SKU-002]">
         <button class="btn btn--primary" type="submit">Add to cart<span class="visually-hidden">: [Product name 2]</span></button>
       </form>
@@ -98,7 +99,7 @@ require SITE_ROOT . '/partials/head.php';
       <span class="badge badge--sale">Sale</span>
       <h3 class="card__title"><a href="#product-detail">[Product name 3]</a></h3>
       <p class="price"><span class="price__was"><span class="visually-hidden">Was </span>[$00.00]</span> <span class="price__now">[$00.00]</span></p>
-      <form class="product__buy" action="php/cart.php" method="post">
+      <form class="product__buy" action="php/handlers/cart.php" method="post" data-js="add-to-cart">
         <input type="hidden" name="product_id" value="[SKU-003]">
         <button class="btn btn--primary" type="submit">Add to cart<span class="visually-hidden">: [Product name 3]</span></button>
       </form>
@@ -111,7 +112,7 @@ require SITE_ROOT . '/partials/head.php';
       </a>
       <h3 class="card__title"><a href="#product-detail">[Product name 4]</a></h3>
       <p class="price"><span class="price__now">[$00.00]</span></p>
-      <form class="product__buy" action="php/cart.php" method="post">
+      <form class="product__buy" action="php/handlers/cart.php" method="post" data-js="add-to-cart">
         <input type="hidden" name="product_id" value="[SKU-004]">
         <button class="btn btn--primary" type="submit">Add to cart<span class="visually-hidden">: [Product name 4]</span></button>
       </form>
@@ -124,7 +125,7 @@ require SITE_ROOT . '/partials/head.php';
       </a>
       <h3 class="card__title"><a href="#product-detail">[Product name 5]</a></h3>
       <p class="price"><span class="price__now">[$00.00]</span></p>
-      <form class="product__buy" action="php/cart.php" method="post">
+      <form class="product__buy" action="php/handlers/cart.php" method="post" data-js="add-to-cart">
         <input type="hidden" name="product_id" value="[SKU-005]">
         <button class="btn btn--primary" type="submit">Add to cart<span class="visually-hidden">: [Product name 5]</span></button>
       </form>
@@ -137,7 +138,7 @@ require SITE_ROOT . '/partials/head.php';
       </a>
       <h3 class="card__title"><a href="#product-detail">[Product name 6]</a></h3>
       <p class="price"><span class="price__now">[$00.00]</span></p>
-      <form class="product__buy" action="php/cart.php" method="post">
+      <form class="product__buy" action="php/handlers/cart.php" method="post" data-js="add-to-cart">
         <input type="hidden" name="product_id" value="[SKU-006]">
         <button class="btn btn--primary" type="submit">Add to cart<span class="visually-hidden">: [Product name 6]</span></button>
       </form>
@@ -184,7 +185,7 @@ require SITE_ROOT . '/partials/head.php';
           <h2 id="product-title">[Product name]</h2>
           <p class="price"><span class="price__now">[$00.00]</span></p>
           <p>[Two or three sentences: what it is, who it is for, why it is good.]</p>
-          <form class="form" action="php/cart.php" method="post" data-js="form">
+          <form class="form" action="php/handlers/cart.php" method="post" data-js="add-to-cart">
             <input type="hidden" name="product_id" value="[SKU-000]">
             <div class="form__field">
               <label class="form__label form__label--required" for="pd-option">[Option: size, color...]</label>
@@ -196,7 +197,11 @@ require SITE_ROOT . '/partials/head.php';
             </div>
             <div class="form__field">
               <label class="form__label form__label--required" for="pd-qty">Quantity</label>
-              <input class="form__control" id="pd-qty" name="quantity" type="number" min="1" max="10" value="1" required>
+              <div class="qty" data-js="qty">
+                <button class="qty__btn" type="button" data-js="qty-down" aria-label="One less">&minus;</button>
+                <input class="qty__input" id="pd-qty" name="quantity" type="number" min="1" max="10" value="1" required>
+                <button class="qty__btn" type="button" data-js="qty-up" aria-label="One more">+</button>
+              </div>
             </div>
             <div class="visually-hidden" aria-hidden="true">
               <label>Leave this field empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
@@ -216,31 +221,59 @@ require SITE_ROOT . '/partials/head.php';
       </div>
     </section>
 
-    <!-- CART SUMMARY PATTERN (switch: store.cart)
-         BACKEND: rows come from the cart in the PHP stage; "Checkout" goes to php/checkout.php. -->
+    <!-- CART (switch: store.cart): the cart page part of the Store page.
+         BACKEND: lines come from the saved cart in the PHP stage; changing a quantity
+         or pressing Remove updates it. "Checkout" goes to the Checkout page. -->
     <section class="section section--cart" id="cart" data-feature="store.cart" aria-labelledby="cart-title">
       <div class="column stack">
         <h2 id="cart-title">Your cart</h2>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Cart items">
-          <table class="table">
-            <thead>
-              <tr><th scope="col">Product</th><th scope="col" class="table__num">Price</th><th scope="col" class="table__num">Qty</th><th scope="col" class="table__num">Total</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">[Product name 1]</th><td class="table__num">[$00.00]</td><td class="table__num">1</td><td class="table__num">[$00.00]</td></tr>
-              <tr><th scope="row">[Product name 2]</th><td class="table__num">[$00.00]</td><td class="table__num">2</td><td class="table__num">[$00.00]</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="halves halves--top">
-          <p>[Short note: delivery times, returns, accepted payment methods.]</p>
+        <div class="checkout">
+          <ul class="cart-lines" aria-label="Cart items">
+            <li class="cart-line">
+              <figure class="figure figure--square cart-line__thumb">
+                <span class="figure__placeholder">IMG</span>
+              </figure>
+              <div class="cart-line__info">
+                <p class="cart-line__name"><a href="#product-detail">[Product name 1]</a></p>
+                <p class="cart-line__meta">[Option 1]</p>
+                <div class="cart-line__actions">
+                  <div class="qty" data-js="qty">
+                    <button class="qty__btn" type="button" data-js="qty-down" aria-label="One less [Product name 1]">&minus;</button>
+                    <input class="qty__input" type="number" name="qty[SKU-001]" min="1" max="10" value="1" aria-label="Quantity of [Product name 1]">
+                    <button class="qty__btn" type="button" data-js="qty-up" aria-label="One more [Product name 1]">+</button>
+                  </div>
+                  <button class="cart-line__remove" type="button" data-js="cart-remove">Remove<span class="visually-hidden"> [Product name 1]</span></button>
+                </div>
+              </div>
+              <p class="cart-line__price">[$00.00]</p>
+            </li>
+            <li class="cart-line">
+              <figure class="figure figure--square cart-line__thumb">
+                <span class="figure__placeholder">IMG</span>
+              </figure>
+              <div class="cart-line__info">
+                <p class="cart-line__name"><a href="#product-detail">[Product name 3]</a></p>
+                <p class="cart-line__meta">[Option 2]</p>
+                <div class="cart-line__actions">
+                  <div class="qty" data-js="qty">
+                    <button class="qty__btn" type="button" data-js="qty-down" aria-label="One less [Product name 3]">&minus;</button>
+                    <input class="qty__input" type="number" name="qty[SKU-003]" min="1" max="10" value="2" aria-label="Quantity of [Product name 3]">
+                    <button class="qty__btn" type="button" data-js="qty-up" aria-label="One more [Product name 3]">+</button>
+                  </div>
+                  <button class="cart-line__remove" type="button" data-js="cart-remove">Remove<span class="visually-hidden"> [Product name 3]</span></button>
+                </div>
+              </div>
+              <p class="cart-line__price">[$00.00]</p>
+            </li>
+          </ul>
           <div class="stack">
             <dl class="card summary">
               <div class="summary__row"><dt>Subtotal</dt><dd>[$00.00]</dd></div>
-              <div class="summary__row"><dt>Shipping</dt><dd>[$00.00]</dd></div>
+              <div class="summary__row"><dt>Shipping</dt><dd>Worked out at checkout</dd></div>
               <div class="summary__row summary__row--total"><dt>Total</dt><dd>[$00.00]</dd></div>
             </dl>
-            <a class="btn btn--primary" href="php/checkout.php">Checkout</a>
+            <a class="btn btn--primary" href="<?= url('checkout') ?>">Checkout</a>
+            <p class="drawer__note">[Short note: delivery times, returns, accepted payment methods.]</p>
           </div>
         </div>
       </div>
@@ -259,6 +292,71 @@ require SITE_ROOT . '/partials/head.php';
     </section>
 
 
+
+    <!-- CART DRAWER: opens after "Add to cart" and from the header Cart link (switch: store.cart).
+         The browser's own <dialog>: Esc closes it. js/main.js (initCart) runs the demo;
+         the PHP stage fills the lines from the saved cart. -->
+    <dialog class="drawer" data-js="cart-drawer" data-feature="store.cart" aria-labelledby="drawer-title">
+      <div class="drawer__head">
+        <h2 id="drawer-title">Your cart</h2>
+        <button class="drawer__close" type="button" data-js="cart-close">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="<?= e(asset('assets/icons/sprite.svg')) ?>#icon-close"></use></svg>
+          <span class="visually-hidden">Close cart</span>
+        </button>
+      </div>
+      <div class="drawer__body">
+        <p class="added" role="status">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="<?= e(asset('assets/icons/sprite.svg')) ?>#icon-check"></use></svg>
+          Added to your cart
+        </p>
+        <ul class="cart-lines">
+              <li class="cart-line">
+                <figure class="figure figure--square cart-line__thumb">
+                  <span class="figure__placeholder">IMG</span>
+                </figure>
+                <div class="cart-line__info">
+                  <p class="cart-line__name"><a href="#product-detail">[Product name 1]</a></p>
+                  <p class="cart-line__meta">[Option 1]</p>
+                  <div class="cart-line__actions">
+                    <div class="qty" data-js="qty">
+                      <button class="qty__btn" type="button" data-js="qty-down" aria-label="One less [Product name 1]">&minus;</button>
+                      <input class="qty__input" type="number" name="qty[SKU-001]" min="1" max="10" value="1" aria-label="Quantity of [Product name 1]">
+                      <button class="qty__btn" type="button" data-js="qty-up" aria-label="One more [Product name 1]">+</button>
+                    </div>
+                    <button class="cart-line__remove" type="button" data-js="cart-remove">Remove<span class="visually-hidden"> [Product name 1]</span></button>
+                  </div>
+                </div>
+                <p class="cart-line__price">[$00.00]</p>
+              </li>
+              <li class="cart-line">
+                <figure class="figure figure--square cart-line__thumb">
+                  <span class="figure__placeholder">IMG</span>
+                </figure>
+                <div class="cart-line__info">
+                  <p class="cart-line__name"><a href="#product-detail">[Product name 3]</a></p>
+                  <p class="cart-line__meta">[Option 2]</p>
+                  <div class="cart-line__actions">
+                    <div class="qty" data-js="qty">
+                      <button class="qty__btn" type="button" data-js="qty-down" aria-label="One less [Product name 3]">&minus;</button>
+                      <input class="qty__input" type="number" name="qty[SKU-003]" min="1" max="10" value="2" aria-label="Quantity of [Product name 3]">
+                      <button class="qty__btn" type="button" data-js="qty-up" aria-label="One more [Product name 3]">+</button>
+                    </div>
+                    <button class="cart-line__remove" type="button" data-js="cart-remove">Remove<span class="visually-hidden"> [Product name 3]</span></button>
+                  </div>
+                </div>
+                <p class="cart-line__price">[$00.00]</p>
+              </li>
+        </ul>
+      </div>
+      <div class="drawer__foot">
+        <dl class="summary">
+          <div class="summary__row summary__row--total"><dt>Subtotal</dt><dd>[$00.00]</dd></div>
+        </dl>
+        <p class="drawer__note">Shipping and taxes are worked out at checkout.</p>
+        <a class="btn btn--primary" href="<?= url('checkout') ?>">Checkout</a>
+        <a class="btn btn--outline" href="<?= url('store') ?>#cart">View cart</a>
+      </div>
+    </dialog>
   </main>
 
 <?php

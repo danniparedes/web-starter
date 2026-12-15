@@ -6,7 +6,7 @@ Instructions for AI coding agents (Codex and others) working in this repository.
 
 A starter template for small client websites: plain HTML, CSS and vanilla JavaScript plus a small PHP layer. No WordPress, no database, no build step. Everything is written in English. It is used by a web agency for sites that rarely change; WordPress jobs are handled separately and nothing here applies to them.
 
-The online store (`pages/store.php`) is design only. The cart and checkout are not built, so never describe the store as working.
+The online store (`pages/store.php` and `pages/checkout.php`) is design only. The Cart drawer and the checkout can be clicked through, but nothing is saved, sent or charged, so never describe the store as working.
 
 ## Skill
 
