@@ -44,6 +44,8 @@ Run through this before calling any page done. Each item is verifiable.
 - [ ] Glass form card: white text readable over the real photo (check it, not the placeholder); form tested like any other form.
 - [ ] Model card: price and every figure come from a client document (or stay in brackets); the same three figures, in the same order, on every card.
 - [ ] Choice cards: every button leads to a page that exists; every title is the same kind of sentence; every photo has its own `alt`.
+- [ ] Table: every column has a header; the region `aria-label` says what the table shows; every figure is confirmed by the client.
+- [ ] Contact form: the form posts to `php/handlers/contact.php`; the spam-trap field stays hidden.
 - [ ] Color gallery: every swatch shows its color name; `--swatch-*` tokens hold the real colors; each photo's `alt` names the color.
 - [ ] Mobile action bar (phones): the bar never covers the footer or the cookie banner; the chat bubble is hidden; the bar is gone from 48em up; `--demo` removed.
 - [ ] Hero split: exactly one `h1` on the page; both buttons easy to tap on a phone.

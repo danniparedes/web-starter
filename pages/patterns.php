@@ -66,6 +66,7 @@ require SITE_ROOT . '/partials/head.php';
             <li><a href="#cta">Call to action</a></li>
             <li><a href="#choice-cards">Choice cards</a></li>
             <li><a href="#color-gallery">Color gallery</a></li>
+            <li><a href="#form">Contact form</a></li>
             <li><a href="#contact-form">Contact split</a></li>
             <li><a href="#dark">Dark section</a></li>
             <li><a href="#rows">Editorial rows</a></li>
@@ -104,6 +105,7 @@ require SITE_ROOT . '/partials/head.php';
             <li><a href="#stats">Stats strip</a></li>
             <li><a href="#steps">Steps</a></li>
             <li><a href="#sticky-scroll-story">Sticky scroll story</a></li>
+            <li><a href="#table">Table</a></li>
             <li><a href="#tabs-horizontal">Tabs horizontal</a></li>
             <li><a href="#tabs-vertical">Tabs vertical</a></li>
             <li><a href="#tiles">Tall tiles</a></li>
@@ -373,6 +375,62 @@ require SITE_ROOT . '/partials/head.php';
             </article>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <!-- Table — a short data table under a heading: key dates, fees, entry ages, opening hours.
+         It sits in .table-wrap, which scrolls sideways on phones and can be reached with the keyboard.
+         ROWS: copy or delete a <tr>. COLUMNS: the first column is the row label (<th scope="row">);
+         put class="table__num" on a <th>/<td> pair to right-align a column of amounts.
+         REGION LABEL: aria-label says what the table shows. Only publish figures the client confirms. -->
+    <section class="section section--table" id="table" aria-labelledby="table-title">
+      <div class="column column--narrow stack">
+        <h2 id="table-title">[Table]</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="[What the table shows]">
+          <table class="table">
+            <thead><tr><th scope="col">[Column 1]</th><th scope="col">[Column 2]</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">[Row label]</th><td>[Value]</td></tr>
+              <tr><th scope="row">[Row label]</th><td>[Value]</td></tr>
+              <tr><th scope="row">[Row label]</th><td>[Value]</td></tr>
+              <tr><th scope="row">[Row label]</th><td>[Value]</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="form__hint">[Note under the table, if needed.]</p>
+      </div>
+    </section>
+
+    <!-- Contact form — a heading, one short sentence and the short form (name, email, message) in a narrow
+         column. Use it when a page needs only the form; Contact split adds details and a map beside it.
+         BACKEND: posts to php/handlers/contact.php, like Contact split. -->
+    <section class="section section--form" id="form" aria-labelledby="form-title">
+      <div class="column column--narrow stack">
+        <h2 id="form-title">[Contact form]</h2>
+        <p>[One sentence: what to write and when they will hear back.]</p>
+        <form class="form" action="php/handlers/contact.php" method="post" data-js="form">
+          <div class="form__field">
+            <label class="form__label" for="fm-name">Name</label>
+            <input class="form__control" id="fm-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="fm-email">Email</label>
+            <input class="form__control" id="fm-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="fm-message">Message</label>
+            <textarea class="form__control form__control--area" id="fm-message" name="message" required></textarea>
+          </div>
+          <!-- Spam trap: hidden from people, bots tend to fill it. The PHP side
+               rejects any message where this field is not empty. -->
+          <div class="visually-hidden" aria-hidden="true">
+            <label>Leave this field empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
+          <input type="hidden" name="source_page" value="<?= e($page['id']) ?>.php">
+          <div class="form__status" role="status" data-js="form-status" hidden></div>
+          <p><button class="btn btn--primary" type="submit" data-loading-label="Sending…">[Send message]</button></p>
+        </form>
       </div>
     </section>
 
