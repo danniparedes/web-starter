@@ -2,6 +2,11 @@
 
 Newest entry on top. One block per work session. Every change to the template adds an entry here (Conventions section 23). Names are the ones in `docs/2026-11-21_Name-Index.md`; old names stay listed there under "Also called".
 
+## 2026-12-15
+
+### Added
+- **Cart drawer, Cart line, Cart link, Checkout, Checkout page, Checkout steps, Order confirmation, Quantity stepper, Radio cards** (commit ba0b50d). Design only: the store can now be clicked through like a familiar online shop, but nothing is saved, sent or charged. Add to cart opens the Cart drawer (`<dialog>`); the cart on the Store page uses Cart lines with a Quantity stepper and Remove; the new Checkout page (`pages/checkout.php`, `templates/checkout.html`) has Contact, Delivery and Payment groups beside an Order summary (first and folded on phones) and the Order confirmation under it. Card payment is shown as "pay on the secure page of [Payment company]": card numbers are never typed on the site. Styles in `css/components.css` (after Summary box) and `css/sections.css`; sizes and `--text-xs` in `css/tokens.css`; demo behavior `initCart` in `js/main.js`; icons `icon-cart` and `icon-lock` in the sprite. Header: the right-hand slot is now `.header__actions` (Cart link + social icons) in `partials/header.php` and every template. New switches `store.headerCart` and `store.discount`. Name Index, Patterns, Checklist, AGENTS, README and both skill copies updated. The forms now point to `php/handlers/cart.php` and `php/handlers/checkout.php`, which the PHP stage will add.
+
 ## 2026-12-10
 
 ### Moved
