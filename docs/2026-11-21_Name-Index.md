@@ -34,6 +34,7 @@ Every structure we built has ONE name. Use the name when you ask for it ("add Fl
 | Call to action | Section | `section--cta` | Colored band: one line, one sentence, one button, above the footer | CTA band (old 5.15) |
 | Card | Component | `.card` | Plain card |  |
 | Chat bubble | Page frame | `.chat-bubble` | Floating WhatsApp button, bottom of every page |  |
+| Choice cards | Section | `section--choice-cards` + `.choice-card` | Two to four cards that help the visitor pick a path: photo, short title, optional sentence, one button |  |
 | Chips | Component | `.chips` | Category links as small pills |  |
 | Color gallery | Section | `section--color-gallery` + `.tabs--swatches` | Round color swatches; picking one shows that color's photos (Tabs horizontal with swatches as tabs) | Colors and gallery, Color picker |
 | Company details | Component | `.company` | Name, address, phone, email (footer) |  |
@@ -49,7 +50,7 @@ Every structure we built has ONE name. Use the name when you ask for it ("add Fl
 | FAQ | Section | `section--faq` | Questions that open and close, no JavaScript | (old 5.7) |
 | FAQ numbered | Section | `section--faq` + `.faq--numbered` | The FAQ with 01, 02, 03 in front | Numbered FAQ (old 5.27b) |
 | Featured post | Component | `.post--featured` | Big first post of a blog |  |
-| Features grid | Section | `section--features` (Home) | Heading + card grid | Features (old Home 5.3) |
+| Features grid | Section | `section--features` (Home) | Heading + card grid, optional button | Features (old Home 5.3) |
 | Figure | Component | `.figure` | Image frame with fixed shape (4:3, portrait, tall) |  |
 | Float card | Component | `.float-card` | One small card inside a Float cluster |  |
 | Float cluster | Component | `.float-cluster` | Separate rounded cards over a centered pale panel smaller than the group; layout options: --mirrored, --spotlight, --stair, --tall |  |

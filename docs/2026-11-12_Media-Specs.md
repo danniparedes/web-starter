@@ -8,6 +8,7 @@ Every image, video and animation has one master size. Send files at these sizes 
 | Asymmetric editorial photos | 4:5 and 1:1 | 960 x 1200 (main), 800 x 800 (small) | JPG or WebP | The text card covers the main photo's lower right: keep the subject on the left. |
 | Bento tile photo | 1:1 | 1600 x 1600 | JPG or WebP | Tiles have different shapes, so keep the subject in the middle. |
 | Card / news / content image | 4:3 | 1200 x 900 | JPG or WebP | Subject kept near the center (edges may be cropped). |
+| Choice card photo | 4:3 | 1200 x 900 | JPG or WebP | One photo per card, same style on every card so the choices read as equals. |
 | Color gallery photos | 4:3 | 1200 x 900 | JPG or WebP | Three per color, same three views for every color so the visitor can compare. |
 | Divider / banner video | 12:5 | 1920 x 800 | MP4 + WebM | Phone version 1280 x 534 MP4. |
 | Divider poster | 12:5 | 1920 x 800 | JPG or WebP | First frame. |

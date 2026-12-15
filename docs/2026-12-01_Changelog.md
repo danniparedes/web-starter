@@ -2,6 +2,14 @@
 
 Newest entry on top. One block per work session. Every change to the template adds an entry here (Conventions section 23). Names are the ones in `docs/2026-11-21_Name-Index.md`; old names stay listed there under "Also called".
 
+## 2026-12-15
+
+### Added
+- **Choice cards** (commit e95e3a8). Two to four cards that help the visitor pick a path: photo, short title, optional sentence, one button. Found missing while building a client's Home page (the "which one is for me?" row). Markup in `pages/patterns.php` and `templates/patterns.html`; styles `.choice-card` in `css/components.css`; token `--choice-card-min`. Name Index, Patterns, Checklist and Media Specs updated. No new JavaScript.
+
+### Changed
+- **Features grid** has an optional button under the cards (`pages/index.php`, `templates/index.html`). Delete the `<p>` if the section needs no button.
+
 ## 2026-12-10
 
 ### Moved
