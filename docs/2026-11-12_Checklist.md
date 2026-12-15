@@ -43,6 +43,7 @@ Run through this before calling any page done. Each item is verifiable.
 - [ ] Giant-type hero: headline is one or two short words; exactly one `h1` on the page (use `h1` on the real home page); the photo is decoration.
 - [ ] Glass form card: white text readable over the real photo (check it, not the placeholder); form tested like any other form.
 - [ ] Model card: price and every figure come from a client document (or stay in brackets); the same three figures, in the same order, on every card.
+- [ ] Choice cards: every button leads to a page that exists; every title is the same kind of sentence; every photo has its own `alt`.
 - [ ] Color gallery: every swatch shows its color name; `--swatch-*` tokens hold the real colors; each photo's `alt` names the color.
 - [ ] Mobile action bar (phones): the bar never covers the footer or the cookie banner; the chat bubble is hidden; the bar is gone from 48em up; `--demo` removed.
 - [ ] Hero split: exactly one `h1` on the page; both buttons easy to tap on a phone.

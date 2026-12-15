@@ -2588,6 +2588,28 @@ a.row__link:hover .row__title { color: var(--color-primary); }
 .model-card__actions .btn { flex: 1 1 auto; justify-content: center; }
 
 /* --------------------------------------------------------------------------
+   COMPONENT: choice-card  (Choice cards: photo, short title, optional sentence, one button)
+   Use when : the visitor picks a path ("which one is for me?"): two to four cards.
+   Markup   : <ul class="grid choice-cards"><li><article class="card choice-card">
+                <figure class="figure">..</figure><h3 class="card__title">..</h3><p>..</p>
+                <p class="choice-card__action"><a class="btn">..</a></p></article></li>..</ul>
+   Rules    : - Every title is the same kind of sentence; every button says where it goes.
+              - Cards in a row share one height; the button sits at the foot.
+   -------------------------------------------------------------------------- */
+.choice-cards {
+  grid-template-columns: repeat(auto-fit, minmax(var(--choice-card-min), 1fr));
+  padding: 0;
+  list-style: none;
+}
+.choice-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: 100%;
+}
+.choice-card__action { margin-top: auto; }   /* pushes the button to the foot of the card */
+
+/* --------------------------------------------------------------------------
    COMPONENT: swatch  (Color gallery: Tabs whose tabs are color swatches)
    Use when : the visitor picks a color and sees the photos of that color.
    Markup   : <div class="tabs tabs--swatches" data-js="tabs">

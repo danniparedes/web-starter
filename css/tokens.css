@@ -148,6 +148,7 @@
   --marquee-gap:            var(--space-5);  /* space between logos in the marquee */
   --story-step-min-height:  80vh;            /* Sticky scroll story: scroll room each step gets (tablets and up) */
   --overlap-shift:          var(--space-5);  /* how far an overlap card sticks out past the photo edge */
+  --choice-card-min:        16rem;           /* Choice cards: narrowest a card gets before the grid drops a column */
   --model-card-min:         18rem;           /* Model card: narrowest a card gets before the grid drops a column */
   --swatch-size:            2.5rem;          /* Color gallery: round color chip in each swatch */
   --action-bar-room:        5rem;            /* Mobile action bar: room left at the page foot so the bar never covers it */
