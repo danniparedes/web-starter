@@ -38,7 +38,7 @@ Every structure we built has ONE name. Use the name when you ask for it ("add Fl
 | Cart link | Component | `.cart-link`, `__count` | Cart icon with an item count in the header; opens the Cart drawer (switch `store.headerCart`) |  |
 | Chat bubble | Page frame | `.chat-bubble` | Floating WhatsApp button, bottom of every page |  |
 | Checkout | Section | `section--checkout` + `.checkout` | Contact, Delivery and Payment form on the left, Order summary on the right (first and folded on phones) |  |
-| Checkout page | Page | `pages/checkout.php` | Checkout and Order confirmation; design only, nothing saved or sent |  |
+| Checkout page | Page | `pages/checkout.php` | Checkout, then the Order confirmation; orders are saved and emailed (card payment needs a payment company) |  |
 | Checkout steps | Component | `.checkout-steps` | Cart / Details and payment / Done, at the top of the checkout |  |
 | Choice cards | Section | `section--choice-cards` + `.choice-card` | Two to four cards that help the visitor pick a path: photo, short title, optional sentence, one button |  |
 | Chips | Component | `.chips` | Category links as small pills |  |
@@ -109,6 +109,7 @@ Every structure we built has ONE name. Use the name when you ask for it ("add Fl
 | Price | Component | `.price` | Price with optional old price |  |
 | Privacy page | Page | `pages/privacy.php` | Structure only, not legal advice |  |
 | Product card | Component | `.card.product` | One product in the store grid |  |
+| Product page | Page | `pages/product.php` | One product (`product?sku=...`): photos, option, Quantity stepper, Add to cart |  |
 | Program cards | Section | `section--programs` | School program cards, one block per level | Program cards (schools) (old 5.21) |
 | Programs page | Page | `pages/programs.php` | Program cards per level |  |
 | Project cards | Section | `section--projects` | Portfolio cards, each linking to a project | (old 5.18) |
@@ -129,7 +130,7 @@ Every structure we built has ONE name. Use the name when you ask for it ("add Fl
 | Stats strip | Section | `section--stats` | Big numbers with labels and sources | (old 5.3) |
 | Steps | Section | `section--steps` | Numbered steps (numbers from CSS) | Steps / timeline (old 5.6) |
 | Sticky scroll story | Section | `section--story` + `.story` | Tall photo stays in view while its chapter text scrolls past; numbers from CSS | Scrollytelling |
-| Store page | Page | `pages/store.php` | Store design: product grid, product page, Cart drawer, cart; nothing saved or sent yet |  |
+| Store page | Page | `pages/store.php` | Store tools, Product grid, Cart, Trust cards; products from `config/products.php` |  |
 | Summary box | Component | `.summary` | Order total box |  |
 | Table | Component | `.table` | Data table that scrolls sideways on phones |  |
 | Tabs horizontal | Section | `section--tabs` + `.tabs` | Tab bar over one panel | Tabs |

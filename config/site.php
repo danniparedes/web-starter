@@ -114,7 +114,6 @@ return [
         'form.consent'       => true,
         'form.antispam'      => true,
         'newsletter'         => true,
-        'store.discount'     => true,
         'store.filters'      => true,
         'store.headerCart'   => true,
         'store.cart'         => true,

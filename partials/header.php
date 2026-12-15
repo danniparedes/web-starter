@@ -17,12 +17,12 @@ $current = $page['id'] ?? '';
       </nav>
 
       <div class="header__actions">
-        <?php if (feature('store.headerCart')) : ?>
+        <?php if (store_enabled() && feature('store.headerCart')) : $cartCount = cart_count(); ?>
         <!-- CART LINK (switch: store.headerCart). Opens the Cart drawer on pages that have one,
-             otherwise goes to the cart on the Store page. The PHP stage fills in the real count. -->
+             otherwise goes to the cart on the Store page. Hidden on a site without a store. -->
         <a class="cart-link" href="<?= e(url('store')) ?>#cart" data-js="cart-open">
           <svg class="cart-link__icon icon" aria-hidden="true" focusable="false"><use href="<?= e(asset('assets/icons/sprite.svg')) ?>#icon-cart"></use></svg>
-          <span class="cart-link__count" data-js="cart-count">2</span>
+          <span class="cart-link__count" data-js="cart-count"<?= $cartCount ? '' : ' hidden' ?>><?= $cartCount ?></span>
           <span class="visually-hidden">items in your cart</span>
         </a>
         <?php endif; ?>

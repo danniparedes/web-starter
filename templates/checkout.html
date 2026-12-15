@@ -178,7 +178,7 @@
 
         <div class="checkout">
 
-          <form class="form form--groups checkout__form" action="../php/handlers/checkout.php" method="post" data-js="checkout-form" novalidate>
+          <form class="form form--groups checkout__form" action="../php/handlers/checkout.php" method="post" data-js="checkout-form" data-demo novalidate>
 
             <!-- 1. CONTACT -->
             <fieldset class="form__group">
@@ -299,7 +299,7 @@
             </p>
           </form>
 
-          <!-- ORDER SUMMARY: compact cart lines, discount code, totals.
+          <!-- ORDER SUMMARY: compact cart lines and totals.
                Folded on phones (js/main.js); always open from tablets up. -->
           <aside class="card checkout__summary" aria-labelledby="summary-title">
             <details class="checkout__fold" data-js="checkout-fold" open>
@@ -332,11 +332,6 @@
               </li>
               </ul>
             </details>
-            <form class="checkout__discount" action="../php/handlers/checkout.php" method="post" data-feature="store.discount">
-              <label class="visually-hidden" for="co-code">Discount code</label>
-              <input class="form__control" id="co-code" name="code" type="text" placeholder="Discount code" autocomplete="off">
-              <button class="btn btn--outline" type="submit">Apply</button>
-            </form>
             <dl class="summary">
               <div class="summary__row"><dt>Subtotal</dt><dd>[$00.00]</dd></div>
               <div class="summary__row"><dt>Shipping</dt><dd>[$00.00]</dd></div>

@@ -7,7 +7,7 @@ Standard skeleton for any client website. Plain HTML, CSS and JavaScript on the 
 ```
 index.php             Front controller: every page of the site comes through here
 pages/                One PHP file per page (content only): index, patterns, contact, team,
-                      forms, store*, checkout*, blog, post, admissions, projects, project, about-me,
+                      forms, store*, product*, checkout*, blog, post, admissions, projects, project, about-me,
                       programs, all-pages, privacy, terms, 404
 partials/             Shared pieces: head, header, footer, chat bubble, scripts
 config/
@@ -29,7 +29,7 @@ tools/                dev-router.php (local testing only), check-headings.php (h
 docs/                 Conventions, Patterns catalog, Checklist, Media specs
 ```
 
-*`store` and `checkout` are design only: you can click through the cart and checkout, but nothing is saved, sent or charged. Do not launch them.
+*Optional store (with `product` and `config/products.php`): orders by bank transfer or cash on delivery work; card payment needs a payment company. See `docs/2026-12-15_Store-Guide.md`. Delete these files on a site with no store.
 
 ## See every page and layout
 

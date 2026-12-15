@@ -33,7 +33,6 @@ window.SITE_CONFIG = {
     newsletter: true,
 
     /* Store (store.html, checkout.html; the Cart link is in every header) */
-    'store.discount':   true,
     'store.filters':    true,
     'store.headerCart': true,
     'store.cart':       true,

@@ -294,7 +294,7 @@
                 <div class="checkout">
                   <form class="form form--groups checkout__form">..fieldsets..</form>
                   <aside class="card checkout__summary"><details class="checkout__fold">..</details>
-                    ..discount code + totals..</aside>
+                    ..totals..</aside>
                 </div></div></section>
    Note   : On phones the summary comes first (folded in a <details>), the way
             most shops do it, so the buyer sees the total before typing.
@@ -315,8 +315,6 @@
 .checkout__toggle { display: none; }
 .checkout__form .form__actions .btn,
 .section--cart .checkout .btn { width: 100%; justify-content: center; }
-.checkout__discount { display: flex; gap: var(--space-2); }
-.checkout__discount .form__control { flex: 1; min-width: 0; }
 
 @media (max-width: 47.99em) {
   .checkout { grid-template-columns: 1fr; gap: var(--space-4); }
@@ -345,3 +343,4 @@
   border-radius: 50%;
 }
 .order-done__icon svg { width: var(--icon-size-large); height: var(--icon-size-large); }
+.order-done__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
