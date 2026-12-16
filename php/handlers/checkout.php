@@ -4,7 +4,7 @@
    1. Same safety checks as every form (POST from this site, token, spam trap, rate limit).
    2. Checks the fields; on a mistake, goes back to the form with the answers kept.
    3. Builds the order from the cart (prices from config/products.php, never from the form).
-   4. Saves it in storage/orders/, emails the shop and the buyer.
+   4. Saves it and tells the shop and the buyer (Orders and Notifications connectors).
    5. Card: sends the buyer to the payment company. Other methods: Order confirmation.
    ========================================================================== */
 require dirname(__DIR__) . '/bootstrap.php';
@@ -33,7 +33,7 @@ if (!order_save($order)) {
     error_log("checkout: could not save order {$order['id']}");
     form_respond(false, 'Sorry, we could not save your order. Please try again or contact us directly.', [], 500);
 }
-if (!order_mail($order)) {
+if (!order_notify_placed($order)) {
     error_log("checkout: shop email not sent for {$order['id']} (the order is saved)");
 }
 

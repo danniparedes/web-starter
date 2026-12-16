@@ -22,15 +22,11 @@ $notify = !in_array('--no-email', $args, true);
 $args = array_values(array_filter($args, fn ($a) => $a !== '--no-email'));
 
 if (($args[0] ?? '') === '--list' || !$args) {
-    $files = glob(storage_path('orders/') . '*.json') ?: [];
-    sort($files);
-    foreach ($files as $file) {
-        $o = json_decode((string) file_get_contents($file), true);
-        if (is_array($o)) {
-            printf("%s  %-17s  %s  %s\n", $o['id'], $o['status'], date('Y-m-d H:i', (int) strtotime($o['time'])), $o['buyer']['name']);
-        }
+    $orders = order_all();
+    foreach ($orders as $o) {
+        printf("%s  %-17s  %s  %s\n", $o['id'], $o['status'], date('Y-m-d H:i', (int) strtotime($o['time'])), $o['buyer']['name']);
     }
-    echo $files ? '' : "No orders yet.\n";
+    echo $orders ? '' : "No orders yet.\n";
     exit(0);
 }
 

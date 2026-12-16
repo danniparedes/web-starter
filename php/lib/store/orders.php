@@ -3,10 +3,11 @@ declare(strict_types=1);
 
 /* ==========================================================================
    STORE ORDERS — turns the checkout form + the cart into an order:
-   checks the fields, works out the totals again on the server, saves it as one
-   file in storage/orders/ (ORD-20261215-4F7K.json), emails the shop and the buyer.
-   The same file keeps the status history, so the buyer can follow the order on
-   the Track order page (like WooCommerce's "Track your order").
+   checks the fields, works out the totals again on the server, saves the order and
+   tells the shop and the buyer. The order keeps its status history, so the buyer can
+   follow it on the Track order page (like WooCommerce's "Track your order").
+   Where orders are kept and how people are told are connectors (orders and
+   notifications slots, see connectors.php); this file never touches files or email.
    ========================================================================== */
 
 /** Delivery and payment choices the Checkout page may offer. */
@@ -105,35 +106,28 @@ function order_build(array $fields): array
     return $order;
 }
 
-/** Order numbers look like ORD-20261215-4F7K. Anything else is never a file name. */
+/** Order numbers look like ORD-20261215-4F7K. Anything else is never used as a file name or key. */
 function order_id_valid(string $id): bool
 {
     return (bool) preg_match('/^[A-Z0-9]{2,10}-\d{8}-[A-Z2-9]{4}$/', $id);
 }
 
-function order_file(string $id): string
-{
-    return storage_path('orders/' . $id . '.json');
-}
-
-/** Save a new order as its own file (never overwrites: the number is new). */
+/** Save a new order through the Orders connector. */
 function order_save(array $order): bool
 {
-    if (!order_id_valid((string) $order['id'])) {
-        return false;
-    }
-    $json = json_encode($order, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
-    return file_put_contents(order_file($order['id']), $json, LOCK_EX) !== false;
+    return order_id_valid((string) $order['id']) && connector('orders')->save($order);
 }
 
 /** Read an order by number, or null. */
 function order_load(string $id): ?array
 {
-    if (!order_id_valid($id) || !is_file(order_file($id))) {
-        return null;
-    }
-    $order = json_decode((string) file_get_contents(order_file($id)), true);
-    return is_array($order) ? $order : null;
+    return order_id_valid($id) ? connector('orders')->load($id) : null;
+}
+
+/** Every order, oldest first. */
+function order_all(): array
+{
+    return connector('orders')->all();
 }
 
 /**
@@ -198,30 +192,19 @@ function order_progress(array $order): array
  */
 function order_set_status(string $id, string $status, string $note = '', bool $notify = true): bool
 {
-    if (!order_id_valid($id) || !isset(order_statuses()[$status]) || !is_file(order_file($id))) {
+    if (!order_id_valid($id) || !isset(order_statuses()[$status])) {
         return false;
     }
-    $fh = fopen(order_file($id), 'c+');
-    if (!$fh) {
+    $order = connector('orders')->update($id, function (array $order) use ($status, $note): array {
+        $order['status']    = $status;
+        $order['history'][] = ['time' => date('c'), 'status' => $status, 'note' => mb_substr(clean_text($note), 0, 500), 'public' => true];
+        return $order;
+    });
+    if ($order === null) {
         return false;
     }
-    flock($fh, LOCK_EX);
-    $order = json_decode((string) stream_get_contents($fh), true);
-    if (!is_array($order)) {
-        flock($fh, LOCK_UN);
-        fclose($fh);
-        return false;
-    }
-    $order['status']    = $status;
-    $order['history'][] = ['time' => date('c'), 'status' => $status, 'note' => mb_substr(clean_text($note), 0, 500), 'public' => true];
-    ftruncate($fh, 0);
-    rewind($fh);
-    fwrite($fh, json_encode($order, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT));
-    flock($fh, LOCK_UN);
-    fclose($fh);
-
     if ($notify) {
-        order_mail_status($order, $note);
+        order_notify_status($order, $note);
     }
     return true;
 }
@@ -274,54 +257,16 @@ function transfer_instructions(): array
     return array_values(array_map('strval', (array) $lines));
 }
 
-/** Footer for every email to the buyer: how to follow the order and how to reach the shop. */
-function buyer_email_footer(array $order): string
+/** Tell the shop and the buyer about a new order (Notifications connector). True when the shop was told. */
+function order_notify_placed(array $order): bool
 {
-    $co    = (array) config('company', []);
-    $reach = trim(((string) ($co['email'] ?? '')) . ' ' . ((string) ($co['phone'] ?? '')));
-    return "\nFollow your order any time (you will need your order number and this email address):\n"
-         . order_track_link($order) . "\n"
-         . ($reach !== '' ? "\nQuestions? " . $reach . "\n" : '')
-         . "\n---\n" . config('site_name') . "\n";
+    return connector('notifications')->orderPlaced($order);
 }
 
-/** Email the shop and send the buyer a receipt. Returns true when the shop email went out. */
-function order_mail(array $order): bool
+/** Tell the buyer the order changed (Notifications connector). */
+function order_notify_status(array $order, string $note = ''): bool
 {
-    $text = order_text($order);
-    $cfg  = (array) store_config('orders', []);
-    $shop = send_mail([
-        'to'         => (string) ($cfg['to'] ?? config('mail.to')),
-        'subject'    => (string) ($cfg['subject'] ?? 'New order') . ' ' . $order['id'],
-        'body'       => $text,
-        'reply_to'   => (string) $order['buyer']['email'],
-        'reply_name' => (string) $order['buyer']['name'],
-    ]);
-    $receipt = "Thank you for your order. We will contact you soon to confirm it.\n\n" . $text;
-    if ($order['payment'] === 'transfer' && transfer_instructions()) {
-        $receipt .= "\nHow to pay by bank transfer:\n" . implode("\n", transfer_instructions()) . "\nPlease use " . $order['id'] . " as the reference.\n";
-    }
-    $receipt .= buyer_email_footer($order);
-    if (!send_mail(['to' => (string) $order['buyer']['email'], 'subject' => 'Your order ' . $order['id'], 'body' => $receipt])) {
-        error_log("order_mail: receipt not sent for {$order['id']}");
-    }
-    return $shop;
-}
-
-/** Tell the buyer their order changed (like WooCommerce's status emails). */
-function order_mail_status(array $order, string $note = ''): bool
-{
-    $status = order_statuses()[$order['status']] ?? ['label' => $order['status'], 'message' => ''];
-    $body   = "Order {$order['id']}: {$status['label']}\n\n" . $status['message'] . "\n";
-    if (trim($note) !== '') {
-        $body .= "\nMessage from the shop:\n" . clean_text($note) . "\n";
-    }
-    $body .= buyer_email_footer($order);
-    $sent = send_mail(['to' => (string) $order['buyer']['email'], 'subject' => 'Order ' . $order['id'] . ': ' . $status['label'], 'body' => $body]);
-    if (!$sent) {
-        error_log("order_mail_status: email not sent for {$order['id']}");
-    }
-    return $sent;
+    return connector('notifications')->statusChanged($order, $note);
 }
 
 /** WhatsApp link that sends the shop the order (shown on the Order confirmation). '' when no number is set. */

@@ -29,8 +29,8 @@ return [
     ],
 
     /* Payment choices, in the order shown. Remove the ones the client does not take.
-       'card' shows only once a payment company is set up in php/lib/store/payment.php
-       (payment.provider below); until then it is hidden. */
+       'card' shows only once a payment company is connected (connectors > payments below);
+       until then it is hidden. */
     'payments' => [
         'card'     => ['label' => 'Credit or debit card', 'detail' => 'After you press Place order you pay on the secure page of our payment company. We never see your card number.'],
         // instructions: the bank details, one line each. Shown on the Order confirmation and in the buyer's receipt.
@@ -38,8 +38,19 @@ return [
                        'instructions' => ['[Bank name]', '[Account type and number]', '[Account holder]', '[ID or tax number of the account holder]']],
         'cash'     => ['label' => 'Cash on delivery',     'detail' => '[Only for some cities: say which.]'],
     ],
-    'payment' => [
-        'provider' => '',               // '' = no card payments yet. See php/lib/store/payment.php.
+
+    /* Connectors: where each part of the store gets its work done. One name per slot; the name
+       is a file in php/lib/connectors/<slot>/. Change a name to move that part to another tool
+       (guide: docs/2026-12-15_Store-Guide.md, "Connectors"). The names below are the defaults.
+         orders        files          orders saved as files in storage/orders/
+         payments      none           no card payment company yet (Card choice hidden)
+         notifications email          emails to the shop and the buyer
+         catalog       products-file  the products list below */
+    'connectors' => [
+        'orders'        => 'files',
+        'payments'      => 'none',
+        'notifications' => 'email',
+        'catalog'       => 'products-file',
     ],
 
     /* Reassurance lines shown under Place order and the Add to cart button. Short, true promises

@@ -46,13 +46,13 @@ function money(?int $cents): string
     return store_config('currency_symbol', '$') . number_format($cents / 100, 2, '.', ',');
 }
 
-/** Every product, keyed by SKU, with 'sku' and 'cents' added. */
+/** Every product from the Catalog connector, keyed by SKU, cleaned, with 'sku' and 'cents' added. */
 function products(): array
 {
     static $list = null;
     if ($list === null) {
         $list = [];
-        foreach ((array) store_config('products', []) as $sku => $item) {
+        foreach (connector('catalog')->items() as $sku => $item) {
             $sku = (string) $sku;
             if (!preg_match('/^[A-Za-z0-9-]{1,40}$/', $sku)) {
                 continue;

@@ -25,7 +25,8 @@ How the optional online store works, how to set it up for a client, and what is 
 | Track order page | `pages/track-order.php` | Number + email lookup; progress, history, summary, WhatsApp help |
 | Status tool | `tools/order-status.php` | Lists orders and changes a status from the command line (see below) |
 | Checkout handler | `php/handlers/checkout.php` | Checks, saves, emails, then confirmation (or the payment company for cards) |
-| Store library | `php/lib/store/` | `catalog.php`, `cart.php`, `orders.php`, `payment.php`, `view.php` |
+| Store library | `php/lib/store/` | `catalog.php`, `cart.php`, `orders.php`, `payment.php`, `view.php`, plus `connectors.php` and `contracts.php` (see Connectors) |
+| Connectors | `php/lib/connectors/` | One file per connector, in a folder per slot: `orders/files.php`, `payments/none.php`, `notifications/email.php`, `catalog/products-file.php` |
 
 The static design copies `templates/store.html` and `templates/checkout.html` show the same design with sample content. Their forms carry `data-demo`, so nothing is sent.
 
@@ -46,7 +47,7 @@ No store? Delete `config/products.php`, `pages/store.php`, `pages/product.php` a
 - **No database.** The cart lives in the visitor's PHP session and holds only SKU, option and quantity. Names and prices are read again from `config/products.php` on every request, so a visitor cannot change a price.
 - **Money in cents** (whole numbers) to avoid rounding errors; `money()` formats it.
 - **Every post** goes through `store_guard_post()`: POST only, same-site origin, CSRF token. The checkout also has the spam-trap field and the rate limit used by the forms.
-- **Orders** are saved as one file each, `storage/orders/ORD-20261215-4F7K.json` (private folder), with the status history inside. Order numbers look like `ORD-20261215-4F7K`.
+- **Orders** are saved by the Orders connector. The default (`files`) writes one file each, `storage/orders/ORD-20261215-4F7K.json` (private folder), with the status history inside. Order numbers look like `ORD-20261215-4F7K`.
 - **JavaScript is optional.** With it, Add to cart comes back to the same page with the drawer open (`js=1`), and quantity changes save on their own. Without it, Add to cart goes to the cart on the Store page and an "Update cart" button appears.
 
 ## Order status
@@ -63,14 +64,48 @@ php tools/order-status.php ORD-20261215-4F7K shipped "Tracking number: 123456"
 
 The note is shown to the buyer on the Track order page and in the email. Add `--no-email` to change a status silently. The Track order page asks for the number AND the email, answers the same way for "no such order" and "wrong email", and limits how often one visitor can look.
 
+## Connectors
+
+The store is split into four **slots**. Each slot does one job and has a small fixed contract (`php/lib/store/contracts.php`). A **connector** is one file that fills a slot. The pages never talk to a specific tool, only to the slot, so one part can move to another tool for a client without touching the rest.
+
+| Slot | Job | Connector today | Could be later |
+|------|-----|-----------------|----------------|
+| Orders | Keep orders and their status history | `files` (one file per order) | Google Sheet, database |
+| Payments | Take card payments | `none` (Card choice hidden) | A payment company |
+| Notifications | Tell the shop and the buyer | `email` | WhatsApp |
+| Catalog | Where the products come from | `products-file` (`config/products.php`) | Google Sheet, WooCommerce or Shopify feed |
+
+**Choose a connector:** one line per slot in `config/products.php`:
+
+```php
+'connectors' => [
+    'orders'        => 'files',
+    'payments'      => 'none',
+    'notifications' => 'email',
+    'catalog'       => 'products-file',
+],
+```
+
+The name is the file: `'files'` loads `php/lib/connectors/orders/files.php`. A name that does not exist stops the store with a message in the error log, on purpose: orders must never go to the wrong place without anyone noticing.
+
+**Add a connector** (paid work per client; build only the ones a client uses):
+
+1. Copy the closest file in `php/lib/connectors/<slot>/` and rename it.
+2. Make it return an object that implements the slot's contract (the methods are listed and explained in `contracts.php`).
+3. Keep any secret keys in `config/site.local.php`, never in the repo.
+4. Put its name in `config/products.php` > `connectors`.
+5. Test the whole flow again: place an order, change its status, open Track order.
+
+No connectors for Google Sheets, WhatsApp or WooCommerce exist yet; this is where they would go.
+
 ## Card payments (not built yet)
 
-`php/lib/store/payment.php` is the slot. To connect a payment company:
+The Payments slot is ready for a payment company; the default connector, `php/lib/connectors/payments/none.php`, hides the Card choice. To connect a company, follow the steps written at the top of that file:
 
-1. Set `payment.provider` in `config/products.php`.
-2. Write its "create payment link" call in `payment_start()`.
-3. Add a return or webhook handler in `php/handlers/` that **checks the payment with the company** before marking the order paid. Never trust the address the buyer comes back on by itself.
-4. Keep the company's secret keys in `config/site.local.php`, never in the repo.
+1. Add `php/lib/connectors/payments/<company>.php` with `ready()` and `start($order)` (the "create payment link" call).
+2. Add a return or webhook handler in `php/handlers/` that **checks the payment with the company** before marking the order paid. Never trust the address the buyer comes back on by itself.
+3. Keep the company's secret keys in `config/site.local.php`, never in the repo.
+4. Set `'payments' => '<company>'` in `config/products.php` > `connectors`.
 
 Pick the company with the client (fees, payout times and what they ask from the business vary): check each company's current terms on its own website before quoting anything.
 

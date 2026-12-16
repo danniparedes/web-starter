@@ -2,6 +2,11 @@
 
 Newest entry on top. One block per work session. Every change to the template adds an entry here (Conventions section 23). Names are the ones in `docs/2026-11-21_Name-Index.md`; old names stay listed there under "Also called".
 
+## 2026-12-16
+
+### Changed
+- **Store connectors** (no visible change): the store code now talks to four slots, Orders, Payments, Notifications and Catalog, instead of to files and email directly. Contracts in `php/lib/store/contracts.php`, loader in `php/lib/store/connectors.php`, default connectors in `php/lib/connectors/` (`orders/files`, `payments/none`, `notifications/email`, `catalog/products-file`), chosen in `config/products.php` > `connectors`. `payment.provider` is replaced by `connectors > payments`; `order_mail()` and `order_mail_status()` became `order_notify_placed()` and `order_notify_status()`. Tested: add to cart, checkout by transfer, Track order, status change from the command line (email logged), wrong connector name stops with a clear error, headings checker passes. Guide: `docs/2026-12-15_Store-Guide.md`, section Connectors.
+
 ## 2026-12-15
 
 ### Added
