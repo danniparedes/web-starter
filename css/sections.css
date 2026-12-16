@@ -285,3 +285,62 @@
 @media (max-width: 47.99em) {
   .hero-split__actions .btn { flex: 1 1 100%; justify-content: center; }
 }
+
+/* --------------------------------------------------------------------------
+   SECTION: checkout  (Checkout: details form on the left, order summary on the right)
+   Markup : <section class="section section--checkout" id="checkout">
+              <div class="column stack">
+                <ol class="checkout-steps">..</ol>
+                <div class="checkout">
+                  <form class="form form--groups checkout__form">..fieldsets..</form>
+                  <aside class="card checkout__summary"><details class="checkout__fold">..</details>
+                    ..totals..</aside>
+                </div></div></section>
+   Note   : On phones the summary comes first (folded in a <details>), the way
+            most shops do it, so the buyer sees the total before typing.
+   -------------------------------------------------------------------------- */
+.checkout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: start;
+  gap: var(--space-5);
+}
+.checkout__summary { position: sticky; top: var(--space-3); display: grid; gap: var(--space-3); }
+.checkout__fold { display: grid; gap: var(--space-3); }
+.checkout__fold > summary { list-style: none; pointer-events: none; }   /* tablets and up: always open */
+.checkout__fold > summary::-webkit-details-marker { display: none; }
+.checkout__fold[open] > summary { margin-bottom: var(--space-3); }
+.checkout__summary-title { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+.checkout__summary-title h2 { font-size: var(--text-lg); }
+.checkout__toggle { display: none; }
+.checkout__form .form__actions .btn,
+.section--cart .checkout .btn { width: 100%; justify-content: center; }
+
+@media (max-width: 47.99em) {
+  .checkout { grid-template-columns: 1fr; gap: var(--space-4); }
+  .checkout__summary { position: static; order: -1; }
+  .checkout__fold > summary { pointer-events: auto; cursor: pointer; }
+  .checkout__toggle { display: inline; color: var(--color-primary); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; }
+}
+
+/* --------------------------------------------------------------------------
+   SECTION: order-done  (Order confirmation: thank you, order number, next steps)
+   Markup : <section class="section section--order-done" id="order-done">
+              <div class="column column--narrow stack">
+                <span class="order-done__icon">..check icon..</span>
+                <h2>..</h2> <p class="lead">..</p>
+                <ol class="steps">..</ol> <dl class="card summary">..</dl>
+                <a class="btn btn--primary">Keep shopping</a></div></section>
+   -------------------------------------------------------------------------- */
+.order-done__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--order-done-icon);
+  height: var(--order-done-icon);
+  background: var(--color-success-surface);
+  color: var(--color-success);
+  border-radius: 50%;
+}
+.order-done__icon svg { width: var(--icon-size-large); height: var(--icon-size-large); }
+.order-done__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }

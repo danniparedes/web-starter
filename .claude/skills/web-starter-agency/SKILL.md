@@ -7,7 +7,7 @@ description: "Use for the agency's PHP/HTML starter template (never WordPress): 
 
 **Scope: this skill is only for the PHP/HTML starter template. It is not for WordPress sites; WordPress jobs are handled separately and nothing here applies to them.** Use the starter for sites that rarely change, where the agency makes the edits under a maintenance plan. A client who wants to edit the site often themselves is a WordPress job.
 
-Standard starter for client sites: plain HTML/CSS/vanilla JS plus a small PHP layer. No WordPress, no database, no build step. Everything stays in English. The online store is NOT included until it is built (`pages/store.php` is design only).
+Standard starter for client sites: plain HTML/CSS/vanilla JS plus a small PHP layer. No WordPress, no database, no build step. Everything stays in English. The online store is an optional add-on (`config/products.php`, `pages/store.php`, `product.php`, `checkout.php`; guide `docs/2026-12-15_Store-Guide.md`): cart and checkout work, orders are saved and emailed through four swappable connector slots (orders, payments, notifications, catalog; `config/products.php` > `connectors`), buyers follow them on the Track order page, the shop changes statuses on a private password-protected admin page, paid by bank transfer or cash on delivery. Card payment is NOT included: it needs a payment company per client, offered as separate paid work.
 
 ## Where the template lives
 
@@ -36,7 +36,7 @@ This skill's own text lives in the repo too: `.claude/skills/web-starter-agency/
 4. **Mail** in `config/site.local.php` (never commit it): driver `log` while testing, `mail` or `phpmailer` live.
 5. **Run locally:** `php -S localhost:8000 tools/dev-router.php`.
 6. **Upload, then test on the real host:** private folders refused (Launch Guide Step 6, eight URLs), page addresses and robots/sitemap (Step 7), every form with real email (Step 8). Follow the host profile for the server type.
-7. **Last checks** (Step 9): `debug` false, `seo.indexable` true, WhatsApp link preview, cookie banner (Reject loads nothing, Accept loads tools, footer "Cookie settings" reopens it), remove the Library menu group and `pages/patterns.php`, `forms.php`, `store.php` unless the client wants them.
+7. **Last checks** (Step 9): `debug` false, `seo.indexable` true, WhatsApp link preview, cookie banner (Reject loads nothing, Accept loads tools, footer "Cookie settings" reopens it), remove the Library menu group and `pages/patterns.php`, `forms.php` unless the client wants them; no store: delete `config/products.php`, `pages/store.php`, `product.php`, `checkout.php` (the header Cart link and drawer then disappear).
 8. **Checklist** (includes `php tools/check-headings.php`), then deliver. Offer a maintenance plan.
 
 ## Layouts available (see docs/2026-11-12_Patterns.md)
@@ -60,7 +60,7 @@ Beyond the home-page sections: Hero full bleed (big type over one photo, no vide
 - Legal pages are structure only, not legal advice: the client or their lawyer confirms the text. Consent wording varies by country.
 - Never state a number, price or statistic without a checked source. Use `[NUMBER NEEDED]` for gaps.
 - Tell the client plain-English reasons for technical choices; keep explanations short and give a step list.
-- A feature not built (store checkout, blog from a database, admin area) is offered as a separate paid project, never promised as included.
+- A feature not built (store card payments, blog from a database, admin area) is offered as a separate paid project, never promised as included.
 
 ## Not tested yet (check on the first real client, then record the result)
 

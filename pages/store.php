@@ -1,10 +1,13 @@
 <?php
-/* STORE — Store. Header, footer, menu and chat bubble come from partials/ and config/site.php.
-   Edit the content between <main> and </main>.
-   DESIGN ONLY: the cart and checkout are NOT built (php/cart.php and php/checkout.php do not exist),
-   so the "Add to cart" buttons lead nowhere. Do not launch this page: remove it from the menu and
-   delete the file, or build the store first. It stays out of search engines (noindex) meanwhile. */
+/* STORE — Store page: Store tools, Product grid, Cart, Trust cards.
+   Header, footer, menu, chat bubble and the Cart drawer come from partials/ and config/site.php.
+   Products, prices and categories come from config/products.php (no database): edit them there.
+   Each product has its own page (pages/product.php?sku=...). Add to cart and the cart buttons
+   post to php/handlers/cart.php; Checkout is pages/checkout.php.
+   Keep it out of search engines (noindex) until the client has confirmed every price. */
 require_once dirname(__DIR__) . '/php/bootstrap.php';
+$view  = catalog_query($_GET);
+$lines = cart_lines();
 $page = ['id' => 'store', 'title' => 'Store', 'description' => '[One sentence: what the store sells.]', 'noindex' => true];
 require SITE_ROOT . '/partials/head.php';
 ?>
@@ -25,224 +28,110 @@ require SITE_ROOT . '/partials/head.php';
         </nav>
         <h1 id="page-title">Store</h1>
         <p class="lead">[One sentence about what you sell and who it is for.]</p>
+<?php if (store_enabled()): ?>
+        <p><a href="<?= e(url('track-order')) ?>">Already ordered? Track your order</a></p>
+<?php endif; ?>
       </div>
     </section>
 
-    <!-- STORE TOOLS: search, sort, categories (switch: store.filters)
-         BACKEND: this form sends ?q=...&sort=... to this same page; the PHP stage reads them and queries the database. -->
+    <!-- STORE TOOLS: search, sort, categories (switch: store.filters).
+         The form sends ?q=...&sort=... to this same page; categories come from config/products.php. -->
     <section class="section section--store-tools" id="store-tools" data-feature="store.filters" aria-label="Search and filter products">
       <div class="column stack">
-        <form class="toolbar" role="search" action="<?= url('store') ?>" method="get">
+        <form class="toolbar" role="search" action="<?= e(url('store')) ?>" method="get">
+          <?php if (config('routing', 'query') !== 'pretty'): ?><input type="hidden" name="p" value="store"><?php endif; ?>
+          <?php if ($view['category'] !== ''): ?><input type="hidden" name="category" value="<?= e($view['category']) ?>"><?php endif; ?>
           <div class="form__field">
             <label class="form__label" for="st-q">Search</label>
-            <input class="form__control" id="st-q" name="q" type="search" autocomplete="off">
+            <input class="form__control" id="st-q" name="q" type="search" autocomplete="off" value="<?= e($view['q']) ?>">
           </div>
           <div class="form__field">
             <label class="form__label" for="st-sort">Sort by</label>
             <select class="form__control" id="st-sort" name="sort">
-              <option value="new">Newest</option>
-              <option value="price-asc">Price: low to high</option>
-              <option value="price-desc">Price: high to low</option>
+<?php foreach (['new' => 'Newest', 'price-asc' => 'Price: low to high', 'price-desc' => 'Price: high to low'] as $value => $label): ?>
+              <option value="<?= e($value) ?>"<?= $view['sort'] === $value ? ' selected' : '' ?>><?= e($label) ?></option>
+<?php endforeach; ?>
             </select>
           </div>
           <button class="btn btn--primary" type="submit">Apply</button>
         </form>
         <ul class="chips" aria-label="Categories">
-          <li><a class="chip" href="<?= url('store') ?>" aria-current="true">All</a></li>
-          <li><a class="chip" href="<?= url('store?category=[category-1]') ?>">[Category 1]</a></li>
-          <li><a class="chip" href="<?= url('store?category=[category-2]') ?>">[Category 2]</a></li>
-          <li><a class="chip" href="<?= url('store?category=[category-3]') ?>">[Category 3]</a></li>
+          <li><a class="chip" href="<?= e(url('store')) ?>"<?= $view['category'] === '' ? ' aria-current="true"' : '' ?>>All</a></li>
+<?php foreach ((array) store_config('categories', []) as $key => $label): ?>
+          <li><a class="chip" href="<?= e(url('store?category=' . rawurlencode((string) $key))) ?>"<?= $view['category'] === $key ? ' aria-current="true"' : '' ?>><?= e($label) ?></a></li>
+<?php endforeach; ?>
         </ul>
       </div>
     </section>
 
-    <!-- PRODUCT GRID: one .product card per item (the PHP stage repeats it from the database).
-         Photos: square, 800 x 800. -->
+    <!-- PRODUCT GRID: one Product card per product in config/products.php. Photos: square, 800 x 800. -->
     <section class="section section--products" id="products" aria-labelledby="products-title">
       <div class="column stack stack--loose">
         <h2 id="products-title" class="visually-hidden">Products</h2>
+<?php if (!$view['items']): ?>
+        <p>No products match your search. <a href="<?= e(url('store')) ?>">See all products</a></p>
+<?php endif; ?>
         <div class="grid grid--narrow">
-    <article class="card product">
-      <a href="#product-detail" tabindex="-1" aria-hidden="true">
-        <figure class="figure figure--square">
-          <span class="figure__placeholder" data-size="800 × 800">IMAGE</span>
-        </figure>
-      </a>
-      <span class="badge">New</span>
-      <h3 class="card__title"><a href="#product-detail">[Product name 1]</a></h3>
-      <p class="price"><span class="price__now">[$00.00]</span></p>
-      <form class="product__buy" action="php/cart.php" method="post">
-        <input type="hidden" name="product_id" value="[SKU-001]">
-        <button class="btn btn--primary" type="submit">Add to cart<span class="visually-hidden">: [Product name 1]</span></button>
-      </form>
-    </article>
-    <article class="card product">
-      <a href="#product-detail" tabindex="-1" aria-hidden="true">
-        <figure class="figure figure--square">
-          <span class="figure__placeholder" data-size="800 × 800">IMAGE</span>
-        </figure>
-      </a>
-      <h3 class="card__title"><a href="#product-detail">[Product name 2]</a></h3>
-      <p class="price"><span class="price__now">[$00.00]</span></p>
-      <form class="product__buy" action="php/cart.php" method="post">
-        <input type="hidden" name="product_id" value="[SKU-002]">
-        <button class="btn btn--primary" type="submit">Add to cart<span class="visually-hidden">: [Product name 2]</span></button>
-      </form>
-    </article>
-    <article class="card product">
-      <a href="#product-detail" tabindex="-1" aria-hidden="true">
-        <figure class="figure figure--square">
-          <span class="figure__placeholder" data-size="800 × 800">IMAGE</span>
-        </figure>
-      </a>
-      <span class="badge badge--sale">Sale</span>
-      <h3 class="card__title"><a href="#product-detail">[Product name 3]</a></h3>
-      <p class="price"><span class="price__was"><span class="visually-hidden">Was </span>[$00.00]</span> <span class="price__now">[$00.00]</span></p>
-      <form class="product__buy" action="php/cart.php" method="post">
-        <input type="hidden" name="product_id" value="[SKU-003]">
-        <button class="btn btn--primary" type="submit">Add to cart<span class="visually-hidden">: [Product name 3]</span></button>
-      </form>
-    </article>
-    <article class="card product">
-      <a href="#product-detail" tabindex="-1" aria-hidden="true">
-        <figure class="figure figure--square">
-          <span class="figure__placeholder" data-size="800 × 800">IMAGE</span>
-        </figure>
-      </a>
-      <h3 class="card__title"><a href="#product-detail">[Product name 4]</a></h3>
-      <p class="price"><span class="price__now">[$00.00]</span></p>
-      <form class="product__buy" action="php/cart.php" method="post">
-        <input type="hidden" name="product_id" value="[SKU-004]">
-        <button class="btn btn--primary" type="submit">Add to cart<span class="visually-hidden">: [Product name 4]</span></button>
-      </form>
-    </article>
-    <article class="card product">
-      <a href="#product-detail" tabindex="-1" aria-hidden="true">
-        <figure class="figure figure--square">
-          <span class="figure__placeholder" data-size="800 × 800">IMAGE</span>
-        </figure>
-      </a>
-      <h3 class="card__title"><a href="#product-detail">[Product name 5]</a></h3>
-      <p class="price"><span class="price__now">[$00.00]</span></p>
-      <form class="product__buy" action="php/cart.php" method="post">
-        <input type="hidden" name="product_id" value="[SKU-005]">
-        <button class="btn btn--primary" type="submit">Add to cart<span class="visually-hidden">: [Product name 5]</span></button>
-      </form>
-    </article>
-    <article class="card product">
-      <a href="#product-detail" tabindex="-1" aria-hidden="true">
-        <figure class="figure figure--square">
-          <span class="figure__placeholder" data-size="800 × 800">IMAGE</span>
-        </figure>
-      </a>
-      <h3 class="card__title"><a href="#product-detail">[Product name 6]</a></h3>
-      <p class="price"><span class="price__now">[$00.00]</span></p>
-      <form class="product__buy" action="php/cart.php" method="post">
-        <input type="hidden" name="product_id" value="[SKU-006]">
-        <button class="btn btn--primary" type="submit">Add to cart<span class="visually-hidden">: [Product name 6]</span></button>
-      </form>
-    </article>
+<?php foreach ($view['items'] as $item): $link = url('product?sku=' . rawurlencode($item['sku'])); ?>
+          <article class="card product">
+            <a href="<?= e($link) ?>" tabindex="-1" aria-hidden="true"><?= render_product_figure($item) ?></a>
+            <?= render_product_badge($item) ?>
+            <h3 class="card__title"><a href="<?= e($link) ?>"><?= e($item['name']) ?></a></h3>
+            <?= render_price($item) ?>
+<?php if (!product_buyable($item)): ?>
+            <p class="drawer__note"><?= empty($item['stock']) ? 'Out of stock' : 'Price coming soon' ?></p>
+<?php elseif (product_options($item)): ?>
+            <a class="btn btn--primary" href="<?= e($link) ?>">Choose options<span class="visually-hidden">: <?= e($item['name']) ?></span></a>
+<?php else: ?>
+            <form class="product__buy" action="php/handlers/cart.php" method="post" data-js="add-to-cart">
+              <?= store_form_fields() ?>
+              <input type="hidden" name="action" value="add">
+              <input type="hidden" name="sku" value="<?= e($item['sku']) ?>">
+              <button class="btn btn--primary" type="submit">Add to cart<span class="visually-hidden">: <?= e($item['name']) ?></span></button>
+            </form>
+<?php endif; ?>
+          </article>
+<?php endforeach; ?>
         </div>
+<?php if ($view['pages'] > 1): ?>
         <nav aria-label="Pagination">
           <ul class="pagination">
-          <li><a class="pagination__link" href="?page=1" aria-current="page">1</a></li>
-          <li><a class="pagination__link" href="?page=2">2</a></li>
-          <li><a class="pagination__link" href="?page=3">3</a></li>
-            <li><a class="pagination__link" href="?page=2" rel="next">Next</a></li>
+<?php for ($n = 1; $n <= $view['pages']; $n++):
+        $query = http_build_query(array_filter(['category' => $view['category'], 'q' => $view['q'], 'sort' => $view['sort'] !== 'new' ? $view['sort'] : '', 'page' => $n > 1 ? $n : ''])); ?>
+            <li><a class="pagination__link" href="<?= e(url('store' . ($query !== '' ? '?' . $query : ''))) ?>"<?= $n === $view['page'] ? ' aria-current="page"' : '' ?>><?= $n ?></a></li>
+<?php endfor; ?>
           </ul>
         </nav>
+<?php endif; ?>
       </div>
     </section>
 
-    <!-- PRODUCT PAGE PATTERN: photos on the left, details and buy box on the right.
-         Main photo 1200 x 1200; thumbnails 800 x 800. -->
-    <section class="section section--alt section--product-detail" id="product-detail" aria-labelledby="product-title">
-      <div class="column halves halves--top">
-
-        <div class="stack">
-          <figure class="figure figure--square">
-  <span class="figure__placeholder" data-size="1200 × 1200">IMAGE</span>
-</figure>
-          <ul class="thumbs" aria-label="More photos">
-            <li><figure class="figure figure--square">
-  <span class="figure__placeholder" data-size="800 × 800">IMAGE</span>
-</figure></li>
-            <li><figure class="figure figure--square">
-  <span class="figure__placeholder" data-size="800 × 800">IMAGE</span>
-</figure></li>
-            <li><figure class="figure figure--square">
-  <span class="figure__placeholder" data-size="800 × 800">IMAGE</span>
-</figure></li>
-            <li><figure class="figure figure--square">
-  <span class="figure__placeholder" data-size="800 × 800">IMAGE</span>
-</figure></li>
-          </ul>
-        </div>
-
-        <div class="stack">
-          <span class="badge badge--success">In stock</span>
-          <h2 id="product-title">[Product name]</h2>
-          <p class="price"><span class="price__now">[$00.00]</span></p>
-          <p>[Two or three sentences: what it is, who it is for, why it is good.]</p>
-          <form class="form" action="php/cart.php" method="post" data-js="form">
-            <input type="hidden" name="product_id" value="[SKU-000]">
-            <div class="form__field">
-              <label class="form__label form__label--required" for="pd-option">[Option: size, color...]</label>
-              <select class="form__control" id="pd-option" name="option" required data-error="Please choose an option.">
-                <option value="">Choose one&hellip;</option>
-                <option value="[option-1]">[Option 1]</option>
-                <option value="[option-2]">[Option 2]</option>
-              </select>
-            </div>
-            <div class="form__field">
-              <label class="form__label form__label--required" for="pd-qty">Quantity</label>
-              <input class="form__control" id="pd-qty" name="quantity" type="number" min="1" max="10" value="1" required>
-            </div>
-            <div class="visually-hidden" aria-hidden="true">
-              <label>Leave this field empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
-            </div>
-            <div class="form__status" role="status" data-js="form-status" hidden></div>
-            <div class="form__actions">
-              <button class="btn btn--primary" type="submit" data-loading-label="Adding&hellip;">Add to cart</button>
-            </div>
-          </form>
-          <ul class="list">
-            <li>[Detail: material, size, weight]</li>
-            <li>[Detail: what is in the box]</li>
-            <li>[Detail: care or warranty]</li>
-          </ul>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- CART SUMMARY PATTERN (switch: store.cart)
-         BACKEND: rows come from the cart in the PHP stage; "Checkout" goes to php/checkout.php. -->
+    <!-- CART (switch: store.cart): the cart page part of the Store page.
+         Quantities and Remove post to php/handlers/cart.php; Checkout goes to the Checkout page. -->
     <section class="section section--cart" id="cart" data-feature="store.cart" aria-labelledby="cart-title">
       <div class="column stack">
         <h2 id="cart-title">Your cart</h2>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Cart items">
-          <table class="table">
-            <thead>
-              <tr><th scope="col">Product</th><th scope="col" class="table__num">Price</th><th scope="col" class="table__num">Qty</th><th scope="col" class="table__num">Total</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">[Product name 1]</th><td class="table__num">[$00.00]</td><td class="table__num">1</td><td class="table__num">[$00.00]</td></tr>
-              <tr><th scope="row">[Product name 2]</th><td class="table__num">[$00.00]</td><td class="table__num">2</td><td class="table__num">[$00.00]</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="halves halves--top">
-          <p>[Short note: delivery times, returns, accepted payment methods.]</p>
+<?php if (!$lines): ?>
+        <p>Your cart is empty.</p>
+<?php else: ?>
+        <div class="checkout">
+          <form action="php/handlers/cart.php" method="post" data-js="cart-form">
+            <?= store_form_fields() ?>
+            <input type="hidden" name="action" value="update">
+            <ul class="cart-lines" aria-label="Cart items">
+<?= render_cart_lines($lines) ?>
+            </ul>
+            <noscript><p><button class="btn btn--outline" type="submit">Update cart</button></p></noscript>
+          </form>
           <div class="stack">
             <dl class="card summary">
-              <div class="summary__row"><dt>Subtotal</dt><dd>[$00.00]</dd></div>
-              <div class="summary__row"><dt>Shipping</dt><dd>[$00.00]</dd></div>
-              <div class="summary__row summary__row--total"><dt>Total</dt><dd>[$00.00]</dd></div>
+              <?= render_totals(cart_totals(), false) ?>
             </dl>
-            <a class="btn btn--primary" href="php/checkout.php">Checkout</a>
+            <a class="btn btn--primary" href="<?= e(url('checkout')) ?>">Checkout</a>
+            <p class="drawer__note">[Short note: delivery times, returns, accepted payment methods.]</p>
           </div>
         </div>
+<?php endif; ?>
       </div>
     </section>
 
@@ -257,7 +146,6 @@ require SITE_ROOT . '/partials/head.php';
         </div>
       </div>
     </section>
-
 
   </main>
 

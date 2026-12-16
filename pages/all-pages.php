@@ -6,7 +6,7 @@ $page = ['id' => 'all-pages', 'title' => 'All pages', 'description' => 'Index of
 require SITE_ROOT . '/partials/head.php';
 
 /* group => [ [page name, label, what it is, status] ]. Groups and pages are listed A to Z: keep it that way.
-   status: ready | reference | design only */
+   status: ready | reference | store (optional add-on) | design only */
 $groups = [
     'Core site' => [
         ['blog',      'Blog',             'Post list, categories, newsletter', 'ready'],
@@ -20,9 +20,11 @@ $groups = [
         ['terms',     'Terms of use',     'Structure only, not legal advice', 'ready'],
     ],
     'Library (design reference)' => [
+        ['checkout',  'Checkout',         'Checkout form, order summary, Order confirmation', 'store'],
         ['forms',     'Forms',            'Form kit with all field types', 'reference'],
         ['patterns',  'Patterns',         'Catalog of every reusable section, including the dark theme', 'reference'],
-        ['store',     'Store',            'Store design; cart and checkout not built', 'design only'],
+        ['store',     'Store',            'Store tools, Product grid, Cart, Trust cards (products in config/products.php)', 'store'],
+        ['track-order', 'Track order',    'Order lookup by number and email, progress, history', 'store'],
     ],
     'Personal brand and portfolio' => [
         ['about-me',  'About me',         'Portrait, story, offerings, logo bar', 'ready'],

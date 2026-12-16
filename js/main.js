@@ -728,6 +728,140 @@ function initMarquee() {
 }
 
 /* --------------------------------------------------------------------------
+   BEHAVIOR: store cart
+   Needs : <dialog data-js="cart-drawer"> with data-js="cart-close" inside
+           (data-open on it = open it when the page loads, set after Add to cart);
+           forms with data-js="add-to-cart"; data-js="cart-open" (header Cart link);
+           data-js="cart-count"; data-js="qty" steppers (data-js="qty-down" / "qty-up"
+           and one number input); forms with data-js="cart-form" (cart quantities);
+           data-js="js-flag" hidden inputs; data-js="checkout-form",
+           data-js="checkout-fold" (<details>), data-js="delivery-choice" radios
+           with data-shipping / data-total, and data-js="total-shipping",
+           "total-amount", "place-total" in the summary.
+   Does  : tells the server JavaScript is on (js-flag = 1), so Add to cart comes
+           back to the same page with the Cart drawer open; the Cart link opens
+           the drawer; steppers change the number inside min/max and, in a cart
+           form, save the change; on phones the checkout summary starts folded;
+           picking a delivery updates Shipping and Total.
+   Demo  : the static design copies (templates/*.html) mark their forms and
+           buttons with data-demo: there nothing is sent, the drawer just opens,
+           Remove takes the line away and Place order scrolls to #order-done.
+   -------------------------------------------------------------------------- */
+function initCart() {
+  var drawer = hook('cart-drawer');
+  var count = hook('cart-count');
+  var canOpen = drawer && typeof drawer.showModal === 'function';
+
+  function openDrawer() {
+    if (canOpen && !drawer.open) drawer.showModal();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-js="js-flag"]'), function (input) {
+    input.value = '1';
+  });
+
+  // Demo only: Add to cart opens the drawer without sending anything.
+  Array.prototype.forEach.call(document.querySelectorAll('form[data-js="add-to-cart"][data-demo]'), function (form) {
+    form.addEventListener('submit', function (event) {
+      if (!canOpen) return;
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      if (count) {
+        var qty = form.querySelector('[name="quantity"]');
+        count.textContent = String((parseInt(count.textContent, 10) || 0) + (qty ? parseInt(qty.value, 10) || 1 : 1));
+        count.hidden = false;
+      }
+      openDrawer();
+    });
+  });
+
+  var openLink = hook('cart-open');
+  if (openLink && canOpen) {
+    openLink.addEventListener('click', function (event) {
+      event.preventDefault();
+      openDrawer();
+    });
+  }
+
+  if (canOpen) {
+    var close = drawer.querySelector('[data-js="cart-close"]');
+    if (close) close.addEventListener('click', function () { drawer.close(); });
+    drawer.addEventListener('click', function (event) {
+      if (event.target === drawer) drawer.close();   // click on the dark backdrop
+    });
+    if (drawer.hasAttribute('data-open')) openDrawer();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-js="qty"]'), function (stepper) {
+    var input = stepper.querySelector('input');
+    if (!input) return;
+    var form = stepper.closest('form[data-js="cart-form"]');
+    var timer = null;
+    function save() {
+      // In a cart: send the new number after a short pause (several clicks = one save).
+      if (!form || form.hasAttribute('data-demo')) return;
+      clearTimeout(timer);
+      timer = setTimeout(function () { form.submit(); }, 600);
+    }
+    function step(by) {
+      var min = parseInt(input.min, 10);
+      if (isNaN(min)) min = 1;
+      var max = parseInt(input.max, 10) || 99;
+      var now = parseInt(input.value, 10);
+      if (isNaN(now)) now = min;
+      input.value = String(Math.min(max, Math.max(min, now + by)));
+      save();
+    }
+    var down = stepper.querySelector('[data-js="qty-down"]');
+    var up = stepper.querySelector('[data-js="qty-up"]');
+    if (down) down.addEventListener('click', function () { step(-1); });
+    if (up) up.addEventListener('click', function () { step(1); });
+    input.addEventListener('change', save);
+  });
+
+  // Demo only: Remove takes the line away.
+  Array.prototype.forEach.call(document.querySelectorAll('[data-js="cart-remove"][data-demo]'), function (button) {
+    button.addEventListener('click', function () {
+      var line = button.closest('li');
+      if (line) line.remove();
+    });
+  });
+
+  var fold = hook('checkout-fold');
+  if (fold && window.matchMedia('(max-width: 47.99em)').matches) fold.open = false;
+
+  var shipping = hook('total-shipping');
+  var total = hook('total-amount');
+  var placeTotal = hook('place-total');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-js="delivery-choice"]'), function (radio) {
+    radio.addEventListener('change', function () {
+      if (!radio.checked) return;
+      if (shipping) shipping.textContent = radio.getAttribute('data-shipping');
+      if (total) total.textContent = radio.getAttribute('data-total');
+      if (placeTotal) {
+        var text = radio.getAttribute('data-total');
+        placeTotal.textContent = text.indexOf('+') === -1 ? ' \u00b7 ' + text : '';
+      }
+    });
+  });
+
+  var checkout = hook('checkout-form');
+  if (checkout) {
+    checkout.addEventListener('submit', function (event) {
+      if (!checkout.reportValidity()) {
+        event.preventDefault();
+        return;
+      }
+      if (checkout.hasAttribute('data-demo')) {
+        event.preventDefault();
+        var done = document.getElementById('order-done');
+        if (done) done.scrollIntoView();
+      }
+    });
+  }
+}
+
+/* --------------------------------------------------------------------------
    INIT: run every behavior once
    -------------------------------------------------------------------------- */
 function init() {
@@ -746,6 +880,7 @@ function init() {
   initAccordionRows();
   initTabs();
   initMarquee();
+  initCart();
 }
 
 init();

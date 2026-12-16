@@ -32,10 +32,11 @@ window.SITE_CONFIG = {
     /* Newsletter signup band (forms.html, blog.html) */
     newsletter: true,
 
-    /* Store (store.html) */
-    'store.filters': true,
-    'store.cart':    true,
-    'store.trust':   true,
+    /* Store (store.html, checkout.html; the Cart link is in every header) */
+    'store.filters':    true,
+    'store.headerCart': true,
+    'store.cart':       true,
+    'store.trust':      true,
 
     /* Blog post (post.html) */
     'post.author':  true,

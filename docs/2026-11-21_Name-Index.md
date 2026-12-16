@@ -33,7 +33,13 @@ Every structure we built has ONE name. Use the name when you ask for it ("add Fl
 | Button | Component | `.btn` | Primary, light and other buttons |  |
 | Call to action | Section | `section--cta` | Colored band: one line, one sentence, one button, above the footer | CTA band (old 5.15) |
 | Card | Component | `.card` | Plain card |  |
+| Cart drawer | Component | `.drawer` (`<dialog>`) | Panel that slides in from the right after Add to cart: added item, cart lines, subtotal, Checkout and View cart | Side cart, Mini cart |
+| Cart line | Component | `.cart-lines` > `.cart-line`, `--compact` | One product in the cart: photo, name, option, Quantity stepper, Remove, price. Compact (checkout): quantity as a badge on the photo |  |
+| Cart link | Component | `.cart-link`, `__count` | Cart icon with an item count in the header; opens the Cart drawer (switch `store.headerCart`) |  |
 | Chat bubble | Page frame | `.chat-bubble` | Floating WhatsApp button, bottom of every page |  |
+| Checkout | Section | `section--checkout` + `.checkout` | Contact, Delivery and Payment form on the left, Order summary on the right (first and folded on phones) |  |
+| Checkout page | Page | `pages/checkout.php` | Checkout, then the Order confirmation; orders are saved and emailed (card payment needs a payment company) |  |
+| Checkout steps | Component | `.checkout-steps` | Cart / Details and payment / Done, at the top of the checkout |  |
 | Choice cards | Section | `section--choice-cards` + `.choice-card` | Two to four cards that help the visitor pick a path: photo, short title, optional sentence, one button |  |
 | Chips | Component | `.chips` | Category links as small pills |  |
 | Color gallery | Section | `section--color-gallery` + `.tabs--swatches` | Round color swatches; picking one shows that color's photos (Tabs horizontal with swatches as tabs) | Colors and gallery, Color picker |
@@ -93,6 +99,10 @@ Every structure we built has ONE name. Use the name when you ask for it ("add Fl
 | News cards | Section | `section--news` | Cards with date, title, excerpt, link | News / events (old 5.10) |
 | Newsletter signup | Component | `pages/forms.php` #newsletter | One field, one button |  |
 | Offerings | Section | `section--offerings` | Numbered rows: what you do for the reader | (old 5.20b) |
+| Order admin page | Page | `pages/admin-orders.php` | Private page: log in, see orders, change a status and message the buyer |  |
+| Order confirmation | Section | `section--order-done` | Thank you, order number, Steps for what happens next, order summary, Keep shopping |  |
+| Order history | Component | `.order-notes` | Date, new status and the shop's note for each change, newest first |  |
+| Order progress | Component | `.order-track` | Four steps (received, payment confirmed, on its way or ready for pickup, delivered) shown as a row, or a list on phones |  |
 | Overlap cards | Section | `section--overlap` + `.overlap` | Large photos with a text card overlapping a corner, alternating sides | |
 | Page banner | Section | `section--page-banner` | Top of every inner page: breadcrumb, h1, intro | Inner-page banner (old 5.1) |
 | Pagination | Component | `.pagination` | Previous / next page links |  |
@@ -102,12 +112,15 @@ Every structure we built has ONE name. Use the name when you ask for it ("add Fl
 | Price | Component | `.price` | Price with optional old price |  |
 | Privacy page | Page | `pages/privacy.php` | Structure only, not legal advice |  |
 | Product card | Component | `.card.product` | One product in the store grid |  |
+| Product page | Page | `pages/product.php` | One product (`product?sku=...`): photos, option, Quantity stepper, Add to cart |  |
 | Program cards | Section | `section--programs` | School program cards, one block per level | Program cards (schools) (old 5.21) |
 | Programs page | Page | `pages/programs.php` | Program cards per level |  |
 | Project cards | Section | `section--projects` | Portfolio cards, each linking to a project | (old 5.18) |
 | Project page | Page | `pages/project.php` | Case-study template (copy per project) | Project |
 | Prose | Component | `.prose` | Long article text at a readable width |  |
 | Pull quote | Section | `section--quote` | One large statement with attribution | (old 5.5) |
+| Quantity stepper | Component | `.qty` | Minus, number, plus |  |
+| Radio cards | Component | `.radio-cards` > `.radio-card` | Radio choices drawn as joined bordered rows; the picked one shows its detail line (delivery, payment) |  |
 | Score | Component | `.score` | One big figure with a short line and check icon |  |
 | Section label | Component | `.section-label` | Small "03 / Selected work" tag above a heading |  |
 | Sitemap block | Component | `.sitemap` | Footer links built from the menu |  |
@@ -120,7 +133,7 @@ Every structure we built has ONE name. Use the name when you ask for it ("add Fl
 | Stats strip | Section | `section--stats` | Big numbers with labels and sources | (old 5.3) |
 | Steps | Section | `section--steps` | Numbered steps (numbers from CSS) | Steps / timeline (old 5.6) |
 | Sticky scroll story | Section | `section--story` + `.story` | Tall photo stays in view while its chapter text scrolls past; numbers from CSS | Scrollytelling |
-| Store page | Page | `pages/store.php` | Store design; cart and checkout not built |  |
+| Store page | Page | `pages/store.php` | Store tools, Product grid, Cart, Trust cards; products from `config/products.php` |  |
 | Summary box | Component | `.summary` | Order total box |  |
 | Table | Section | `section--table` + `.table` | Heading and a data table that scrolls sideways on phones (dates, fees, hours) |  |
 | Tabs horizontal | Section | `section--tabs` + `.tabs` | Tab bar over one panel | Tabs |
@@ -136,7 +149,9 @@ Every structure we built has ONE name. Use the name when you ask for it ("add Fl
 | Timeline itinerary | Section | `section--itinerary` | Vertical dotted timeline: days or years | Itinerary timeline (old 5.26b) |
 | Timeline process | Section | `.timeline--numbered.timeline--horizontal` | How you work, one numbered row from tablets up | Process timeline (old 5.26a) |
 | Toolbar | Component | `.toolbar` | Search and sort above a list |  |
+| Track order page | Page | `pages/track-order.php` | Buyer enters order number and email and sees status, progress, history and a summary |  |
 | Triple lists | Section | `section--lists` (Home) | Three rows: heading / two bullet lists / text + button | Lists (old Home 5.7) |
+| Trust points | Component | `.trust-points` | Short promises with check marks under Place order and the Add to cart button (`config/products.php > trust`) |  |
 | Video divider | Section | `section--divider` (Home) | Video band with a short message | Divider (old Home 5.6) |
 | Work page | Page | `pages/projects.php` | Portfolio: project cards | Projects |
 | Zigzag rows | Section | `section--zigzag` + `.zigzag` | Rows of photo + text where the photo flips side on every row | Alternating rows |

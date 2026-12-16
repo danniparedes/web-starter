@@ -172,7 +172,8 @@ Pattern: `section--media` + `.media-bg` + `<video>`; styles in `layout.css` and 
 ## 19. Page templates: store, blog, post, admissions
 - `store.html` (search + sort + category chips, product grid, product page pattern, cart summary, trust cards), `blog.html` (featured post, categories, grid, pagination, newsletter), `post.html` (article header, `.prose` text, author box, related posts), `admissions.html` (welcome, steps, key dates, requirements, tuition, FAQ, inquiry form).
 - Every optional section has `data-feature` and a switch in `js/site-config.js` (`store.*`, `post.*`, `admissions.*`, `newsletter`). See section 18.
-- Backend contract (PHP stage): store search/sort/chips send GET `q`, `sort`, `category`, `page` to the same page; add-to-cart posts `product_id` (+ `option`, `quantity`) to `php/cart.php`; checkout goes to `php/checkout.php`; admissions form posts to `php/handlers/admissions.php`; newsletter to `php/handlers/newsletter.php`. Lists (products, posts) are repeated from the database; the markup of ONE card is the template.
+- The store's PHP never names a specific tool. Orders, payments, notifications and the catalog are four connector slots (`php/lib/store/contracts.php`); each connector is one file in `php/lib/connectors/<slot>/` chosen in `config/products.php` > `connectors`. A new tool means a new connector file, not a change in the pages.
+- Store (built 2026-12-15, see `docs/2026-12-15_Store-Guide.md`): products in `config/products.php`; search/sort/chips send GET `q`, `sort`, `category`, `page` to the Store page; Add to cart posts `action=add`, `sku` (+ `option`, `quantity`) to `php/handlers/cart.php`; Place order posts to `php/handlers/checkout.php`. Other backend contracts: admissions form posts to `php/handlers/admissions.php`; newsletter to `php/handlers/newsletter.php`. Lists (products, posts) are repeated from the database; the markup of ONE card is the template.
 - Tables always sit in `.table-wrap` (scrolls sideways on phones, never the page). Row headers use `<th scope="row">`.
 - Media sizes: product card 800 x 800 (square), product page 1200 x 1200, blog card 1200 x 900, article cover 1280 x 720 (16:9), author 800 x 800.
 - Prices, dates and fees in the templates are placeholders. Publish only figures the client confirms in writing.
@@ -253,7 +254,7 @@ Full map and the "new form" steps: `php/README.md`.
 
 **Run locally:** install PHP 8 (for example Laragon or XAMPP on Windows) and run `php -S localhost:8000 tools/dev-router.php` inside the project folder, then open http://localhost:8000/.
 
-**Not built yet:** store cart and checkout (`php/cart.php` and `php/checkout.php` do not exist, so the store's Add to cart buttons lead nowhere: `pages/store.php` is design only, marked `noindex`, and sits in the Library menu group), blog posts from a database, admin area, server-side removal of switched-off sections (switches still hide them in the browser).
+**Not built yet:** card payments in the store (needs a payment company; the Payments connector is a stub, see `docs/2026-12-15_Store-Guide.md`), blog posts from a database, admin area, server-side removal of switched-off sections (switches still hide them in the browser).
 
 ## 22. Newer patterns: rules (added 2026-11-15)
 Markup and class names are in `docs/2026-11-12_Patterns.md`; image sizes in `docs/2026-11-12_Media-Specs.md`. Layouts are inspired by examples seen on boards; they are built from our own tokens, never copied from a specific design.

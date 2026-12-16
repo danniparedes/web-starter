@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  CHECKOUT.HTML — Checkout template (Checkout + Order confirmation). DESIGN ONLY.
+  ----------------------------------------------------------------------------
+  Built only from the components in css/components.css. Header and footer are
+  IDENTICAL on every page. Sections with data-feature="..." can be switched on
+  or off in js/site-config.js (true / false).
+  ============================================================================
+-->
+<html lang="en">
+<head>
+  <!-- 1. META -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout | [Site name]</title>
+  <meta name="description" content="Checkout: delivery and payment details for your order.">
+
+  <!-- 2. STYLES (same order as every page) -->
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/sections.css">
+  <!-- Site switches (true/false). Runs before the page is drawn, so it is NOT deferred. -->
+  <script src="../js/site-config.js"></script>
+  <script src="../js/features.js"></script>
+</head>
+
+<body>
+  <!-- =====================================================================
+       3. SKIP LINK
+       First focusable element. Lets keyboard users jump past the menu.
+       ===================================================================== -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- =====================================================================
+       4. HEADER  (section--header)
+       Same two layers as every section: section (full width) > column.
+       The column is split in three parts with .thirds:
+         left   = logo
+         middle = main navigation
+         right  = social icons
+       data-js="nav-toggle" and data-js="nav-list" are used by js/main.js.
+       Links use full page paths (index.html#about) so this block is IDENTICAL
+       on every page. js/main.js marks the link of the current page with
+       aria-current="page" (initCurrentPage), so no per-page edits are needed.
+       ===================================================================== -->
+  <header class="section section--header">
+    <div class="column thirds">
+
+      <!-- 4.1 LEFT: LOGO SLOT. To use the real logo, replace the <span> with:
+           <img src="../assets/img/logo.svg" alt="[Site name]" width="160" height="48">
+           and keep the link around it. -->
+      <a class="logo" href="index.html" aria-label="[Site name] home">
+        <span class="logo__placeholder">LOGO</span>
+      </a>
+
+      <!-- 4.2 MIDDLE: MAIN NAVIGATION -->
+      <nav class="nav" aria-label="Main">
+        <button class="nav__toggle" type="button"
+                aria-expanded="false" aria-controls="nav-list"
+                data-js="nav-toggle">Menu</button>
+        <ul class="nav__list" id="nav-list" data-js="nav-list">
+          <li class="nav__item"><a class="nav__link" href="index.html">Home</a></li>
+          <li class="nav__item nav__item--has-sub">
+            <a class="nav__link" href="index.html#about">About</a>
+            <button class="nav__sub-toggle" type="button" aria-expanded="false" aria-controls="sub-about" data-js="sub-toggle">
+              <span class="visually-hidden">Show About submenu</span>
+            </button>
+            <ul class="nav__sub" id="sub-about">
+              <li><a class="nav__link" href="index.html#about">About us</a></li>
+              <li><a class="nav__link" href="team.html">Team</a></li>
+              <li><a class="nav__link" href="admissions.html">Admissions</a></li>
+            </ul>
+          </li>
+          <li class="nav__item"><a class="nav__link" href="store.html">Store</a></li>
+          <li class="nav__item"><a class="nav__link" href="blog.html">Blog</a></li>
+          <li class="nav__item"><a class="nav__link" href="contact.html">Contact</a></li>
+          <li class="nav__item nav__item--has-sub">
+            <a class="nav__link" href="patterns.html">Library</a>
+            <button class="nav__sub-toggle" type="button" aria-expanded="false" aria-controls="sub-library" data-js="sub-toggle">
+              <span class="visually-hidden">Show Library submenu</span>
+            </button>
+            <ul class="nav__sub" id="sub-library">
+              <li><a class="nav__link" href="about-me.html">About me</a></li>
+              <li><a class="nav__link" href="all-pages.html">All pages</a></li>
+              <li><a class="nav__link" href="post.html">Blog post</a></li>
+              <li><a class="nav__link" href="forms.html">Forms</a></li>
+              <li><a class="nav__link" href="patterns.html">Patterns</a></li>
+              <li><a class="nav__link" href="programs.html">Programs</a></li>
+              <li><a class="nav__link" href="project.html">Project</a></li>
+              <li><a class="nav__link" href="store.html">Store</a></li>
+              <li><a class="nav__link" href="projects.html">Work</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- 4.3 RIGHT: SOCIAL ICONS (links to the profiles). Replace each
+           [URL]. Add or remove <li> items as needed; keep aria-label. -->
+      <div class="header__actions">
+        <!-- CART LINK (switch: store.headerCart). Opens the Cart drawer on pages that have one,
+             otherwise goes to the cart on the Store page. -->
+        <a class="cart-link" href="store.html#cart" data-feature="store.headerCart" data-js="cart-open">
+          <svg class="cart-link__icon icon" aria-hidden="true" focusable="false"><use href="../assets/icons/sprite.svg#icon-cart"></use></svg>
+          <span class="cart-link__count" data-js="cart-count">2</span>
+          <span class="visually-hidden">items in your cart</span>
+        </a>
+        <ul class="social" aria-label="Social media">
+          <li>
+            <a class="social__link" href="[Facebook URL]" aria-label="Facebook">
+              <svg class="social__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                   aria-hidden="true" focusable="false">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="social__link" href="[Instagram URL]" aria-label="Instagram">
+              <svg class="social__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                   aria-hidden="true" focusable="false">
+                <rect x="2" y="2" width="20" height="20" rx="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="social__link" href="[LinkedIn URL]" aria-label="LinkedIn">
+              <svg class="social__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                   aria-hidden="true" focusable="false">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect x="2" y="9" width="4" height="12"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       5. MAIN CONTENT
+       ===================================================================== -->
+  <main id="main">
+    <!-- PAGE BANNER (short): breadcrumb + h1 -->
+    <section class="section section--page-banner" id="page-banner" aria-labelledby="page-title">
+      <div class="column stack">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="store.html">Store</a></li>
+            <li aria-current="page">Checkout</li>
+          </ol>
+        </nav>
+        <h1 id="page-title">Checkout</h1>
+      </div>
+    </section>
+
+    <!-- CHECKOUT: details form on the left, order summary on the right (summary first on phones).
+         One page, three groups, like most online shops: Contact, Delivery, Payment.
+         BACKEND: the PHP stage (php/handlers/checkout.php) checks the cart again on the server,
+         saves the order and sends the buyer to the payment company or to the Order confirmation.
+         Card details are NEVER typed on this site: the payment company's secure page takes them. -->
+    <section class="section section--checkout" id="checkout" aria-label="Checkout">
+      <div class="column stack stack--loose">
+        <ol class="checkout-steps" aria-label="Checkout progress">
+          <li><a href="store.html#cart">Cart</a></li>
+          <li aria-current="step">Details and payment</li>
+          <li>Done</li>
+        </ol>
+
+        <div class="checkout">
+
+          <form class="form form--groups checkout__form" action="../php/handlers/checkout.php" method="post" data-js="checkout-form" data-demo novalidate>
+
+            <!-- 1. CONTACT -->
+            <fieldset class="form__group">
+              <legend class="form__legend">1. Contact</legend>
+              <div class="form__field">
+                <label class="form__label form__label--required" for="co-email">Email</label>
+                <input class="form__control" id="co-email" name="email" type="email" autocomplete="email" required>
+                <p class="form__hint" id="co-email-hint">We send the order receipt here.</p>
+              </div>
+              <div class="form__field">
+                <label class="form__label form__label--required" for="co-phone">Mobile phone (WhatsApp)</label>
+                <input class="form__control" id="co-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+              </div>
+            </fieldset>
+
+            <!-- 2. DELIVERY -->
+            <fieldset class="form__group">
+              <legend class="form__legend">2. Delivery</legend>
+              <fieldset class="form__choices radio-cards">
+                <legend class="form__label">How do you want to receive it?</legend>
+                <label class="radio-card">
+                  <input type="radio" name="delivery" value="home" checked>
+                  <span class="radio-card__text">
+                    <span class="radio-card__title">Home delivery</span>
+                    <span class="radio-card__detail">[Delivery time, for example: 2 to 4 working days.]</span>
+                  </span>
+                  <span class="radio-card__aside">[$00.00]</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="delivery" value="pickup">
+                  <span class="radio-card__text">
+                    <span class="radio-card__title">Pick up at the store</span>
+                    <span class="radio-card__detail">[Store address and opening hours.]</span>
+                  </span>
+                  <span class="radio-card__aside">Free</span>
+                </label>
+              </fieldset>
+              <div class="form__row">
+                <div class="form__field">
+                  <label class="form__label form__label--required" for="co-name">Full name</label>
+                  <input class="form__control" id="co-name" name="name" type="text" autocomplete="name" required>
+                </div>
+                <div class="form__field">
+                  <label class="form__label" for="co-taxid">ID or tax number (for the invoice)</label>
+                  <input class="form__control" id="co-taxid" name="tax_id" type="text" inputmode="numeric" autocomplete="off">
+                </div>
+              </div>
+              <div class="form__field">
+                <label class="form__label form__label--required" for="co-address">Address</label>
+                <input class="form__control" id="co-address" name="address" type="text" autocomplete="street-address" required>
+              </div>
+              <div class="form__row">
+                <div class="form__field">
+                  <label class="form__label form__label--required" for="co-city">City</label>
+                  <input class="form__control" id="co-city" name="city" type="text" autocomplete="address-level2" required>
+                </div>
+                <div class="form__field">
+                  <label class="form__label form__label--required" for="co-region">Province</label>
+                  <select class="form__control" id="co-region" name="region" autocomplete="address-level1" required>
+                    <option value="">Choose one&hellip;</option>
+                    <option value="[region-1]">[Province 1]</option>
+                    <option value="[region-2]">[Province 2]</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form__field">
+                <label class="form__label" for="co-notes">Delivery notes</label>
+                <input class="form__control" id="co-notes" name="notes" type="text" autocomplete="off" aria-describedby="co-notes-hint">
+                <p class="form__hint" id="co-notes-hint">A landmark or a time that suits you.</p>
+              </div>
+            </fieldset>
+
+            <!-- 3. PAYMENT: keep only the methods the client really takes. -->
+            <fieldset class="form__group">
+              <legend class="form__legend">3. Payment</legend>
+              <fieldset class="form__choices radio-cards">
+                <legend class="form__label">How do you want to pay?</legend>
+                <label class="radio-card">
+                  <input type="radio" name="payment" value="card" checked>
+                  <span class="radio-card__text">
+                    <span class="radio-card__title">Credit or debit card</span>
+                    <span class="radio-card__detail">After you press Place order you pay on the secure page of [Payment company]. We never see your card number.</span>
+                  </span>
+                  <span class="radio-card__aside">[Card logos]</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="payment" value="transfer">
+                  <span class="radio-card__text">
+                    <span class="radio-card__title">Bank transfer</span>
+                    <span class="radio-card__detail">We send the bank details by email and WhatsApp. Your order ships once the payment arrives.</span>
+                  </span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="payment" value="cash">
+                  <span class="radio-card__text">
+                    <span class="radio-card__title">Cash on delivery</span>
+                    <span class="radio-card__detail">[Only for some cities: say which.]</span>
+                  </span>
+                </label>
+              </fieldset>
+            </fieldset>
+
+            <div class="form__field">
+              <label class="form__choice">
+                <input type="checkbox" name="terms" value="yes" required>
+                <span>I accept the <a href="terms.html">terms of sale</a> and the <a href="privacy.html">privacy policy</a>.</span>
+              </label>
+            </div>
+            <div class="visually-hidden" aria-hidden="true">
+              <label>Leave this field empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="form__actions">
+              <button class="btn btn--primary" type="submit">Place order &middot; [$00.00]</button>
+            </div>
+            <p class="secure-note">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/icons/sprite.svg#icon-lock"></use></svg>
+              Secure checkout. Your details are sent encrypted.
+            </p>
+            <ul class="trust-points" aria-label="Our promises">
+              <li><svg class="icon icon--small" aria-hidden="true" focusable="false"><use href="../assets/icons/sprite.svg#icon-check"></use></svg><span>[Delivery promise]</span></li>
+              <li><svg class="icon icon--small" aria-hidden="true" focusable="false"><use href="../assets/icons/sprite.svg#icon-check"></use></svg><span>[Returns promise]</span></li>
+              <li><svg class="icon icon--small" aria-hidden="true" focusable="false"><use href="../assets/icons/sprite.svg#icon-check"></use></svg><span>[Support promise]</span></li>
+            </ul>
+          </form>
+
+          <!-- ORDER SUMMARY: compact cart lines and totals.
+               Folded on phones (js/main.js); always open from tablets up. -->
+          <aside class="card checkout__summary" aria-labelledby="summary-title">
+            <details class="checkout__fold" data-js="checkout-fold" open>
+              <summary class="checkout__summary-title">
+                <h2 id="summary-title" class="h3">Order summary</h2>
+                <span class="checkout__toggle">Show items</span>
+              </summary>
+              <ul class="cart-lines cart-lines--compact">
+              <li class="cart-line">
+                <figure class="figure figure--square cart-line__thumb">
+                  <span class="figure__placeholder">IMG</span>
+                  <span class="cart-line__qty"><span class="visually-hidden">Quantity: </span>1</span>
+                </figure>
+                <div class="cart-line__info">
+                  <p class="cart-line__name">[Product name 1]</p>
+                  <p class="cart-line__meta">[Option 1]</p>
+                </div>
+                <p class="cart-line__price">[$00.00]</p>
+              </li>
+              <li class="cart-line">
+                <figure class="figure figure--square cart-line__thumb">
+                  <span class="figure__placeholder">IMG</span>
+                  <span class="cart-line__qty"><span class="visually-hidden">Quantity: </span>2</span>
+                </figure>
+                <div class="cart-line__info">
+                  <p class="cart-line__name">[Product name 3]</p>
+                  <p class="cart-line__meta">[Option 2]</p>
+                </div>
+                <p class="cart-line__price">[$00.00]</p>
+              </li>
+              </ul>
+            </details>
+            <dl class="summary">
+              <div class="summary__row"><dt>Subtotal</dt><dd>[$00.00]</dd></div>
+              <div class="summary__row"><dt>Shipping</dt><dd>[$00.00]</dd></div>
+              <div class="summary__row"><dt>[Tax name]</dt><dd>[$00.00]</dd></div>
+              <div class="summary__row summary__row--total"><dt>Total</dt><dd>[$00.00]</dd></div>
+            </dl>
+            <p class="drawer__note"><a href="store.html#cart">Edit cart</a></p>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDER CONFIRMATION: shown after Place order (the PHP stage shows it on its own,
+         with the real order number; here it sits under the form so the design can be seen). -->
+    <section class="section section--alt section--order-done" id="order-done" aria-labelledby="done-title">
+      <div class="column column--narrow stack">
+        <span class="order-done__icon">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/icons/sprite.svg#icon-check"></use></svg>
+        </span>
+        <h2 id="done-title">Thank you, [First name]. Your order is in.</h2>
+        <p class="lead">Order number <strong>[#0000]</strong>. We sent a copy to [email].</p>
+        <div class="card stack">
+          <h3 class="card__title">How to pay by bank transfer</h3>
+          <ul class="list">
+            <li>[Bank name]</li>
+            <li>[Account type and number]</li>
+            <li>[Account holder]</li>
+          </ul>
+          <p>Please use <strong>[#0000]</strong> as the reference. We start preparing your order when the payment arrives.</p>
+        </div>
+        <ol class="steps">
+          <li class="steps__item"><h3 class="steps__title">We confirm</h3><p>[We check stock and write to you on WhatsApp.]</p></li>
+          <li class="steps__item"><h3 class="steps__title">You pay</h3><p>[Card: already paid. Transfer: send the receipt.]</p></li>
+          <li class="steps__item"><h3 class="steps__title">We deliver</h3><p>[Delivery time and how to track it.]</p></li>
+        </ol>
+        <dl class="card summary">
+          <div class="summary__row"><dt>Delivery</dt><dd>[Home delivery, City]</dd></div>
+          <div class="summary__row"><dt>Payment</dt><dd>[Bank transfer]</dd></div>
+          <div class="summary__row summary__row--total"><dt>Total</dt><dd>[$00.00]</dd></div>
+        </dl>
+        <p class="order-done__actions">
+          <a class="btn btn--primary" href="track-order.html">Track this order</a>
+          <a class="btn btn--outline" href="store.html">Keep shopping</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       6. FOOTER  (section--footer)
+       Same two layers as every section: section (full width) > column.
+       The column holds the .thirds row, then a legal line:
+         left   = logo
+         middle = sitemap
+         right  = company info, in two rows (details, then small social icons)
+       data-js="year" is filled in by js/main.js.
+       ===================================================================== -->
+  <footer class="section section--footer">
+    <div class="column stack">
+
+      <div class="thirds thirds--stack">
+
+        <!-- 6.1 LEFT: LOGO (same as the header) -->
+        <a class="logo" href="index.html" aria-label="[Site name] home">
+          <span class="logo__placeholder">LOGO</span>
+        </a>
+
+        <!-- 6.2 MIDDLE: SITEMAP (the page's main links) -->
+        <nav class="sitemap" aria-label="Sitemap">
+          <ul class="sitemap__list" data-js="sitemap-list">
+            <li><a class="sitemap__link" href="index.html">Home</a></li>
+            <li><a class="sitemap__link" href="index.html#about">About</a></li>
+            <li><a class="sitemap__link" href="team.html">Team</a></li>
+            <li><a class="sitemap__link" href="contact.html">Contact</a></li>
+            <li><a class="sitemap__link" href="store.html">Store</a></li>
+            <li><a class="sitemap__link" href="blog.html">Blog</a></li>
+            <li><a class="sitemap__link" href="admissions.html">Admissions</a></li>
+            <li><a class="sitemap__link" href="patterns.html">Patterns</a></li>
+          </ul>
+        </nav>
+
+        <!-- 6.3 RIGHT: COMPANY INFO, two rows -->
+        <div class="company stack">
+          <!-- Row 1: contact details -->
+          <address class="company__info">
+            <span class="company__name">[Company name]</span><br>
+            [Street address, City, Country]<br>
+            <a href="tel:[Phone]">[Phone]</a><br>
+            <a href="mailto:[Email]">[Email]</a>
+          </address>
+          <!-- Row 2: social profiles, small icons -->
+        <ul class="social social--small" aria-label="Social media">
+          <li>
+            <a class="social__link" href="[Facebook URL]" aria-label="Facebook">
+              <svg class="social__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                   aria-hidden="true" focusable="false">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="social__link" href="[Instagram URL]" aria-label="Instagram">
+              <svg class="social__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                   aria-hidden="true" focusable="false">
+                <rect x="2" y="2" width="20" height="20" rx="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="social__link" href="[LinkedIn URL]" aria-label="LinkedIn">
+              <svg class="social__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                   aria-hidden="true" focusable="false">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect x="2" y="9" width="4" height="12"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </a>
+          </li>
+        </ul>
+        </div>
+
+      </div>
+
+      <!-- 6.4 LEGAL LINE -->
+      <p class="legal">&copy; <span data-js="year">[Year]</span> [Site name]. All rights reserved.</p>
+
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       7. SCRIPTS
+       Last in <body>. `defer` = runs after the HTML is parsed.
+       ===================================================================== -->
+  <!-- =====================================================================
+       7. CHAT BUBBLE (floating contact button, same on every page)
+       Opens a WhatsApp chat. Replace [WHATSAPP-NUMBER] with the full
+       international number, digits only (country code first; no +, no
+       leading 0, no spaces). The text after ?text= is the prefilled message,
+       URL-encoded (a space is %20).
+       Remove this block on pages that must not show it.
+       ===================================================================== -->
+  <a class="chat-bubble" data-feature="chatBubble" href="https://wa.me/[WHATSAPP-NUMBER]?text=Hello%2C%20I%20have%20a%20question."
+     target="_blank" rel="noopener">
+    <svg class="icon icon--large" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-4.9A8.5 8.5 0 1 1 21 11.5z"/>
+    </svg>
+    <span class="chat-bubble__label">Chat with us on WhatsApp <span class="visually-hidden">(opens in a new tab)</span></span>
+  </a>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

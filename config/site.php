@@ -115,6 +115,7 @@ return [
         'form.antispam'      => true,
         'newsletter'         => true,
         'store.filters'      => true,
+        'store.headerCart'   => true,
         'store.cart'         => true,
         'store.trust'        => true,
         'post.author'        => true,
@@ -170,6 +171,12 @@ return [
         'max_bytes'  => 2097152,       // DECIDE per project (2 MB here); also check the server's upload_max_filesize
         'extensions' => ['pdf', 'jpg', 'jpeg', 'png'],
     ],
+
+    /* ---- Order admin (store) ----
+       password_hash: password of the private Order admin page (/index.php?p=admin-orders).
+       Never type it here: make it with `php tools/make-admin-password.php "..."` and put it in
+       config/site.local.php. Empty = the page is switched off. ---- */
+    'admin' => ['password_hash' => ''],
 
     /* ---- Protection ---- */
     'security' => [

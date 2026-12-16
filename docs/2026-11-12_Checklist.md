@@ -95,6 +95,8 @@ Run through this before calling any page done. Each item is verifiable.
 - [ ] Menu links added for the pages the project uses
 - [ ] Product / post / admissions images at the sizes in Conventions section 19
 - [ ] Forms post to the real PHP handlers; honeypot and CSRF kept
+- [ ] No store: `config/products.php`, `pages/store.php`, `pages/product.php` and `pages/checkout.php` deleted (the header Cart link and drawer then disappear). With a store: every price, delivery cost and tax rate confirmed in writing by the client; only the payment methods and delivery options the client really offers are left in `config/products.php`; real bank details and promises in `config/products.php` (no `[bracket]` left); one test order per payment method, then follow it on the Track order page (Store guide)
+- [ ] Store admin: `admin.password_hash` set in `config/site.local.php` (made with `php tools/make-admin-password.php`), a test order's status changed on `index.php?p=admin-orders`, the buyer saw it on Track order; no store: `pages/admin-orders.php` and `php/handlers/admin.php` deleted too; the site runs on HTTPS.
 
 ## PHP stage
 - [ ] `config/site.php` edited (name, company, menu, social, WhatsApp, switches)

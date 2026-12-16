@@ -128,6 +128,8 @@ For each form (contact, admissions, newsletter):
 - [ ] Contact form with a PDF attached: works. With a `.exe` or a huge file: refused.
 - [ ] Open `storage/submissions/` (through File Manager): the message was saved there.
 
+**If the site has a store:** place one order with each payment method the client offers. The shop email and the buyer's receipt arrive, the order is in `storage/orders/`, and the cart is empty afterwards. Details: `docs/2026-12-15_Store-Guide.md`.
+
 If the message is saved but no email arrives: it is the mail settings (Step 3). Check `from` is on the client's domain, the SMTP password is right, then look at `storage/logs/error.log` (File Manager) for the reason.
 
 Also test on a phone.
