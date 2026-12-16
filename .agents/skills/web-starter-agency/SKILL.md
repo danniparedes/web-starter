@@ -28,6 +28,7 @@ Read these before working (A to Z):
 - `README.md` (structure, how to run)
 
 Discovery (client questionnaire, brand brief template, sliders to style) lives in the `design-architecture` repo, folder `discovery/`: the `design-architecture` skill runs it and hands over the brief and a generated `tokens.css`.
+The whole client job in order (discovery, design, then this skill's steps to launch) is in the same repo: `docs/2026-12-15_Client-Site-Procedure.md`. Follow it as the checklist for a new client site.
 
 Do not rebuild the template from memory.
 

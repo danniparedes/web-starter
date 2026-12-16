@@ -2,6 +2,11 @@
 
 Newest entry on top. One block per work session. Every change to the template adds an entry here (Conventions section 23). Names are the ones in `docs/2026-11-21_Name-Index.md`; old names stay listed there under "Also called".
 
+## 2026-12-16
+
+### Changed
+- **Discovery and the client site procedure have one home: the design-architecture repo.** The questionnaire and brief guide were already there (copies here in `_archive/`). README, Launch Guide step 0 and both skill copies now also point to its `docs/2026-12-15_Client-Site-Procedure.md`, the whole job in order.
+
 ## 2026-12-15
 
 ### Added
