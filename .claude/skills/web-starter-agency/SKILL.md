@@ -22,6 +22,7 @@ Source of truth: GitHub repo `https://github.com/danniparedes/web-starter` (bran
 - `docs/2026-11-21_Name-Index.md` (the name of every section, component and page)
 - `README.md` (structure, how to run)
 Discovery (client questionnaire, brand brief template, sliders to style) lives in the `design-architecture` repo, folder `discovery/`: the `design-architecture` skill runs it and hands over the brief and a generated `tokens.css`.
+The whole client job in order (discovery, design, then this skill's steps to launch) is in the same repo: `docs/2026-12-15_Client-Site-Procedure.md`. Follow it as the checklist for a new client site.
 If neither the repo nor the folder is reachable, say so and ask for it. Do not rebuild the template from memory.
 
 This skill's own text lives in the repo too: `.claude/skills/web-starter-agency/SKILL.md` is the master copy (Claude); `.agents/skills/web-starter-agency/SKILL.md` is the Codex copy. Change `.claude/skills/web-starter-agency/SKILL.md` first, push it, update the Codex copy to match, then save the same text to Claude.
@@ -40,7 +41,7 @@ This skill's own text lives in the repo too: `.claude/skills/web-starter-agency/
 
 ## Layouts available (see docs/2026-11-12_Patterns.md)
 
-Beyond the home-page sections: Hero full bleed (big type over one photo, no video), Hero split (text and two buttons beside one photo), Model card (photo, name, price, three figures, two buttons), Choice cards (three photo cards, each with one button, for "which one fits me?"), Color gallery (color swatches that switch the photos), Mobile action bar (two actions fixed to the foot of the screen on phones), Accordion (horizontal, vertical), Tabs (horizontal, vertical), and eight editorial layouts (Split screen, Masonry, Asymmetric editorial, Zigzag rows, Magazine grid, Logo marquee, Sticky scroll story, Overlap cards), hero + logo bar, project cards + project detail page, about-me with offerings, bento grid, school program cards, and Floating proof cards in five layouts (base, mirrored, spotlight, stair, tall: one class on `.float-cluster`; cards stay separate with a gap, over a centered pale panel smaller than the group, very round corners). Example pages `projects`, `project`, `about-me`, `programs` sit in the Library menu group (remove them before launch unless the client wants them). Layouts are inspiration-built from our own tokens; never copy a specific design or theme. Photos come from the client or are licensed; sizes are in docs/2026-11-12_Media-Specs.md.
+Beyond the home-page sections: Hero full bleed (big type over one photo, no video), Hero split (text and two buttons beside one photo), Model card (photo, name, price, three figures, two buttons), Table (heading + data table) and Contact form (heading + short form), Choice cards (three photo cards, each with one button, for "which one fits me?"), Color gallery (color swatches that switch the photos), Mobile action bar (two actions fixed to the foot of the screen on phones), Accordion (horizontal, vertical), Tabs (horizontal, vertical), and eight editorial layouts (Split screen, Masonry, Asymmetric editorial, Zigzag rows, Magazine grid, Logo marquee, Sticky scroll story, Overlap cards), hero + logo bar, project cards + project detail page, about-me with offerings, bento grid, school program cards, and Floating proof cards in five layouts (base, mirrored, spotlight, stair, tall: one class on `.float-cluster`; cards stay separate with a gap, over a centered pale panel smaller than the group, very round corners). Example pages `projects`, `project`, `about-me`, `programs` sit in the Library menu group (remove them before launch unless the client wants them). Layouts are inspiration-built from our own tokens; never copy a specific design or theme. Photos come from the client or are licensed; sizes are in docs/2026-11-12_Media-Specs.md.
 
 ## Rules that matter
 
@@ -67,10 +68,11 @@ Apache rewrite rules and `.htaccess` blocking on a real host, nginx and IIS sett
 
 ## Changelog
 
+- 2026-12-16: points to the client site procedure in the design-architecture repo; that repo is the only home of discovery.
 - 2026-12-10: discovery files (questionnaire, brief guide) moved to the design-architecture repo.
 - 2026-12-10: four new sections from a client job: Hero split, Model card, Color gallery, Mobile action bar.
 - 2026-12-10: the skill text now lives in the repo (`.claude/skills/web-starter-agency/SKILL.md`, master copy); points to the design-architecture section catalog.
-- 2026-12-15: added Choice cards; Features grid got an optional button.
+- 2026-12-15: Table and Contact form became sections; added Choice cards; Features grid got an optional button.
 - 2026-12-01: accordion and tabs, eight editorial layouts, three renames, section-name heading placeholders, heading rules and checker, changelog file.
 - Floating proof cards got four more layouts (mirrored, spotlight, stair, tall); added the four-step sync rule (repo, D:, preview artifact).
 - Every structure has a name (Name Index); all template lists are A to Z. Added Floating proof cards (Float cluster, Score, Avatar row, Meter list).

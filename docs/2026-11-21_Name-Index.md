@@ -46,7 +46,7 @@ Every structure we built has ONE name. Use the name when you ask for it ("add Fl
 | Company details | Component | `.company` | Name, address, phone, email (footer) |  |
 | Complete form | Component | `pages/forms.php` #complete-form | Form with every field type |  |
 | Contact band | Section | `section--contact` (Home) | Closing heading, text, button | Contact / call to action (old Home 5.8) |
-| Contact form | Component | `form[data-js=form]` in `pages/contact.php` | Short form: name, email, message |  |
+| Contact form | Section | `section--form` + `form[data-js=form]` | Heading, one sentence and the short form (name, email, message) in a narrow column; Contact split holds the same form beside details and a map |  |
 | Contact page | Page | `pages/contact.php` | Contact split, steps, FAQ |  |
 | Contact split | Section | `section--contact-form` | Form left; details and map right | Contact + form + map (old 5.14) |
 | Cookie banner | Page frame | `partials/consent.php` | Accept / Reject banner; Reject loads nothing |  |
@@ -135,7 +135,7 @@ Every structure we built has ONE name. Use the name when you ask for it ("add Fl
 | Sticky scroll story | Section | `section--story` + `.story` | Tall photo stays in view while its chapter text scrolls past; numbers from CSS | Scrollytelling |
 | Store page | Page | `pages/store.php` | Store tools, Product grid, Cart, Trust cards; products from `config/products.php` |  |
 | Summary box | Component | `.summary` | Order total box |  |
-| Table | Component | `.table` | Data table that scrolls sideways on phones |  |
+| Table | Section | `section--table` + `.table` | Heading and a data table that scrolls sideways on phones (dates, fees, hours) |  |
 | Tabs horizontal | Section | `section--tabs` + `.tabs` | Tab bar over one panel | Tabs |
 | Tabs vertical | Section | `section--tabs` + `.tabs--vertical` | Tab list on the left, panel on the right | Side tabs |
 | Tall tiles | Section | `section--tiles` | Tall photo tiles in a swipe row, caption on the foot | Card carousel, Tall tiles + swipe row (old 5.25) |

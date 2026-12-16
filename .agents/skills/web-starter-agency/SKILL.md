@@ -28,6 +28,7 @@ Read these before working (A to Z):
 - `README.md` (structure, how to run)
 
 Discovery (client questionnaire, brand brief template, sliders to style) lives in the `design-architecture` repo, folder `discovery/`: the `design-architecture` skill runs it and hands over the brief and a generated `tokens.css`.
+The whole client job in order (discovery, design, then this skill's steps to launch) is in the same repo: `docs/2026-12-15_Client-Site-Procedure.md`. Follow it as the checklist for a new client site.
 
 Do not rebuild the template from memory.
 
@@ -45,7 +46,7 @@ Do not rebuild the template from memory.
 
 ## Layouts available (see docs/2026-11-12_Patterns.md)
 
-Beyond the home-page sections: Hero full bleed (big type over one photo, no video), Hero split (text and two buttons beside one photo), Model card (photo, name, price, three figures, two buttons), Choice cards (three photo cards, each with one button, for "which one fits me?"), Color gallery (color swatches that switch the photos), Mobile action bar (two actions fixed to the foot of the screen on phones), Accordion (horizontal, vertical), Tabs (horizontal, vertical), eight editorial layouts (Split screen, Masonry, Asymmetric editorial, Zigzag rows, Magazine grid, Logo marquee, Sticky scroll story, Overlap cards), hero + logo bar, project cards + project detail page, about-me with offerings, bento grid, school program cards, and Floating proof cards in five layouts (base, mirrored, spotlight, stair, tall: one class on `.float-cluster`; cards stay separate with a gap, over a centered pale panel smaller than the group, very round corners). Example pages `projects`, `project`, `about-me`, `programs` sit in the Library menu group (remove them before launch unless the client wants them). Layouts are built from our own tokens; never copy a specific design or theme. Photos come from the client or are licensed; sizes are in `docs/2026-11-12_Media-Specs.md`.
+Beyond the home-page sections: Hero full bleed (big type over one photo, no video), Hero split (text and two buttons beside one photo), Model card (photo, name, price, three figures, two buttons), Table (heading + data table) and Contact form (heading + short form), Choice cards (three photo cards, each with one button, for "which one fits me?"), Color gallery (color swatches that switch the photos), Mobile action bar (two actions fixed to the foot of the screen on phones), Accordion (horizontal, vertical), Tabs (horizontal, vertical), eight editorial layouts (Split screen, Masonry, Asymmetric editorial, Zigzag rows, Magazine grid, Logo marquee, Sticky scroll story, Overlap cards), hero + logo bar, project cards + project detail page, about-me with offerings, bento grid, school program cards, and Floating proof cards in five layouts (base, mirrored, spotlight, stair, tall: one class on `.float-cluster`; cards stay separate with a gap, over a centered pale panel smaller than the group, very round corners). Example pages `projects`, `project`, `about-me`, `programs` sit in the Library menu group (remove them before launch unless the client wants them). Layouts are built from our own tokens; never copy a specific design or theme. Photos come from the client or are licensed; sizes are in `docs/2026-11-12_Media-Specs.md`.
 
 ## Rules that matter
 
