@@ -22,6 +22,7 @@ Source of truth: GitHub repo `https://github.com/danniparedes/web-starter` (bran
 - `docs/2026-11-21_Name-Index.md` (the name of every section, component and page)
 - `README.md` (structure, how to run)
 Discovery (client questionnaire, brand brief template, sliders to style) lives in the `design-architecture` repo, folder `discovery/`: the `design-architecture` skill runs it and hands over the brief and a generated `tokens.css`.
+The whole client job in order (discovery, design, then this skill's steps to launch) is in the same repo: `docs/2026-12-15_Client-Site-Procedure.md`. Follow it as the checklist for a new client site.
 If neither the repo nor the folder is reachable, say so and ask for it. Do not rebuild the template from memory.
 
 This skill's own text lives in the repo too: `.claude/skills/web-starter-agency/SKILL.md` is the master copy (Claude); `.agents/skills/web-starter-agency/SKILL.md` is the Codex copy. Change `.claude/skills/web-starter-agency/SKILL.md` first, push it, update the Codex copy to match, then save the same text to Claude.
@@ -67,6 +68,7 @@ Apache rewrite rules and `.htaccess` blocking on a real host, nginx and IIS sett
 
 ## Changelog
 
+- 2026-12-16: points to the client site procedure in the design-architecture repo; that repo is the only home of discovery.
 - 2026-12-10: discovery files (questionnaire, brief guide) moved to the design-architecture repo.
 - 2026-12-10: four new sections from a client job: Hero split, Model card, Color gallery, Mobile action bar.
 - 2026-12-10: the skill text now lives in the repo (`.claude/skills/web-starter-agency/SKILL.md`, master copy); points to the design-architecture section catalog.
