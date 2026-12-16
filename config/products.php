@@ -33,15 +33,26 @@ return [
        (payment.provider below); until then it is hidden. */
     'payments' => [
         'card'     => ['label' => 'Credit or debit card', 'detail' => 'After you press Place order you pay on the secure page of our payment company. We never see your card number.'],
-        'transfer' => ['label' => 'Bank transfer',        'detail' => 'We send the bank details by email and WhatsApp. Your order ships once the payment arrives.'],
+        // instructions: the bank details, one line each. Shown on the Order confirmation and in the buyer's receipt.
+        'transfer' => ['label' => 'Bank transfer',        'detail' => 'You get the bank details on the next page and by email. Your order ships once the payment arrives.',
+                       'instructions' => ['[Bank name]', '[Account type and number]', '[Account holder]', '[ID or tax number of the account holder]']],
         'cash'     => ['label' => 'Cash on delivery',     'detail' => '[Only for some cities: say which.]'],
     ],
     'payment' => [
         'provider' => '',               // '' = no card payments yet. See php/lib/store/payment.php.
     ],
 
-    /* Orders: a copy goes to storage/orders/, an email to the shop (mail.to, or 'to' here)
-       and a receipt to the buyer. */
+    /* Reassurance lines shown under Place order and the Add to cart button. Short, true promises
+       only: write what the client really does (delivery time, returns, support) and delete the rest. */
+    'trust' => [
+        '[Delivery promise, for example: delivered in X working days]',
+        '[Returns promise, for example: returns accepted within X days]',
+        '[Support promise, for example: we answer on WhatsApp]',
+    ],
+
+    /* Orders: each order is saved as storage/orders/ORD-...json (status history inside), the shop
+       gets an email (mail.to, or 'to' here), the buyer a receipt and, later, an email at each
+       status change. The buyer follows the order on the Track order page. */
     'orders' => [
         'prefix'  => 'ORD',             // order numbers look like ORD-20261215-4F7K
         'subject' => 'New order',       // email to the shop

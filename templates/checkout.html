@@ -297,6 +297,11 @@
               <svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/icons/sprite.svg#icon-lock"></use></svg>
               Secure checkout. Your details are sent encrypted.
             </p>
+            <ul class="trust-points" aria-label="Our promises">
+              <li><svg class="icon icon--small" aria-hidden="true" focusable="false"><use href="../assets/icons/sprite.svg#icon-check"></use></svg><span>[Delivery promise]</span></li>
+              <li><svg class="icon icon--small" aria-hidden="true" focusable="false"><use href="../assets/icons/sprite.svg#icon-check"></use></svg><span>[Returns promise]</span></li>
+              <li><svg class="icon icon--small" aria-hidden="true" focusable="false"><use href="../assets/icons/sprite.svg#icon-check"></use></svg><span>[Support promise]</span></li>
+            </ul>
           </form>
 
           <!-- ORDER SUMMARY: compact cart lines and totals.
@@ -354,6 +359,15 @@
         </span>
         <h2 id="done-title">Thank you, [First name]. Your order is in.</h2>
         <p class="lead">Order number <strong>[#0000]</strong>. We sent a copy to [email].</p>
+        <div class="card stack">
+          <h3 class="card__title">How to pay by bank transfer</h3>
+          <ul class="list">
+            <li>[Bank name]</li>
+            <li>[Account type and number]</li>
+            <li>[Account holder]</li>
+          </ul>
+          <p>Please use <strong>[#0000]</strong> as the reference. We start preparing your order when the payment arrives.</p>
+        </div>
         <ol class="steps">
           <li class="steps__item"><h3 class="steps__title">We confirm</h3><p>[We check stock and write to you on WhatsApp.]</p></li>
           <li class="steps__item"><h3 class="steps__title">You pay</h3><p>[Card: already paid. Transfer: send the receipt.]</p></li>
@@ -364,7 +378,10 @@
           <div class="summary__row"><dt>Payment</dt><dd>[Bank transfer]</dd></div>
           <div class="summary__row summary__row--total"><dt>Total</dt><dd>[$00.00]</dd></div>
         </dl>
-        <p><a class="btn btn--primary" href="store.html">Keep shopping</a></p>
+        <p class="order-done__actions">
+          <a class="btn btn--primary" href="track-order.html">Track this order</a>
+          <a class="btn btn--outline" href="store.html">Keep shopping</a>
+        </p>
       </div>
     </section>
   </main>

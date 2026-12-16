@@ -161,6 +161,7 @@
   --cart-count-size:   1.25rem;         /* round count badge on the Cart link and on compact photos */
   --qty-input-width:   3rem;            /* Quantity stepper: the number box */
   --order-done-icon:   4rem;            /* Order confirmation: round check mark */
+  --track-marker:      2rem;            /* Order progress: round marker of one step */
 
   /* ---- Site logo size (header + footer; replace with real logo dimensions) ---- */
   --site-logo-width:  10rem;

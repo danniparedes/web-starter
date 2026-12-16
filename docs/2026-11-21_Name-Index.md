@@ -100,6 +100,8 @@ Every structure we built has ONE name. Use the name when you ask for it ("add Fl
 | Newsletter signup | Component | `pages/forms.php` #newsletter | One field, one button |  |
 | Offerings | Section | `section--offerings` | Numbered rows: what you do for the reader | (old 5.20b) |
 | Order confirmation | Section | `section--order-done` | Thank you, order number, Steps for what happens next, order summary, Keep shopping |  |
+| Order history | Component | `.order-notes` | Date, new status and the shop's note for each change, newest first |  |
+| Order progress | Component | `.order-track` | Four steps (received, payment confirmed, on its way or ready for pickup, delivered) shown as a row, or a list on phones |  |
 | Overlap cards | Section | `section--overlap` + `.overlap` | Large photos with a text card overlapping a corner, alternating sides | |
 | Page banner | Section | `section--page-banner` | Top of every inner page: breadcrumb, h1, intro | Inner-page banner (old 5.1) |
 | Pagination | Component | `.pagination` | Previous / next page links |  |
@@ -146,7 +148,9 @@ Every structure we built has ONE name. Use the name when you ask for it ("add Fl
 | Timeline itinerary | Section | `section--itinerary` | Vertical dotted timeline: days or years | Itinerary timeline (old 5.26b) |
 | Timeline process | Section | `.timeline--numbered.timeline--horizontal` | How you work, one numbered row from tablets up | Process timeline (old 5.26a) |
 | Toolbar | Component | `.toolbar` | Search and sort above a list |  |
+| Track order page | Page | `pages/track-order.php` | Buyer enters order number and email and sees status, progress, history and a summary |  |
 | Triple lists | Section | `section--lists` (Home) | Three rows: heading / two bullet lists / text + button | Lists (old Home 5.7) |
+| Trust points | Component | `.trust-points` | Short promises with check marks under Place order and the Add to cart button (`config/products.php > trust`) |  |
 | Video divider | Section | `section--divider` (Home) | Video band with a short message | Divider (old Home 5.6) |
 | Work page | Page | `pages/projects.php` | Portfolio: project cards | Projects |
 | Zigzag rows | Section | `section--zigzag` + `.zigzag` | Rows of photo + text where the photo flips side on every row | Alternating rows |

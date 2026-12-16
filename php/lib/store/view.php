@@ -112,3 +112,34 @@ function totals_total_text(array $t): string
 {
     return $t['total'] === null ? money($t['subtotal']) . ' + shipping' : money($t['total']);
 }
+
+/**
+ * Reassurance lines (config/products.php > trust): short promises under Place order and the buy box.
+ * Remove a line you cannot keep; an empty list prints nothing.
+ */
+function render_trust_points(): string
+{
+    $points = array_filter(array_map('strval', (array) store_config('trust', [])), fn ($t) => trim($t) !== '');
+    if (!$points) {
+        return '';
+    }
+    $icon = '<svg class="icon icon--small" aria-hidden="true" focusable="false"><use href="' . e(asset('assets/icons/sprite.svg')) . '#icon-check"></use></svg>';
+    $html = '<ul class="trust-points" aria-label="Our promises">';
+    foreach ($points as $text) {
+        $html .= '<li>' . $icon . '<span>' . e($text) . '</span></li>';
+    }
+    return $html . '</ul>';
+}
+
+/** Bank details block for the Order confirmation (transfer orders only). */
+function render_transfer_box(array $order): string
+{
+    if ($order['payment'] !== 'transfer' || !transfer_instructions()) {
+        return '';
+    }
+    $html = '<div class="card stack"><h3 class="card__title">How to pay by bank transfer</h3><ul class="list">';
+    foreach (transfer_instructions() as $line) {
+        $html .= '<li>' . e($line) . '</li>';
+    }
+    return $html . '</ul><p>Please use <strong>' . e($order['id']) . '</strong> as the reference. We start preparing your order when the payment arrives.</p></div>';
+}

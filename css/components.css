@@ -1391,6 +1391,101 @@
 .secure-note svg { flex: none; width: var(--icon-size-small); height: var(--icon-size-small); }
 
 /* --------------------------------------------------------------------------
+   COMPONENT: order-track  (Order progress: four steps from received to delivered)
+   Use when : the Track order page, to show where an order is.
+   Markup   : <ol class="order-track"><li class="order-track__step order-track__step--done">
+                <span>Order received</span></li>
+                <li class="order-track__step order-track__step--current" aria-current="step">..</li>
+                <li class="order-track__step order-track__step--todo">..</li></ol>
+   States   : --done (check mark, filled), --current (filled, bold label), --todo (empty circle).
+   Layout   : a row on tablets and up, a vertical list on phones.
+   -------------------------------------------------------------------------- */
+.order-track {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  padding: 0;
+  list-style: none;
+  counter-reset: track;
+}
+.order-track__step {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  color: var(--color-text-muted);
+  counter-increment: track;
+}
+.order-track__step::before {
+  content: counter(track);
+  display: grid;
+  place-items: center;
+  width: var(--track-marker);
+  height: var(--track-marker);
+  background: var(--color-bg);
+  border: 2px solid var(--color-border);
+  border-radius: 50%;
+  color: var(--color-text-muted);
+  font-weight: 700;
+}
+/* The line to the next step: across the gap on tablets and up */
+.order-track__step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--track-marker) / 2 - 1px);
+  left: calc(var(--track-marker) + var(--space-2));
+  width: calc(100% - var(--track-marker) - var(--space-2) + var(--space-4));
+  height: 2px;
+  background: var(--color-border);
+}
+.order-track__step--done,
+.order-track__step--current { color: var(--color-text); }
+.order-track__step--current { font-weight: 700; }
+.order-track__step--done::before,
+.order-track__step--current::before {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+.order-track__step--done::before { content: "\2713"; }
+.order-track__step--done:not(:last-child)::after { background: var(--color-primary); }
+
+@media (max-width: 47.99em) {
+  .order-track { grid-template-columns: 1fr; }
+  .order-track__step { grid-template-columns: var(--track-marker) 1fr; align-items: center; justify-items: start; min-height: var(--track-marker); column-gap: var(--space-3); }
+  .order-track__step:not(:last-child)::after {
+    top: var(--track-marker);
+    left: calc(var(--track-marker) / 2 - 1px);
+    width: 2px;
+    height: calc(100% - var(--track-marker) + var(--space-4));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   COMPONENT: order-notes  (Order history: date, new status, the shop's note)
+   Markup   : <ul class="order-notes"><li class="order-notes__item"><time class="order-notes__time">..</time>
+                <strong>Status</strong> <span>Note from the shop</span></li></ul>
+   -------------------------------------------------------------------------- */
+.order-notes { display: grid; gap: var(--space-3); padding: 0; list-style: none; }
+.order-notes__item {
+  display: grid;
+  gap: var(--space-1);
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--color-border);
+}
+.order-notes__time { color: var(--color-text-muted); font-size: var(--text-sm); }
+
+/* --------------------------------------------------------------------------
+   COMPONENT: trust-points  (Trust points: three short promises with check marks)
+   Use when : under Place order and the Add to cart button, to give buyers confidence.
+   Markup   : <ul class="trust-points"><li><svg class="icon icon--small">..</svg><span>..</span></li></ul>
+   Rule     : Only promises the client really keeps.
+   -------------------------------------------------------------------------- */
+.trust-points { display: grid; gap: var(--space-2); padding: 0; list-style: none; color: var(--color-text-muted); font-size: var(--text-sm); }
+.trust-points li { display: flex; align-items: flex-start; gap: var(--space-2); }
+.trust-points .icon { margin-top: 0.15em; color: var(--color-success); }
+
+/* --------------------------------------------------------------------------
    COMPONENT: meta  (author, date, reading time)
    Use when : a short line of facts under a title.
    Markup   : <ul class="meta"><li>By [Name]</li><li><time datetime="..">[Date]</time></li><li>5 min read</li></ul>

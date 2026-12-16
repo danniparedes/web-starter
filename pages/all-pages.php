@@ -24,6 +24,7 @@ $groups = [
         ['forms',     'Forms',            'Form kit with all field types', 'reference'],
         ['patterns',  'Patterns',         'Catalog of every reusable section, including the dark theme', 'reference'],
         ['store',     'Store',            'Store tools, Product grid, Cart, Trust cards (products in config/products.php)', 'store'],
+        ['track-order', 'Track order',    'Order lookup by number and email, progress, history', 'store'],
     ],
     'Personal brand and portfolio' => [
         ['about-me',  'About me',         'Portrait, story, offerings, logo bar', 'ready'],

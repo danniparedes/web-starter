@@ -6,6 +6,8 @@ How the optional online store works, how to set it up for a client, and what is 
 
 - Shoppers browse the products, add them to a cart, and check out on one page: contact, delivery, payment.
 - The shop gets an email with every order, and the shopper gets a receipt. A copy of every order is kept on the server.
+- Shoppers can **follow their order**: the receipt has a link to the Track order page, where the order number and email show a four-step progress bar and the shop's notes (a tracking number, a pickup time). Each status change also emails the shopper. This is the same idea as WooCommerce's "Track your order".
+- Bank transfer details appear on the confirmation page and in the receipt, and short promises (delivery, returns, support) sit under the Place order button.
 - Payment by **bank transfer** and **cash on delivery** works from day one: the shop confirms the order with the buyer by WhatsApp or email.
 - Payment by **card** needs a payment company (a separate contract with its own fees). The buyer pays on that company's secure page, so card numbers never touch the website. Until a company is connected, the Card choice is simply not shown.
 - There is no admin panel. Products and prices live in one file that the agency updates under the maintenance plan.
@@ -20,6 +22,8 @@ How the optional online store works, how to set it up for a client, and what is 
 | Cart drawer | `partials/cart-drawer.php` | Opens after Add to cart and from the header Cart link, on every page |
 | Checkout page | `pages/checkout.php` | Checkout form + Order summary; Order confirmation after Place order |
 | Cart handler | `php/handlers/cart.php` | Add, change quantity, remove |
+| Track order page | `pages/track-order.php` | Number + email lookup; progress, history, summary, WhatsApp help |
+| Status tool | `tools/order-status.php` | Lists orders and changes a status from the command line (see below) |
 | Checkout handler | `php/handlers/checkout.php` | Checks, saves, emails, then confirmation (or the payment company for cards) |
 | Store library | `php/lib/store/` | `catalog.php`, `cart.php`, `orders.php`, `payment.php`, `view.php` |
 
@@ -42,8 +46,22 @@ No store? Delete `config/products.php`, `pages/store.php`, `pages/product.php` a
 - **No database.** The cart lives in the visitor's PHP session and holds only SKU, option and quantity. Names and prices are read again from `config/products.php` on every request, so a visitor cannot change a price.
 - **Money in cents** (whole numbers) to avoid rounding errors; `money()` formats it.
 - **Every post** goes through `store_guard_post()`: POST only, same-site origin, CSRF token. The checkout also has the spam-trap field and the rate limit used by the forms.
-- **Orders** are saved as one JSON line each in `storage/orders/orders-YYYY-MM.jsonl` (private folder). Order numbers look like `ORD-20261215-4F7K`.
+- **Orders** are saved as one file each, `storage/orders/ORD-20261215-4F7K.json` (private folder), with the status history inside. Order numbers look like `ORD-20261215-4F7K`.
 - **JavaScript is optional.** With it, Add to cart comes back to the same page with the drawer open (`js=1`), and quantity changes save on their own. Without it, Add to cart goes to the cart on the Store page and an "Update cart" button appears.
+
+## Order status
+
+Statuses: received, awaiting_payment (card and bank transfer start here), processing, shipped, ready (pickup), completed, cancelled, refunded, failed. Their names and the text the buyer reads are in `order_statuses()` in `php/lib/store/orders.php`.
+
+Today the status is changed from the command line, inside the project folder:
+
+```
+php tools/order-status.php --list
+php tools/order-status.php ORD-20261215-4F7K processing "Payment received, thank you"
+php tools/order-status.php ORD-20261215-4F7K shipped "Tracking number: 123456"
+```
+
+The note is shown to the buyer on the Track order page and in the email. Add `--no-email` to change a status silently. The Track order page asks for the number AND the email, answers the same way for "no such order" and "wrong email", and limits how often one visitor can look.
 
 ## Card payments (not built yet)
 
@@ -58,4 +76,4 @@ Pick the company with the client (fees, payout times and what they ask from the 
 
 ## Not included
 
-Stock counts that go down by themselves, discount codes, shopper accounts, an admin page, shipping by weight or zone, and invoices. Offer them as separate paid work.
+Stock counts that go down by themselves, discount codes, shopper accounts, a web admin page for orders (statuses are changed from the command line for now), shipping by weight or zone, and invoices. Offer them as separate paid work.

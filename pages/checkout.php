@@ -60,6 +60,7 @@ require SITE_ROOT . '/partials/head.php';
         </span>
         <h2 id="done-title">Thank you, <?= e($first) ?>. Your order is in.</h2>
         <p class="lead">Order number <strong><?= e($done['id']) ?></strong>. We sent a copy to <?= e($done['buyer']['email']) ?>.</p>
+        <?= render_transfer_box($done) ?>
         <ol class="steps">
           <li class="steps__item"><h3 class="steps__title">We confirm</h3><p>[We check stock and write to you on WhatsApp.]</p></li>
           <li class="steps__item"><h3 class="steps__title">You pay</h3><p>[Card: already paid. Transfer: send the receipt.]</p></li>
@@ -72,8 +73,9 @@ require SITE_ROOT . '/partials/head.php';
         </dl>
         <p class="order-done__actions">
 <?php if ($wa !== ''): ?>
-          <a class="btn btn--primary" href="<?= e($wa) ?>" target="_blank" rel="noopener">Send the order on WhatsApp</a>
+          <a class="btn btn--outline" href="<?= e($wa) ?>" target="_blank" rel="noopener">Send the order on WhatsApp</a>
 <?php endif; ?>
+          <a class="btn btn--primary" href="<?= e(url('track-order?order=' . rawurlencode($done['id']))) ?>">Track this order</a>
           <a class="btn btn--outline" href="<?= e(url('store')) ?>">Keep shopping</a>
         </p>
       </div>
@@ -212,6 +214,7 @@ require SITE_ROOT . '/partials/head.php';
               <svg class="icon" aria-hidden="true" focusable="false"><use href="<?= e(asset('assets/icons/sprite.svg')) ?>#icon-lock"></use></svg>
               Secure checkout. Your details are sent encrypted.
             </p>
+            <?= render_trust_points() ?>
           </form>
 
           <!-- ORDER SUMMARY: compact cart lines and totals. Folded on phones (js/main.js). -->

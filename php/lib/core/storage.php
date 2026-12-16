@@ -32,12 +32,13 @@ function rate_limit_cleanup(): void
     }
 }
 
-/** Returns true if this visitor may submit this form now; records the attempt. */
-function rate_limit_ok(string $form): bool
+/** Returns true if this visitor may submit this form now; records the attempt.
+ *  $max / $window override the site-wide limits for forms that are checked often (Track order). */
+function rate_limit_ok(string $form, ?int $max = null, ?int $window = null): bool
 {
     rate_limit_cleanup();
-    $max    = (int) config('security.rate_max', 5);
-    $window = (int) config('security.rate_window', 600);
+    $max    = $max ?? (int) config('security.rate_max', 5);
+    $window = $window ?? (int) config('security.rate_window', 600);
     $file   = storage_path('ratelimit/' . preg_replace('/[^a-z0-9_-]/i', '', $form) . '-' . visitor_hash() . '.json');
 
     $fh = @fopen($file, 'c+');

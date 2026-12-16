@@ -28,6 +28,9 @@ require SITE_ROOT . '/partials/head.php';
         </nav>
         <h1 id="page-title">Store</h1>
         <p class="lead">[One sentence about what you sell and who it is for.]</p>
+<?php if (store_enabled()): ?>
+        <p><a href="<?= e(url('track-order')) ?>">Already ordered? Track your order</a></p>
+<?php endif; ?>
       </div>
     </section>
 

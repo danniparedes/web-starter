@@ -9,7 +9,7 @@ This is the Codex copy of the skill. The master copy is `.claude/skills/web-star
 
 **Scope: this skill is only for the PHP/HTML starter template. It is not for WordPress sites; WordPress jobs are handled separately and nothing here applies to them.** Use the starter for sites that rarely change, where the agency makes the edits under a maintenance plan. A client who wants to edit the site often themselves is a WordPress job.
 
-Standard starter for client sites: plain HTML/CSS/vanilla JS plus a small PHP layer. No WordPress, no database, no build step. Everything stays in English. The online store is an optional add-on (`config/products.php`, `pages/store.php`, `product.php`, `checkout.php`; guide `docs/2026-12-15_Store-Guide.md`): cart and checkout work, orders are saved and emailed, paid by bank transfer or cash on delivery. Card payment is NOT included: it needs a payment company per client, offered as separate paid work.
+Standard starter for client sites: plain HTML/CSS/vanilla JS plus a small PHP layer. No WordPress, no database, no build step. Everything stays in English. The online store is an optional add-on (`config/products.php`, `pages/store.php`, `product.php`, `checkout.php`; guide `docs/2026-12-15_Store-Guide.md`): cart and checkout work, orders are saved and emailed, buyers follow them on the Track order page, paid by bank transfer or cash on delivery. Card payment is NOT included: it needs a payment company per client, offered as separate paid work.
 
 ## Where the template lives
 

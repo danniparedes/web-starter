@@ -77,6 +77,7 @@ require SITE_ROOT . '/partials/head.php';
                 <button class="btn btn--primary" type="submit">Add to cart</button>
               </div>
             </form>
+            <?= render_trust_points() ?>
 <?php else: ?>
             <p class="drawer__note"><?= empty($item['stock']) ? 'This product is out of stock.' : 'Price coming soon.' ?></p>
 <?php endif; ?>
