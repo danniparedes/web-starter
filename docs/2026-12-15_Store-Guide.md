@@ -52,6 +52,16 @@ No store? Delete `config/products.php`, `pages/store.php`, `pages/product.php` a
 
 ## Order status
 
+**Web page (normal way):** `index.php?p=admin-orders` (never linked from the menu, always hidden from search engines). One shared password, no accounts. Log in, open an order, pick the new status, optionally write a message for the buyer (tracking number, pickup time), keep "Email the buyer" ticked, Save. To switch it on, make a password hash and paste the printed line into `config/site.local.php`:
+
+```
+php tools/make-admin-password.php "a long password or phrase"
+```
+
+Security: only the hash is stored; 5 log in tries per 15 minutes; a login lasts 2 hours; every action needs the site's form token; with no hash the page is off. It only uses the Orders and Notifications slots, so it keeps working when those connectors change. Use the site over HTTPS (Launch Guide).
+
+**Command line (backup):**
+
 Statuses: received, awaiting_payment (card and bank transfer start here), processing, shipped, ready (pickup), completed, cancelled, refunded, failed. Their names and the text the buyer reads are in `order_statuses()` in `php/lib/store/orders.php`.
 
 Today the status is changed from the command line, inside the project folder:
@@ -111,4 +121,4 @@ Pick the company with the client (fees, payout times and what they ask from the 
 
 ## Not included
 
-Stock counts that go down by themselves, discount codes, shopper accounts, a web admin page for orders (statuses are changed from the command line for now), shipping by weight or zone, and invoices. Offer them as separate paid work.
+Stock counts that go down by themselves, discount codes, shopper accounts, shipping by weight or zone, and invoices. Offer them as separate paid work.

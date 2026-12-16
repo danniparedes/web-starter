@@ -99,6 +99,7 @@ Every structure we built has ONE name. Use the name when you ask for it ("add Fl
 | News cards | Section | `section--news` | Cards with date, title, excerpt, link | News / events (old 5.10) |
 | Newsletter signup | Component | `pages/forms.php` #newsletter | One field, one button |  |
 | Offerings | Section | `section--offerings` | Numbered rows: what you do for the reader | (old 5.20b) |
+| Order admin page | Page | `pages/admin-orders.php` | Private page: log in, see orders, change a status and message the buyer |  |
 | Order confirmation | Section | `section--order-done` | Thank you, order number, Steps for what happens next, order summary, Keep shopping |  |
 | Order history | Component | `.order-notes` | Date, new status and the shop's note for each change, newest first |  |
 | Order progress | Component | `.order-track` | Four steps (received, payment confirmed, on its way or ready for pickup, delivered) shown as a row, or a list on phones |  |

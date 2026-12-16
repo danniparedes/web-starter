@@ -15,6 +15,7 @@ require __DIR__ . '/lib/forms/respond.php';
 require __DIR__ . '/lib/forms/forms.php';
 require __DIR__ . '/lib/store/catalog.php';   // store: only used when config/products.php exists
 require __DIR__ . '/lib/store/connectors.php';
+require __DIR__ . '/lib/store/admin.php';
 require __DIR__ . '/lib/store/cart.php';
 require __DIR__ . '/lib/store/orders.php';
 require __DIR__ . '/lib/store/payment.php';

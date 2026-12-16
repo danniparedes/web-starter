@@ -172,6 +172,12 @@ return [
         'extensions' => ['pdf', 'jpg', 'jpeg', 'png'],
     ],
 
+    /* ---- Order admin (store) ----
+       password_hash: password of the private Order admin page (/index.php?p=admin-orders).
+       Never type it here: make it with `php tools/make-admin-password.php "..."` and put it in
+       config/site.local.php. Empty = the page is switched off. ---- */
+    'admin' => ['password_hash' => ''],
+
     /* ---- Protection ---- */
     'security' => [
         'secret'       => 'change-me-in-site.local.php',   // random text; hashes visitor IPs

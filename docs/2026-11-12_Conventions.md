@@ -254,7 +254,7 @@ Full map and the "new form" steps: `php/README.md`.
 
 **Run locally:** install PHP 8 (for example Laragon or XAMPP on Windows) and run `php -S localhost:8000 tools/dev-router.php` inside the project folder, then open http://localhost:8000/.
 
-**Not built yet:** card payments in the store (needs a payment company; the Payments connector is a stub, see `docs/2026-12-15_Store-Guide.md`), a web admin page for orders, blog posts from a database, admin area, server-side removal of switched-off sections (switches still hide them in the browser).
+**Not built yet:** card payments in the store (needs a payment company; the Payments connector is a stub, see `docs/2026-12-15_Store-Guide.md`), blog posts from a database, admin area, server-side removal of switched-off sections (switches still hide them in the browser).
 
 ## 22. Newer patterns: rules (added 2026-11-15)
 Markup and class names are in `docs/2026-11-12_Patterns.md`; image sizes in `docs/2026-11-12_Media-Specs.md`. Layouts are inspired by examples seen on boards; they are built from our own tokens, never copied from a specific design.
